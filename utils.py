@@ -64,7 +64,8 @@ def trunc_normal_(tensor, mean=0., std=1., a=-2., b=2.):
     return _no_grad_trunc_normal_(tensor, mean, std, a, b)
 
 def test_collate(input):
-    return input[0]
+    # read the h5 group into a dict: Lightning cannot rebuild an h5py.Group when moving the batch to a device
+    return {k: v[()] for k, v in input[0].items()}
 
 def train_collate(batch):
     return batch

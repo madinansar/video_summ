@@ -2,7 +2,7 @@ model:
   d_inp: 1024
   d_model: 128
 data:
-  num_workers: 2
+  num_workers: 0  # macOS: workers are spawned and cannot pickle the open h5 files
   name: tvsum
   setting: Canonical 
   split: 0

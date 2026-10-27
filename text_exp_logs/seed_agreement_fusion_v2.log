@@ -1,0 +1,18 @@
+== tvsum: seed-averaged scores, seeds [0, 1, 2] (mean over 5 splits)
+visual only        F1 61.56%  tau 0.1572  rho 0.2066   visual weight 1.00 ± 0.00
+caption only       F1 60.99%  tau 0.0976  rho 0.1282   visual weight 0.00 ± 0.00
+fixed 50           F1 60.91%  tau 0.1455  rho 0.1914   visual weight 0.50 ± 0.00
+fixed 70           F1 61.66%  tau 0.1544  rho 0.2032   visual weight 0.70 ± 0.00
+agreement / video  F1 60.76%  tau 0.1361  rho 0.1791   visual weight 0.40 ± 0.08
+agreement / frame  F1 60.78%  tau 0.1385  rho 0.1820   visual weight 0.43 ± 0.07
+sharpness / std    F1 60.89%  tau 0.1445  rho 0.1901   visual weight 0.49 ± 0.03
+sharpness / top15  F1 61.13%  tau 0.1443  rho 0.1898   visual weight 0.48 ± 0.04
+== summe: seed-averaged scores, seeds [0, 1, 2] (mean over 5 splits)
+visual only        F1 42.38%  tau 0.0541  rho 0.0661   visual weight 1.00 ± 0.00
+caption only       F1 46.16%  tau 0.0291  rho 0.0354   visual weight 0.00 ± 0.00
+fixed 50           F1 48.34%  tau 0.0489  rho 0.0597   visual weight 0.50 ± 0.00
+fixed 70           F1 47.36%  tau 0.0556  rho 0.0679   visual weight 0.70 ± 0.00
+agreement / video  F1 48.94%  tau 0.0496  rho 0.0606   visual weight 0.44 ± 0.10
+agreement / frame  F1 48.97%  tau 0.0444  rho 0.0543   visual weight 0.47 ± 0.12
+sharpness / std    F1 48.00%  tau 0.0459  rho 0.0561   visual weight 0.47 ± 0.04
+sharpness / top15  F1 48.05%  tau 0.0458  rho 0.0560   visual weight 0.47 ± 0.05

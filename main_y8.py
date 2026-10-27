@@ -52,6 +52,15 @@ def get_parser(**parser_kwargs):
         nargs="?",
         help="random seed",
     )
+    parser.add_argument(
+        "-r",
+        "--resume",
+        type=str,
+        const=True,
+        default="",
+        nargs="?",
+        help="resume from logdir or checkpoint in logdir",
+    )
     return parser
 
 def nondefault_trainer_args(opt):
@@ -181,11 +190,13 @@ if __name__ == "__main__":
     # trainer.fit(model)
     
         
-    trainer = Trainer.from_argparse_args(trainer_opt, 
+    import torch
+    has_gpu = torch.cuda.is_available()  # CPU fallback, e.g. on macOS
+    trainer = Trainer.from_argparse_args(trainer_opt,
                                         **trainer_kwargs,
-                                        accelerator="gpu",
-                                        devices=-1,
-                                        plugins=DDPPlugin(find_unused_parameters=True))
+                                        accelerator="gpu" if has_gpu else "cpu",
+                                        devices=-1 if has_gpu else 1,
+                                        plugins=DDPPlugin(find_unused_parameters=True) if has_gpu else None)
     model = LitModel(configs, configs.hparams)
                     
     trainer.fit(model)

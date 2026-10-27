@@ -44,6 +44,24 @@ def get_parser(**parser_kwargs):
         "Parameters can be overwritten or added with command-line options of the form `--key value`.",
         default=list(),
     )
+    parser.add_argument(
+        "-r",
+        "--resume",
+        type=str,
+        const=True,
+        default="",
+        nargs="?",
+        help="resume from logdir or checkpoint in logdir",
+    )
+    parser.add_argument(
+        "-t",
+        "--train",
+        type=str2bool,
+        const=True,
+        default=False,
+        nargs="?",
+        help="train",
+    )
 
     return parser
 

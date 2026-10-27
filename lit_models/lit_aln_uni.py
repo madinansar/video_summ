@@ -43,7 +43,7 @@ class LitModel(pl.LightningModule):
         self.hpms = hpms 
         self.setup_cfg = cfg.setup
         self.lit_cfg = cfg.lightning
-        self.model = TransformerEncoder(n_layers=self.hpms.n_layer, n_head=self.hpms.n_head, num_patches=self.hpms.num_frames)
+        self.model = TransformerEncoder(d_inp=self.model_cfg.get('d_inp', 1024), n_layers=self.hpms.n_layer, n_head=self.hpms.n_head, num_patches=self.hpms.num_frames)
         self.bce = nn.BCELoss()
         
     def forward(self,x):
@@ -112,8 +112,11 @@ class LitModel(pl.LightningModule):
         #     self.h5_res = h5py.File(osp.join(self.setup_cfg.logdir,experiment), 'w')
     def test_step(self,batch, batch_ids, eps=0.01):
         video = batch
+        self.evaluate_scores(video, self.compute_scores(video))
+
+    def compute_scores(self, video):
+        """Per-frame importance before the dataset-specific transform/smoothing (used by fuse_scores.py too)."""
         # video_name = str(video['video_name'][...].astype('U8'))
-        cps = video['change_points'][...]
         video_feats = torch.Tensor(video['features'][...]).to(self.device)
 
         feats = video_feats.unsqueeze(0)
@@ -147,9 +150,13 @@ class LitModel(pl.LightningModule):
         else:
             if self.use_unif:
                 scores = laln_raw * lunif_raw
-            else: 
+            else:
                 scores = laln_raw
-        if self.data_cfg.name == 'tvsum': 
+        return scores
+
+    def evaluate_scores(self, video, scores):
+        cps = video['change_points'][...]
+        if self.data_cfg.name == 'tvsum':
             scores = np.exp(scores - 1) 
         elif self.data_cfg.name == 'summe':  
             scores = scores + 0.05

@@ -1,7 +1,19 @@
 # A Dynamic Programming based Python Program for 0-1 Knapsack problem
 # Returns the maximum value that can be put in a knapsack of capacity W
 import numpy as np
-from ortools.algorithms import pywrapknapsack_solver
+try:
+    from ortools.algorithms import pywrapknapsack_solver
+except ImportError:  # OR-Tools >= 9.8: same solver, snake_case API  [Kaggle compatibility patch]
+    from ortools.algorithms.python import knapsack_solver as _ks
+    class _Solver:
+        def __init__(self, solver_type, name): self._s = _ks.KnapsackSolver(solver_type, name)
+        def Init(self, *a): return self._s.init(*a)
+        def Solve(self): return self._s.solve()
+        def BestSolutionContains(self, i): return self._s.best_solution_contains(i)
+    class pywrapknapsack_solver:
+        KnapsackSolver = _Solver
+        _Solver.KNAPSACK_DYNAMIC_PROGRAMMING_SOLVER = _ks.SolverType.KNAPSACK_DYNAMIC_PROGRAMMING_SOLVER
+        _Solver.KNAPSACK_MULTIDIMENSION_BRANCH_AND_BOUND_SOLVER = _ks.SolverType.KNAPSACK_MULTIDIMENSION_BRANCH_AND_BOUND_SOLVER
 
 
 def knapsack(W, wt, val, n):
@@ -136,8 +148,8 @@ def knapsack_ortools(values, weights, items, capacity ):
     scale = 1000
     values = np.array(values)
     weights = np.array(weights)
-    values = (values * scale).astype(np.int)
-    weights = (weights).astype(np.int)
+    values = (values * scale).astype(int)
+    weights = (weights).astype(int)
     capacity = capacity
 
     osolver.Init(values.tolist(), [weights.tolist()], [capacity])

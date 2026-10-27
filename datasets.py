@@ -24,9 +24,18 @@ class DPLDatasetRand(Dataset):
         data_folder = cfg.paths.interim
         
         self.data = {}
-        names = ['tvsum','summe','youtube','ovp']
+        # 'google_pool5' = GoogLeNet visual features; 'llmvs_pool5' = LLMVS text features (TVSum/SumMe only, Canonical)
+        features = cfg.get('features', 'google_pool5')
+        names = [dataset] if cfg.setting == 'Canonical' else ['tvsum','summe','youtube','ovp']
         for n in names:
-            self.data[n] = h5py.File(data_folder+'/eccv16_dataset_{}_google_pool5.h5'.format(n), 'r')
+            path = data_folder+'/eccv16_dataset_{}_{}.h5'.format(n, features)
+            if n != dataset and not os.path.exists(path):
+                # no text features for youtube/ovp: fine for is_raw evaluation (Transfer, no training)
+                assert cfg.setting == 'Transfer', f'{path} missing; use setting Canonical'
+                print(f'[DPLDatasetRand] {path} not found, not used for training')
+                continue
+            self.data[n] = h5py.File(path, 'r')
+        names = list(self.data)
 
         with open(data_folder+'/splits/{}_splits.json'.format(dataset), 'r') as fp:
             splits = json.load(fp)

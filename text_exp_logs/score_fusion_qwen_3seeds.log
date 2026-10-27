@@ -1,0 +1,501 @@
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/pytorch-CTVSUM/.venv/lib/python3.10/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:240: PossibleUserWarning: The dataloader, train_dataloader, does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` (try 8 which is the number of cpus on this machine) in the `DataLoader` init to improve performance.
+  rank_zero_warn(
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+caption features: cap-mpnet-qwen
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 0 split 0 done
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 0 split 1 done
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 0 split 2 done
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 0 split 3 done
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 0 split 4 done
+
+-- tvsum seed 0 (mean over 5 splits)
+visual only          F1 61.34%  tau 0.1540  rho 0.2027
+caption only         F1 60.48%  tau 0.1155  rho 0.1523
+fused 50% visual     F1 61.10%  tau 0.1535  rho 0.2017
+fused 70% visual     F1 60.92%  tau 0.1574  rho 0.2072
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 1 split 0 done
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 1 split 1 done
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 1 split 2 done
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 1 split 3 done
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 1 split 4 done
+
+-- tvsum seed 1 (mean over 5 splits)
+visual only          F1 61.26%  tau 0.1518  rho 0.1990
+caption only         F1 60.03%  tau 0.1179  rho 0.1552
+fused 50% visual     F1 60.93%  tau 0.1505  rho 0.1976
+fused 70% visual     F1 61.31%  tau 0.1543  rho 0.2025
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 2 split 0 done
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 2 split 1 done
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 2 split 2 done
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 2 split 3 done
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+40
+Number of training videos: 40
+40
+Number of training videos: 40
+tvsum seed 2 split 4 done
+
+-- tvsum seed 2 (mean over 5 splits)
+visual only          F1 60.74%  tau 0.1471  rho 0.1934
+caption only         F1 60.49%  tau 0.1177  rho 0.1550
+fused 50% visual     F1 61.04%  tau 0.1476  rho 0.1937
+fused 70% visual     F1 61.29%  tau 0.1508  rho 0.1980
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+
+== tvsum: mean ± std over seeds [0, 1, 2]
+visual only          F1 61.11% ± 0.27%  tau 0.1510 ± 0.0029  rho 0.1984 ± 0.0038
+caption only         F1 60.34% ± 0.21%  tau 0.1170 ± 0.0011  rho 0.1542 ± 0.0013
+fused 50% visual     F1 61.02% ± 0.07%  tau 0.1505 ± 0.0024  rho 0.1977 ± 0.0033
+fused 70% visual     F1 61.17% ± 0.18%  tau 0.1542 ± 0.0027  rho 0.2026 ± 0.0038
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 0 split 0 done
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 0 split 1 done
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 0 split 2 done
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 0 split 3 done
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 0 split 4 done
+
+-- summe seed 0 (mean over 5 splits)
+visual only          F1 44.36%  tau 0.0376  rho 0.0460
+caption only         F1 45.58%  tau 0.0287  rho 0.0351
+fused 50% visual     F1 45.13%  tau 0.0340  rho 0.0415
+fused 70% visual     F1 47.35%  tau 0.0357  rho 0.0437
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 1 split 0 done
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 1 split 1 done
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 1 split 2 done
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 1 split 3 done
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 1 split 4 done
+
+-- summe seed 1 (mean over 5 splits)
+visual only          F1 43.20%  tau 0.0637  rho 0.0778
+caption only         F1 45.16%  tau 0.0179  rho 0.0218
+fused 50% visual     F1 46.77%  tau 0.0442  rho 0.0541
+fused 70% visual     F1 46.51%  tau 0.0556  rho 0.0680
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 2 split 0 done
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 2 split 1 done
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 2 split 2 done
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 2 split 3 done
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+20
+Number of training videos: 20
+20
+Number of training videos: 20
+summe seed 2 split 4 done
+
+-- summe seed 2 (mean over 5 splits)
+visual only          F1 44.75%  tau 0.0566  rho 0.0692
+caption only         F1 43.54%  tau 0.0215  rho 0.0263
+fused 50% visual     F1 47.22%  tau 0.0457  rho 0.0558
+fused 70% visual     F1 45.91%  tau 0.0538  rho 0.0657
+
+== summe: mean ± std over seeds [0, 1, 2]
+visual only          F1 44.11% ± 0.66%  tau 0.0527 ± 0.0110  rho 0.0643 ± 0.0134
+caption only         F1 44.76% ± 0.88%  tau 0.0227 ± 0.0045  rho 0.0277 ± 0.0055
+fused 50% visual     F1 46.38% ± 0.90%  tau 0.0413 ± 0.0052  rho 0.0505 ± 0.0064
+fused 70% visual     F1 46.59% ± 0.59%  tau 0.0484 ± 0.0090  rho 0.0591 ± 0.0110

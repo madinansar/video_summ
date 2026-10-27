@@ -1,7 +1,13 @@
-data
+# heavy, kept local: feature .h5 files (~7.6 GB) and checkpoints (~1.6 GB)
+data/*
+!data/interim/
+data/interim/*
+!data/interim/captions/
+!data/interim/splits/
 logs
 wandb
 __pycache__
 lightning_logs
 .ipynb_checkpoints
-wandb
+.venv
+.DS_Store
