@@ -66,6 +66,10 @@ COMPONENTS = [                                        # (label, predicate); firs
     ('shot LD (visual + text)', lambda c: bool(c[1][1] or c[1][3])),
     ('visual shot terms', lambda c: bool(c[1][0] or c[1][1])),
     ('text shot terms', lambda c: bool(c[1][2] or c[1][3])),
+    ('visual shot GC', lambda c: bool(c[1][0])),
+    ('visual shot LD', lambda c: bool(c[1][1])),
+    ('text shot GC', lambda c: bool(c[1][2])),
+    ('text shot LD', lambda c: bool(c[1][3])),
 ]
 
 
