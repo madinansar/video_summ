@@ -120,7 +120,39 @@ def run(name, w):
         w(f'   {lb:38s} {len(allowed):6d} {r[:, 0].mean():.4f} ± {r[:, 0].std():.4f} {r[:, 1].mean():.4f} '
           f'{dt:+8.4f} {np.mean(d > 0):6.2f} {p:8.2g} {n_in:5d}/{len(full_picks)}')
         rows.append((lb, len(allowed), r, dt, np.mean(d > 0), p, n_in))
+    # full metrics (F1 from the original evaluator) for the rows reported in the paper's labels table
+    for lb, f in [('none (full grid)', None)] + [(lb, f) for lb, f in COMPONENTS if lb in FULL_METRICS]:
+        allowed = every if f is None else [i for i, c in enumerate(CANDS) if not f(c)]
+        m, check = full_metrics(name, splits, sorted(E), evaluate(allowed)[2], E)
+        w(f'   full metrics, removed {lb}: F1 {m[0]:.2%} tau {m[1]:.4f} rho {m[2]:.4f} mAP@5 {m[3]:.3f} '
+          f'shotAP {m[4]:.3f}  (|tau - cached| max {check:.1e})')
     return rows
+
+
+FULL_METRICS = ['LLM saliency']
+
+
+def full_metrics(name, splits, keys, picks, E):
+    """mean over seeds of the mean over test videos of (F1, tau, rho, mAP@5, shot AP) for the given picks."""
+    import h5py
+    from adaptive_gc_grid import FEATS
+    from ctvsum_supervised import evaluate as ev, full_recipe
+    from nested_tvsum import ADDONS
+    from supervised_weights import to_np
+    (fv, _), (ft, _) = FEATS[name]
+    cache = pickle.load(open(f'text_exp_logs/adaptive_gc_{name}.pkl', 'rb'))
+    addon = pickle.load(open(f'text_exp_logs/nested_{name}_addons.pkl', 'rb'))
+    h5 = h5py.File(f'data/interim/eccv16_dataset_{name}_google_pool5.h5', 'r')
+    per_seed, check = {}, 0.0
+    for (sd, s), i in zip(keys, picks):
+        (v, t, wf), a = CANDS[i]
+        pk = {'visual': v, 'text': t, 'w': wf, 'addons': [n for n, on in zip(ADDONS, a) if on]}
+        for k in splits[s]['test_keys']:
+            m = ev(name, h5[k], full_recipe(pk, to_np(cache[(fv, sd, s)]['/' + k]),
+                                            to_np(cache[(ft, sd, s)]['/' + k]), addon['/' + k]))
+            check = max(check, abs(m[1] - E[(sd, s)]['/' + k][i][0]))
+            per_seed.setdefault(sd, []).append(m)
+    return np.mean([np.mean(x, 0) for x in per_seed.values()], 0), check
 
 
 def latex(res):
