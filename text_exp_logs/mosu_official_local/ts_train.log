@@ -1,0 +1,1576 @@
+[Configuration]
+    - exp_name: subset_s0
+    - mode: train
+    - dataset: mosu
+    - data_dir: /private/tmp/claude-502/-Users-madinaalzhanova-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad/mosu_local
+    - batch_size: 64
+    - num_workers: 0
+    - model: triplesumm
+    - visual_dim: 768
+    - text_dim: 768
+    - audio_dim: 768
+    - input_dim: 128
+    - hidden_dim: 192
+    - num_model_layers: 2
+    - num_mst_layers: 2
+    - num_cmf_layers: 2
+    - num_heads: 4
+    - dropout: 0.1
+    - window_size: [5, 15, 45, 0]
+    - max_seq_len: 10000
+    - get_attn_weights: False
+    - num_epochs: 100
+    - learning_rate: 0.0001
+    - weight_decay: 1e-05
+    - optimizer: adamw
+    - scheduler: cosine
+    - warmup_ratio: 0.1
+    - patience: 10
+    - model_ckpt: None
+    - seed: 0
+    - wandb: False
+    - output_dir: ./outputs/mosu/triplesumm/subset_s0
+    - wandb_url: None
+    - device: cpu
+
+[Dataset]
+    - Train samples: 819
+    -   Val samples: 100
+    -  Test samples: 81
+
+[Model Parameters]
+	- Params: 1,373,569
+	- GFLOPs: 0.97 G
+
+[Model Structure]
+TripleSumm(
+  (visual_proj): Linear(in_features=768, out_features=128, bias=True)
+  (text_proj): Linear(in_features=768, out_features=128, bias=True)
+  (audio_proj): Linear(in_features=768, out_features=128, bias=True)
+  (visual_ln): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+  (text_ln): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+  (audio_ln): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+  (temporal_pe): SinusoidalTemporalPE(
+    (dropout): Dropout(p=0.1, inplace=False)
+  )
+  (modality_embedding): ModalityEmbedding(
+    (embedding): Embedding(4, 128)
+  )
+  (temporal_block): ModuleList(
+    (0): MultiScaleTemporalBlock(
+      (wsa_layer): WindowedSelfAttentionLayer(
+        (wsa): WindowedSelfAttention(
+          (qkv_proj): Linear(in_features=128, out_features=384, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (1): MultiScaleTemporalBlock(
+      (wsa_layer): WindowedSelfAttentionLayer(
+        (wsa): WindowedSelfAttention(
+          (qkv_proj): Linear(in_features=128, out_features=384, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (2): MultiScaleTemporalBlock(
+      (wsa_layer): WindowedSelfAttentionLayer(
+        (wsa): WindowedSelfAttention(
+          (qkv_proj): Linear(in_features=128, out_features=384, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (3): MultiScaleTemporalBlock(
+      (wsa_layer): WindowedSelfAttentionLayer(
+        (wsa): WindowedSelfAttention(
+          (qkv_proj): Linear(in_features=128, out_features=384, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+  )
+  (modality_block): ModuleList(
+    (0): CrossModalFusionBlock(
+      (cma_layer): CrossModalAttentionLayer(
+        (cma): CrossModalAttention(
+          (q_proj): Linear(in_features=128, out_features=128, bias=False)
+          (k_proj): Linear(in_features=128, out_features=128, bias=False)
+          (v_proj): Linear(in_features=128, out_features=128, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm_q): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm_c): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (1): CrossModalFusionBlock(
+      (cma_layer): CrossModalAttentionLayer(
+        (cma): CrossModalAttention(
+          (q_proj): Linear(in_features=128, out_features=128, bias=False)
+          (k_proj): Linear(in_features=128, out_features=128, bias=False)
+          (v_proj): Linear(in_features=128, out_features=128, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm_q): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm_c): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (2): CrossModalFusionBlock(
+      (cma_layer): CrossModalAttentionLayer(
+        (cma): CrossModalAttention(
+          (q_proj): Linear(in_features=128, out_features=128, bias=False)
+          (k_proj): Linear(in_features=128, out_features=128, bias=False)
+          (v_proj): Linear(in_features=128, out_features=128, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm_q): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm_c): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (3): CrossModalFusionBlock(
+      (cma_layer): CrossModalAttentionLayer(
+        (cma): CrossModalAttention(
+          (q_proj): Linear(in_features=128, out_features=128, bias=False)
+          (k_proj): Linear(in_features=128, out_features=128, bias=False)
+          (v_proj): Linear(in_features=128, out_features=128, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm_q): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm_c): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+  )
+  (head): Sequential(
+    (0): Linear(in_features=128, out_features=192, bias=True)
+    (1): GELU(approximate='none')
+    (2): Dropout(p=0.1, inplace=False)
+    (3): LayerNorm((192,), eps=1e-05, elementwise_affine=True)
+    (4): Linear(in_features=192, out_features=1, bias=True)
+    (5): Sigmoid()
+  )
+)
+
+Evaluating train set: 0it [00:00, ?it/s]Evaluating train set: 1it [00:03,  3.62s/it]Evaluating train set: 2it [00:07,  3.63s/it]                                            Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s]Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.53s/it]Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.66s/it]                                                                 [Epoch 000] Train kTau: 0.046 Train sRho: 0.068 Train mAP50: 58.38 Train mAP15: 23.43 Train Loss: 0.193212 Val kTau: 0.068 Val sRho: 0.097 Val mAP50: 60.37 Val mAP15: 24.55 Val Loss: 0.166051
+Training:   0%|          | 0/100 [00:00<?, ?it/s]
+Epoch 1/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 1/100:   8%|▊         | 1/13 [00:12<02:31, 12.65s/it][A
+Epoch 1/100:  15%|█▌        | 2/13 [00:24<02:15, 12.35s/it][A
+Epoch 1/100:  23%|██▎       | 3/13 [00:37<02:04, 12.45s/it][A
+Epoch 1/100:  31%|███       | 4/13 [00:49<01:52, 12.49s/it][A
+Epoch 1/100:  38%|███▊      | 5/13 [01:03<01:42, 12.79s/it][A
+Epoch 1/100:  46%|████▌     | 6/13 [01:16<01:30, 12.89s/it][A
+Epoch 1/100:  54%|█████▍    | 7/13 [01:29<01:17, 12.98s/it][A
+Epoch 1/100:  62%|██████▏   | 8/13 [01:42<01:05, 13.10s/it][A
+Epoch 1/100:  69%|██████▉   | 9/13 [01:56<00:52, 13.22s/it][A
+Epoch 1/100:  77%|███████▋  | 10/13 [02:09<00:39, 13.28s/it][A
+Epoch 1/100:  85%|████████▍ | 11/13 [02:22<00:26, 13.22s/it][A
+Epoch 1/100:  92%|█████████▏| 12/13 [02:35<00:13, 13.12s/it][A
+Epoch 1/100: 100%|██████████| 13/13 [02:44<00:00, 11.96s/it][A
+                                                            [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.71s/it][A
+Evaluating train set: 2it [00:07,  3.79s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.76s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.75s/it][A
+                                                                 [A[Epoch 001] Train kTau: 0.077 Train sRho: 0.113 Train mAP50: 58.26 Train mAP15: 23.92 Train Loss: 0.078983 Val kTau: 0.107 Val sRho: 0.155 Val mAP50: 61.56 Val mAP15: 24.62 Val Loss: 0.073337
+	# New best model at epoch 1
+Training:   1%|          | 1/100 [02:58<4:54:22, 178.41s/it]
+Epoch 2/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 2/100:   8%|▊         | 1/13 [00:14<02:59, 14.97s/it][A
+Epoch 2/100:  15%|█▌        | 2/13 [00:28<02:35, 14.12s/it][A
+Epoch 2/100:  23%|██▎       | 3/13 [00:41<02:14, 13.43s/it][A
+Epoch 2/100:  31%|███       | 4/13 [00:53<01:57, 13.06s/it][A
+Epoch 2/100:  38%|███▊      | 5/13 [01:06<01:44, 13.04s/it][A
+Epoch 2/100:  46%|████▌     | 6/13 [01:19<01:31, 13.04s/it][A
+Epoch 2/100:  54%|█████▍    | 7/13 [01:33<01:19, 13.19s/it][A
+Epoch 2/100:  62%|██████▏   | 8/13 [01:44<01:03, 12.62s/it][A
+Epoch 2/100:  69%|██████▉   | 9/13 [01:57<00:50, 12.66s/it][A
+Epoch 2/100:  77%|███████▋  | 10/13 [02:11<00:39, 13.24s/it][A
+Epoch 2/100:  85%|████████▍ | 11/13 [02:24<00:26, 13.07s/it][A
+Epoch 2/100:  92%|█████████▏| 12/13 [02:40<00:13, 13.92s/it][A
+Epoch 2/100: 100%|██████████| 13/13 [02:49<00:00, 12.55s/it][A
+                                                            [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:04,  4.09s/it][A
+Evaluating train set: 2it [00:08,  4.10s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.97s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.97s/it][A
+                                                                 [A[Epoch 002] Train kTau: 0.078 Train sRho: 0.113 Train mAP50: 58.48 Train mAP15: 25.23 Train Loss: 0.070808 Val kTau: 0.114 Val sRho: 0.166 Val mAP50: 61.29 Val mAP15: 25.91 Val Loss: 0.067569
+	# New best model at epoch 2
+Training:   2%|▏         | 2/100 [06:02<4:57:02, 181.86s/it]
+Epoch 3/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 3/100:   8%|▊         | 1/13 [00:17<03:26, 17.18s/it][A
+Epoch 3/100:  15%|█▌        | 2/13 [00:32<02:57, 16.16s/it][A
+Epoch 3/100:  23%|██▎       | 3/13 [00:47<02:33, 15.37s/it][A
+Epoch 3/100:  31%|███       | 4/13 [01:03<02:23, 15.93s/it][A
+Epoch 3/100:  38%|███▊      | 5/13 [01:21<02:12, 16.50s/it][A
+Epoch 3/100:  46%|████▌     | 6/13 [01:37<01:54, 16.41s/it][A
+Epoch 3/100:  54%|█████▍    | 7/13 [01:51<01:32, 15.48s/it][A
+Epoch 3/100:  62%|██████▏   | 8/13 [02:04<01:14, 14.80s/it][A
+Epoch 3/100:  69%|██████▉   | 9/13 [02:18<00:58, 14.69s/it][A
+Epoch 3/100:  77%|███████▋  | 10/13 [02:33<00:43, 14.51s/it][A
+Epoch 3/100:  85%|████████▍ | 11/13 [02:47<00:28, 14.40s/it][A
+Epoch 3/100:  92%|█████████▏| 12/13 [03:01<00:14, 14.36s/it][A
+Epoch 3/100: 100%|██████████| 13/13 [03:12<00:00, 13.26s/it][A
+                                                            [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  4.00s/it][A
+Evaluating train set: 2it [00:07,  3.92s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.82s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.84s/it][A
+                                                                 [A[Epoch 003] Train kTau: 0.103 Train sRho: 0.150 Train mAP50: 60.12 Train mAP15: 27.64 Train Loss: 0.069706 Val kTau: 0.132 Val sRho: 0.192 Val mAP50: 61.85 Val mAP15: 27.54 Val Loss: 0.068887
+	# New best model at epoch 3
+Training:   3%|▎         | 3/100 [09:28<5:11:57, 192.96s/it]
+Epoch 4/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 4/100:   8%|▊         | 1/13 [00:13<02:41, 13.45s/it][A
+Epoch 4/100:  15%|█▌        | 2/13 [00:27<02:31, 13.77s/it][A
+Epoch 4/100:  23%|██▎       | 3/13 [00:41<02:17, 13.73s/it][A
+Epoch 4/100:  31%|███       | 4/13 [00:55<02:04, 13.82s/it][A
+Epoch 4/100:  38%|███▊      | 5/13 [01:08<01:49, 13.72s/it][A
+Epoch 4/100:  46%|████▌     | 6/13 [01:23<01:39, 14.26s/it][A
+Epoch 4/100:  54%|█████▍    | 7/13 [01:40<01:29, 14.92s/it][A
+Epoch 4/100:  62%|██████▏   | 8/13 [01:55<01:14, 14.88s/it][A
+Epoch 4/100:  69%|██████▉   | 9/13 [02:09<00:58, 14.65s/it][A
+Epoch 4/100:  77%|███████▋  | 10/13 [02:23<00:43, 14.52s/it][A
+Epoch 4/100:  85%|████████▍ | 11/13 [02:39<00:30, 15.13s/it][A
+Epoch 4/100:  92%|█████████▏| 12/13 [02:54<00:15, 15.08s/it][A
+Epoch 4/100: 100%|██████████| 13/13 [03:06<00:00, 14.02s/it][A
+                                                            [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.89s/it][A
+Evaluating train set: 2it [00:07,  3.84s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.93s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.91s/it][A
+                                                                 [A[Epoch 004] Train kTau: 0.117 Train sRho: 0.168 Train mAP50: 61.23 Train mAP15: 27.07 Train Loss: 0.062222 Val kTau: 0.140 Val sRho: 0.204 Val mAP50: 62.17 Val mAP15: 27.42 Val Loss: 0.061322
+	# New best model at epoch 4
+Training:   4%|▍         | 4/100 [12:49<5:13:25, 195.89s/it]
+Epoch 5/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 5/100:   8%|▊         | 1/13 [00:15<03:10, 15.88s/it][A
+Epoch 5/100:  15%|█▌        | 2/13 [00:31<02:53, 15.75s/it][A
+Epoch 5/100:  23%|██▎       | 3/13 [00:47<02:39, 15.99s/it][A
+Epoch 5/100:  31%|███       | 4/13 [01:02<02:17, 15.33s/it][A
+Epoch 5/100:  38%|███▊      | 5/13 [01:17<02:01, 15.25s/it][A
+Epoch 5/100:  46%|████▌     | 6/13 [01:31<01:44, 14.97s/it][A
+Epoch 5/100:  54%|█████▍    | 7/13 [01:46<01:28, 14.82s/it][A
+Epoch 5/100:  62%|██████▏   | 8/13 [01:59<01:11, 14.25s/it][A
+Epoch 5/100:  69%|██████▉   | 9/13 [02:12<00:55, 14.00s/it][A
+Epoch 5/100:  77%|███████▋  | 10/13 [02:23<00:39, 13.17s/it][A
+Epoch 5/100:  85%|████████▍ | 11/13 [02:36<00:26, 13.09s/it][A
+Epoch 5/100:  92%|█████████▏| 12/13 [02:50<00:13, 13.25s/it][A
+Epoch 5/100: 100%|██████████| 13/13 [03:00<00:00, 12.40s/it][A
+                                                            [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.86s/it][A
+Evaluating train set: 2it [00:07,  3.82s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.84s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.85s/it][A
+                                                                 [A[Epoch 005] Train kTau: 0.130 Train sRho: 0.186 Train mAP50: 62.32 Train mAP15: 28.35 Train Loss: 0.057836 Val kTau: 0.143 Val sRho: 0.208 Val mAP50: 62.70 Val mAP15: 26.17 Val Loss: 0.060364
+	# New best model at epoch 5
+Training:   5%|▌         | 5/100 [16:03<5:09:27, 195.45s/it]
+Epoch 6/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 6/100:   8%|▊         | 1/13 [00:12<02:33, 12.80s/it][A
+Epoch 6/100:  15%|█▌        | 2/13 [00:26<02:26, 13.28s/it][A
+Epoch 6/100:  23%|██▎       | 3/13 [00:38<02:06, 12.63s/it][A
+Epoch 6/100:  31%|███       | 4/13 [00:51<01:56, 12.92s/it][A
+Epoch 6/100:  38%|███▊      | 5/13 [01:04<01:43, 12.99s/it][A
+Epoch 6/100:  46%|████▌     | 6/13 [01:17<01:30, 12.99s/it][A
+Epoch 6/100:  54%|█████▍    | 7/13 [01:31<01:19, 13.30s/it][A
+Epoch 6/100:  62%|██████▏   | 8/13 [01:44<01:05, 13.20s/it][A
+Epoch 6/100:  69%|██████▉   | 9/13 [01:58<00:53, 13.33s/it][A
+Epoch 6/100:  77%|███████▋  | 10/13 [02:11<00:39, 13.24s/it][A
+Epoch 6/100:  85%|████████▍ | 11/13 [02:26<00:27, 13.85s/it][A
+Epoch 6/100:  92%|█████████▏| 12/13 [02:40<00:13, 13.91s/it][A
+Epoch 6/100: 100%|██████████| 13/13 [02:50<00:00, 12.81s/it][A
+                                                            [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:04,  4.18s/it][A
+Evaluating train set: 2it [00:08,  4.03s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.85s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.82s/it][A
+                                                                 [A[Epoch 006] Train kTau: 0.160 Train sRho: 0.229 Train mAP50: 64.00 Train mAP15: 29.16 Train Loss: 0.065254 Val kTau: 0.148 Val sRho: 0.214 Val mAP50: 62.82 Val mAP15: 26.19 Val Loss: 0.061925
+	# New best model at epoch 6
+Training:   6%|▌         | 6/100 [19:08<5:00:38, 191.90s/it]
+Epoch 7/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 7/100:   8%|▊         | 1/13 [00:14<02:49, 14.09s/it][A
+Epoch 7/100:  15%|█▌        | 2/13 [00:27<02:31, 13.74s/it][A
+Epoch 7/100:  23%|██▎       | 3/13 [00:42<02:21, 14.11s/it][A
+Epoch 7/100:  31%|███       | 4/13 [00:56<02:07, 14.13s/it][A
+Epoch 7/100:  38%|███▊      | 5/13 [01:10<01:52, 14.07s/it][A
+Epoch 7/100:  46%|████▌     | 6/13 [01:22<01:33, 13.43s/it][A
+Epoch 7/100:  54%|█████▍    | 7/13 [01:37<01:23, 13.87s/it][A
+Epoch 7/100:  62%|██████▏   | 8/13 [01:52<01:11, 14.21s/it][A
+Epoch 7/100:  69%|██████▉   | 9/13 [02:05<00:55, 13.87s/it][A
+Epoch 7/100:  77%|███████▋  | 10/13 [02:17<00:40, 13.51s/it][A
+Epoch 7/100:  85%|████████▍ | 11/13 [02:31<00:26, 13.43s/it][A
+Epoch 7/100:  92%|█████████▏| 12/13 [02:43<00:13, 13.19s/it][A
+Epoch 7/100: 100%|██████████| 13/13 [02:55<00:00, 12.66s/it][A
+                                                            [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.91s/it][A
+Evaluating train set: 2it [00:07,  3.85s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.68s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.76s/it][A
+                                                                 [A[Epoch 007] Train kTau: 0.153 Train sRho: 0.221 Train mAP50: 63.28 Train mAP15: 29.57 Train Loss: 0.061322 Val kTau: 0.152 Val sRho: 0.221 Val mAP50: 63.47 Val mAP15: 26.70 Val Loss: 0.061054
+	# New best model at epoch 7
+Training:   7%|▋         | 7/100 [22:17<4:55:55, 190.92s/it]
+Epoch 8/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 8/100:   8%|▊         | 1/13 [00:14<02:55, 14.63s/it][A
+Epoch 8/100:  15%|█▌        | 2/13 [00:28<02:34, 14.06s/it][A
+Epoch 8/100:  23%|██▎       | 3/13 [00:40<02:13, 13.39s/it][A
+Epoch 8/100:  31%|███       | 4/13 [00:55<02:04, 13.81s/it][A
+Epoch 8/100:  38%|███▊      | 5/13 [01:09<01:51, 13.92s/it][A
+Epoch 8/100:  46%|████▌     | 6/13 [01:22<01:35, 13.58s/it][A
+Epoch 8/100:  54%|█████▍    | 7/13 [01:37<01:23, 13.95s/it][A
+Epoch 8/100:  62%|██████▏   | 8/13 [01:51<01:10, 14.19s/it][A
+Epoch 8/100:  69%|██████▉   | 9/13 [02:06<00:57, 14.27s/it][A
+Epoch 8/100:  77%|███████▋  | 10/13 [02:18<00:41, 13.77s/it][A
+Epoch 8/100:  85%|████████▍ | 11/13 [02:32<00:27, 13.68s/it][A
+Epoch 8/100:  92%|█████████▏| 12/13 [02:46<00:13, 13.68s/it][A
+Epoch 8/100: 100%|██████████| 13/13 [02:53<00:00, 11.70s/it][A
+                                                            [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.87s/it][A
+Evaluating train set: 2it [00:07,  4.02s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.75s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.78s/it][A
+                                                                 [A[Epoch 008] Train kTau: 0.142 Train sRho: 0.204 Train mAP50: 63.41 Train mAP15: 29.87 Train Loss: 0.057914 Val kTau: 0.158 Val sRho: 0.231 Val mAP50: 63.76 Val mAP15: 26.62 Val Loss: 0.060360
+	# New best model at epoch 8
+Training:   8%|▊         | 8/100 [25:24<4:50:54, 189.72s/it]
+Epoch 9/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 9/100:   8%|▊         | 1/13 [00:14<02:54, 14.51s/it][A
+Epoch 9/100:  15%|█▌        | 2/13 [00:29<02:40, 14.61s/it][A
+Epoch 9/100:  23%|██▎       | 3/13 [00:44<02:30, 15.08s/it][A
+Epoch 9/100:  31%|███       | 4/13 [01:01<02:20, 15.56s/it][A
+Epoch 9/100:  38%|███▊      | 5/13 [01:18<02:08, 16.04s/it][A
+Epoch 9/100:  46%|████▌     | 6/13 [01:32<01:49, 15.67s/it][A
+Epoch 9/100:  54%|█████▍    | 7/13 [01:46<01:30, 15.05s/it][A
+Epoch 9/100:  62%|██████▏   | 8/13 [02:00<01:12, 14.52s/it][A
+Epoch 9/100:  69%|██████▉   | 9/13 [02:15<00:58, 14.64s/it][A
+Epoch 9/100:  77%|███████▋  | 10/13 [02:29<00:44, 14.73s/it][A
+Epoch 9/100:  85%|████████▍ | 11/13 [02:43<00:28, 14.22s/it][A
+Epoch 9/100:  92%|█████████▏| 12/13 [02:56<00:14, 14.01s/it][A
+Epoch 9/100: 100%|██████████| 13/13 [03:06<00:00, 12.66s/it][A
+                                                            [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.93s/it][A
+Evaluating train set: 2it [00:07,  3.88s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.67s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.75s/it][A
+                                                                 [A[Epoch 009] Train kTau: 0.168 Train sRho: 0.243 Train mAP50: 64.61 Train mAP15: 29.16 Train Loss: 0.058966 Val kTau: 0.162 Val sRho: 0.236 Val mAP50: 64.01 Val mAP15: 26.70 Val Loss: 0.060426
+	# New best model at epoch 9
+Training:   9%|▉         | 9/100 [28:44<4:52:31, 192.88s/it]
+Epoch 10/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 10/100:   8%|▊         | 1/13 [00:12<02:29, 12.44s/it][A
+Epoch 10/100:  15%|█▌        | 2/13 [00:27<02:32, 13.82s/it][A
+Epoch 10/100:  23%|██▎       | 3/13 [00:40<02:15, 13.55s/it][A
+Epoch 10/100:  31%|███       | 4/13 [00:55<02:06, 14.03s/it][A
+Epoch 10/100:  38%|███▊      | 5/13 [01:08<01:51, 13.94s/it][A
+Epoch 10/100:  46%|████▌     | 6/13 [01:21<01:34, 13.45s/it][A
+Epoch 10/100:  54%|█████▍    | 7/13 [01:36<01:23, 13.87s/it][A
+Epoch 10/100:  62%|██████▏   | 8/13 [01:50<01:09, 13.96s/it][A
+Epoch 10/100:  69%|██████▉   | 9/13 [02:02<00:53, 13.49s/it][A
+Epoch 10/100:  77%|███████▋  | 10/13 [02:17<00:41, 13.81s/it][A
+Epoch 10/100:  85%|████████▍ | 11/13 [02:31<00:28, 14.02s/it][A
+Epoch 10/100:  92%|█████████▏| 12/13 [02:46<00:14, 14.15s/it][A
+Epoch 10/100: 100%|██████████| 13/13 [02:57<00:00, 13.39s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.88s/it][A
+Evaluating train set: 2it [00:07,  3.78s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.76s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.81s/it][A
+                                                                 [A[Epoch 010] Train kTau: 0.176 Train sRho: 0.254 Train mAP50: 65.20 Train mAP15: 29.74 Train Loss: 0.056949 Val kTau: 0.162 Val sRho: 0.236 Val mAP50: 63.90 Val mAP15: 27.00 Val Loss: 0.060453
+	# New best model at epoch 10
+Training:  10%|█         | 10/100 [31:56<4:48:42, 192.47s/it]
+Epoch 11/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 11/100:   8%|▊         | 1/13 [00:13<02:41, 13.44s/it][A
+Epoch 11/100:  15%|█▌        | 2/13 [00:28<02:38, 14.40s/it][A
+Epoch 11/100:  23%|██▎       | 3/13 [00:43<02:25, 14.51s/it][A
+Epoch 11/100:  31%|███       | 4/13 [00:55<02:02, 13.60s/it][A
+Epoch 11/100:  38%|███▊      | 5/13 [01:09<01:49, 13.73s/it][A
+Epoch 11/100:  46%|████▌     | 6/13 [01:23<01:36, 13.78s/it][A
+Epoch 11/100:  54%|█████▍    | 7/13 [01:38<01:24, 14.14s/it][A
+Epoch 11/100:  62%|██████▏   | 8/13 [01:52<01:10, 14.19s/it][A
+Epoch 11/100:  69%|██████▉   | 9/13 [02:05<00:55, 13.93s/it][A
+Epoch 11/100:  77%|███████▋  | 10/13 [02:19<00:41, 13.82s/it][A
+Epoch 11/100:  85%|████████▍ | 11/13 [02:34<00:28, 14.34s/it][A
+Epoch 11/100:  92%|█████████▏| 12/13 [02:49<00:14, 14.38s/it][A
+Epoch 11/100: 100%|██████████| 13/13 [03:00<00:00, 13.48s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.94s/it][A
+Evaluating train set: 2it [00:08,  4.03s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.95s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.95s/it][A
+                                                                 [A[Epoch 011] Train kTau: 0.171 Train sRho: 0.245 Train mAP50: 64.85 Train mAP15: 31.00 Train Loss: 0.051576 Val kTau: 0.165 Val sRho: 0.240 Val mAP50: 64.17 Val mAP15: 26.99 Val Loss: 0.060224
+	# New best model at epoch 11
+Training:  11%|█         | 11/100 [35:11<4:46:40, 193.27s/it]
+Epoch 12/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 12/100:   8%|▊         | 1/13 [00:14<02:48, 14.05s/it][A
+Epoch 12/100:  15%|█▌        | 2/13 [00:29<02:43, 14.82s/it][A
+Epoch 12/100:  23%|██▎       | 3/13 [00:44<02:30, 15.03s/it][A
+Epoch 12/100:  31%|███       | 4/13 [00:58<02:09, 14.41s/it][A
+Epoch 12/100:  38%|███▊      | 5/13 [01:11<01:52, 14.04s/it][A
+Epoch 12/100:  46%|████▌     | 6/13 [01:24<01:36, 13.82s/it][A
+Epoch 12/100:  54%|█████▍    | 7/13 [01:37<01:21, 13.53s/it][A
+Epoch 12/100:  62%|██████▏   | 8/13 [01:51<01:08, 13.62s/it][A
+Epoch 12/100:  69%|██████▉   | 9/13 [02:04<00:53, 13.46s/it][A
+Epoch 12/100:  77%|███████▋  | 10/13 [02:17<00:39, 13.32s/it][A
+Epoch 12/100:  85%|████████▍ | 11/13 [02:31<00:26, 13.43s/it][A
+Epoch 12/100:  92%|█████████▏| 12/13 [02:43<00:12, 12.91s/it][A
+Epoch 12/100: 100%|██████████| 13/13 [02:54<00:00, 12.42s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.74s/it][A
+Evaluating train set: 2it [00:07,  3.90s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.85s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.90s/it][A
+                                                                 [A[Epoch 012] Train kTau: 0.182 Train sRho: 0.261 Train mAP50: 65.78 Train mAP15: 30.44 Train Loss: 0.056771 Val kTau: 0.168 Val sRho: 0.243 Val mAP50: 64.34 Val mAP15: 27.74 Val Loss: 0.060262
+	# New best model at epoch 12
+Training:  12%|█▏        | 12/100 [38:19<4:41:18, 191.80s/it]
+Epoch 13/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 13/100:   8%|▊         | 1/13 [00:14<02:54, 14.51s/it][A
+Epoch 13/100:  15%|█▌        | 2/13 [00:26<02:23, 13.06s/it][A
+Epoch 13/100:  23%|██▎       | 3/13 [00:40<02:13, 13.30s/it][A
+Epoch 13/100:  31%|███       | 4/13 [00:54<02:02, 13.65s/it][A
+Epoch 13/100:  38%|███▊      | 5/13 [01:07<01:48, 13.53s/it][A
+Epoch 13/100:  46%|████▌     | 6/13 [01:21<01:35, 13.62s/it][A
+Epoch 13/100:  54%|█████▍    | 7/13 [01:35<01:22, 13.83s/it][A
+Epoch 13/100:  62%|██████▏   | 8/13 [01:49<01:09, 13.96s/it][A
+Epoch 13/100:  69%|██████▉   | 9/13 [02:04<00:56, 14.20s/it][A
+Epoch 13/100:  77%|███████▋  | 10/13 [02:18<00:42, 14.21s/it][A
+Epoch 13/100:  85%|████████▍ | 11/13 [02:33<00:28, 14.36s/it][A
+Epoch 13/100:  92%|█████████▏| 12/13 [02:47<00:14, 14.13s/it][A
+Epoch 13/100: 100%|██████████| 13/13 [02:56<00:00, 12.80s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.78s/it][A
+Evaluating train set: 2it [00:07,  3.82s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.73s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.81s/it][A
+                                                                 [A[Epoch 013] Train kTau: 0.202 Train sRho: 0.289 Train mAP50: 66.62 Train mAP15: 32.10 Train Loss: 0.053054 Val kTau: 0.161 Val sRho: 0.234 Val mAP50: 64.24 Val mAP15: 26.59 Val Loss: 0.060327
+Training:  13%|█▎        | 13/100 [41:30<4:37:31, 191.39s/it]
+Epoch 14/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 14/100:   8%|▊         | 1/13 [00:15<03:01, 15.15s/it][A
+Epoch 14/100:  15%|█▌        | 2/13 [00:30<02:45, 15.04s/it][A
+Epoch 14/100:  23%|██▎       | 3/13 [00:43<02:24, 14.43s/it][A
+Epoch 14/100:  31%|███       | 4/13 [00:57<02:06, 14.06s/it][A
+Epoch 14/100:  38%|███▊      | 5/13 [01:11<01:53, 14.19s/it][A
+Epoch 14/100:  46%|████▌     | 6/13 [01:25<01:39, 14.18s/it][A
+Epoch 14/100:  54%|█████▍    | 7/13 [01:38<01:22, 13.68s/it][A
+Epoch 14/100:  62%|██████▏   | 8/13 [01:53<01:10, 14.16s/it][A
+Epoch 14/100:  69%|██████▉   | 9/13 [02:07<00:55, 13.93s/it][A
+Epoch 14/100:  77%|███████▋  | 10/13 [02:21<00:42, 14.14s/it][A
+Epoch 14/100:  85%|████████▍ | 11/13 [02:37<00:29, 14.78s/it][A
+Epoch 14/100:  92%|█████████▏| 12/13 [02:53<00:14, 14.91s/it][A
+Epoch 14/100: 100%|██████████| 13/13 [03:03<00:00, 13.61s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.86s/it][A
+Evaluating train set: 2it [00:07,  3.86s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.84s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.86s/it][A
+                                                                 [A[Epoch 014] Train kTau: 0.189 Train sRho: 0.271 Train mAP50: 66.79 Train mAP15: 32.22 Train Loss: 0.053902 Val kTau: 0.164 Val sRho: 0.238 Val mAP50: 64.48 Val mAP15: 26.93 Val Loss: 0.061324
+Training:  14%|█▍        | 14/100 [44:47<4:37:00, 193.26s/it]
+Epoch 15/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 15/100:   8%|▊         | 1/13 [00:14<02:49, 14.14s/it][A
+Epoch 15/100:  15%|█▌        | 2/13 [00:28<02:39, 14.52s/it][A
+Epoch 15/100:  23%|██▎       | 3/13 [00:42<02:21, 14.18s/it][A
+Epoch 15/100:  31%|███       | 4/13 [00:56<02:04, 13.88s/it][A
+Epoch 15/100:  38%|███▊      | 5/13 [01:09<01:48, 13.58s/it][A
+Epoch 15/100:  46%|████▌     | 6/13 [01:21<01:30, 13.00s/it][A
+Epoch 15/100:  54%|█████▍    | 7/13 [01:34<01:19, 13.28s/it][A
+Epoch 15/100:  62%|██████▏   | 8/13 [01:49<01:07, 13.56s/it][A
+Epoch 15/100:  69%|██████▉   | 9/13 [02:03<00:55, 13.78s/it][A
+Epoch 15/100:  77%|███████▋  | 10/13 [02:17<00:41, 13.86s/it][A
+Epoch 15/100:  85%|████████▍ | 11/13 [02:31<00:27, 13.92s/it][A
+Epoch 15/100:  92%|█████████▏| 12/13 [02:45<00:13, 13.92s/it][A
+Epoch 15/100: 100%|██████████| 13/13 [02:56<00:00, 13.02s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.70s/it][A
+Evaluating train set: 2it [00:07,  3.75s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.68s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.76s/it][A
+                                                                 [A[Epoch 015] Train kTau: 0.201 Train sRho: 0.282 Train mAP50: 66.67 Train mAP15: 33.40 Train Loss: 0.057228 Val kTau: 0.169 Val sRho: 0.244 Val mAP50: 64.55 Val mAP15: 27.83 Val Loss: 0.060222
+	# New best model at epoch 15
+Training:  15%|█▌        | 15/100 [47:57<4:32:15, 192.18s/it]
+Epoch 16/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 16/100:   8%|▊         | 1/13 [00:14<02:56, 14.70s/it][A
+Epoch 16/100:  15%|█▌        | 2/13 [00:27<02:28, 13.48s/it][A
+Epoch 16/100:  23%|██▎       | 3/13 [00:41<02:17, 13.74s/it][A
+Epoch 16/100:  31%|███       | 4/13 [00:55<02:04, 13.85s/it][A
+Epoch 16/100:  38%|███▊      | 5/13 [01:08<01:48, 13.58s/it][A
+Epoch 16/100:  46%|████▌     | 6/13 [01:21<01:34, 13.55s/it][A
+Epoch 16/100:  54%|█████▍    | 7/13 [01:35<01:20, 13.43s/it][A
+Epoch 16/100:  62%|██████▏   | 8/13 [01:48<01:07, 13.42s/it][A
+Epoch 16/100:  69%|██████▉   | 9/13 [02:02<00:54, 13.67s/it][A
+Epoch 16/100:  77%|███████▋  | 10/13 [02:17<00:41, 13.98s/it][A
+Epoch 16/100:  85%|████████▍ | 11/13 [02:31<00:28, 14.02s/it][A
+Epoch 16/100:  92%|█████████▏| 12/13 [02:44<00:13, 13.68s/it][A
+Epoch 16/100: 100%|██████████| 13/13 [02:55<00:00, 13.01s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.96s/it][A
+Evaluating train set: 2it [00:07,  3.96s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.74s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.82s/it][A
+                                                                 [A[Epoch 016] Train kTau: 0.215 Train sRho: 0.304 Train mAP50: 67.75 Train mAP15: 36.41 Train Loss: 0.056413 Val kTau: 0.169 Val sRho: 0.243 Val mAP50: 64.60 Val mAP15: 27.60 Val Loss: 0.060857
+Training:  16%|█▌        | 16/100 [51:07<4:28:02, 191.45s/it]
+Epoch 17/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 17/100:   8%|▊         | 1/13 [00:15<03:03, 15.26s/it][A
+Epoch 17/100:  15%|█▌        | 2/13 [00:29<02:40, 14.58s/it][A
+Epoch 17/100:  23%|██▎       | 3/13 [00:44<02:28, 14.85s/it][A
+Epoch 17/100:  31%|███       | 4/13 [00:58<02:11, 14.63s/it][A
+Epoch 17/100:  38%|███▊      | 5/13 [01:10<01:48, 13.60s/it][A
+Epoch 17/100:  46%|████▌     | 6/13 [01:25<01:38, 14.08s/it][A
+Epoch 17/100:  54%|█████▍    | 7/13 [01:39<01:25, 14.18s/it][A
+Epoch 17/100:  62%|██████▏   | 8/13 [01:55<01:12, 14.45s/it][A
+Epoch 17/100:  69%|██████▉   | 9/13 [02:10<00:59, 14.89s/it][A
+Epoch 17/100:  77%|███████▋  | 10/13 [02:26<00:45, 15.13s/it][A
+Epoch 17/100:  85%|████████▍ | 11/13 [02:41<00:29, 14.95s/it][A
+Epoch 17/100:  92%|█████████▏| 12/13 [02:57<00:15, 15.28s/it][A
+Epoch 17/100: 100%|██████████| 13/13 [03:07<00:00, 13.83s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.79s/it][A
+Evaluating train set: 2it [00:07,  3.85s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.81s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.86s/it][A
+                                                                 [A[Epoch 017] Train kTau: 0.247 Train sRho: 0.351 Train mAP50: 69.96 Train mAP15: 35.40 Train Loss: 0.052026 Val kTau: 0.176 Val sRho: 0.253 Val mAP50: 65.05 Val mAP15: 28.69 Val Loss: 0.060695
+	# New best model at epoch 17
+Training:  17%|█▋        | 17/100 [54:28<4:28:59, 194.45s/it]
+Epoch 18/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 18/100:   8%|▊         | 1/13 [00:14<02:57, 14.78s/it][A
+Epoch 18/100:  15%|█▌        | 2/13 [00:28<02:37, 14.28s/it][A
+Epoch 18/100:  23%|██▎       | 3/13 [00:44<02:30, 15.03s/it][A
+Epoch 18/100:  31%|███       | 4/13 [00:58<02:10, 14.50s/it][A
+Epoch 18/100:  38%|███▊      | 5/13 [01:13<01:56, 14.57s/it][A
+Epoch 18/100:  46%|████▌     | 6/13 [01:27<01:41, 14.46s/it][A
+Epoch 18/100:  54%|█████▍    | 7/13 [01:41<01:26, 14.34s/it][A
+Epoch 18/100:  62%|██████▏   | 8/13 [01:55<01:11, 14.23s/it][A
+Epoch 18/100:  69%|██████▉   | 9/13 [02:08<00:55, 13.76s/it][A
+Epoch 18/100:  77%|███████▋  | 10/13 [02:22<00:42, 14.01s/it][A
+Epoch 18/100:  85%|████████▍ | 11/13 [02:37<00:28, 14.28s/it][A
+Epoch 18/100:  92%|█████████▏| 12/13 [02:50<00:13, 13.79s/it][A
+Epoch 18/100: 100%|██████████| 13/13 [03:00<00:00, 12.88s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.54s/it][A
+Evaluating train set: 2it [00:07,  3.76s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.83s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.85s/it][A
+                                                                 [A[Epoch 018] Train kTau: 0.214 Train sRho: 0.302 Train mAP50: 68.70 Train mAP15: 34.85 Train Loss: 0.053820 Val kTau: 0.179 Val sRho: 0.256 Val mAP50: 65.44 Val mAP15: 29.53 Val Loss: 0.062502
+	# New best model at epoch 18
+Training:  18%|█▊        | 18/100 [57:43<4:25:47, 194.49s/it]
+Epoch 19/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 19/100:   8%|▊         | 1/13 [00:13<02:37, 13.15s/it][A
+Epoch 19/100:  15%|█▌        | 2/13 [00:26<02:25, 13.22s/it][A
+Epoch 19/100:  23%|██▎       | 3/13 [00:40<02:14, 13.45s/it][A
+Epoch 19/100:  31%|███       | 4/13 [00:54<02:03, 13.74s/it][A
+Epoch 19/100:  38%|███▊      | 5/13 [01:07<01:47, 13.44s/it][A
+Epoch 19/100:  46%|████▌     | 6/13 [01:21<01:35, 13.59s/it][A
+Epoch 19/100:  54%|█████▍    | 7/13 [01:34<01:21, 13.58s/it][A
+Epoch 19/100:  62%|██████▏   | 8/13 [01:48<01:08, 13.72s/it][A
+Epoch 19/100:  69%|██████▉   | 9/13 [02:02<00:54, 13.67s/it][A
+Epoch 19/100:  77%|███████▋  | 10/13 [02:14<00:39, 13.12s/it][A
+Epoch 19/100:  85%|████████▍ | 11/13 [02:27<00:26, 13.23s/it][A
+Epoch 19/100:  92%|█████████▏| 12/13 [02:41<00:13, 13.34s/it][A
+Epoch 19/100: 100%|██████████| 13/13 [02:51<00:00, 12.33s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.88s/it][A
+Evaluating train set: 2it [00:07,  3.75s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.71s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.80s/it][A
+                                                                 [A[Epoch 019] Train kTau: 0.243 Train sRho: 0.343 Train mAP50: 70.42 Train mAP15: 36.82 Train Loss: 0.053928 Val kTau: 0.176 Val sRho: 0.252 Val mAP50: 65.05 Val mAP15: 30.03 Val Loss: 0.062129
+Training:  19%|█▉        | 19/100 [1:00:47<4:18:34, 191.54s/it]
+Epoch 20/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 20/100:   8%|▊         | 1/13 [00:14<02:50, 14.17s/it][A
+Epoch 20/100:  15%|█▌        | 2/13 [00:28<02:34, 14.04s/it][A
+Epoch 20/100:  23%|██▎       | 3/13 [00:42<02:21, 14.10s/it][A
+Epoch 20/100:  31%|███       | 4/13 [00:55<02:05, 13.94s/it][A
+Epoch 20/100:  38%|███▊      | 5/13 [01:10<01:53, 14.19s/it][A
+Epoch 20/100:  46%|████▌     | 6/13 [01:23<01:37, 13.90s/it][A
+Epoch 20/100:  54%|█████▍    | 7/13 [01:37<01:21, 13.64s/it][A
+Epoch 20/100:  62%|██████▏   | 8/13 [01:50<01:08, 13.65s/it][A
+Epoch 20/100:  69%|██████▉   | 9/13 [02:05<00:55, 13.87s/it][A
+Epoch 20/100:  77%|███████▋  | 10/13 [02:19<00:41, 13.92s/it][A
+Epoch 20/100:  85%|████████▍ | 11/13 [02:32<00:27, 13.76s/it][A
+Epoch 20/100:  92%|█████████▏| 12/13 [02:43<00:13, 13.04s/it][A
+Epoch 20/100: 100%|██████████| 13/13 [02:55<00:00, 12.48s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.88s/it][A
+Evaluating train set: 2it [00:07,  3.82s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.97s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.89s/it][A
+                                                                 [A[Epoch 020] Train kTau: 0.203 Train sRho: 0.287 Train mAP50: 67.08 Train mAP15: 32.72 Train Loss: 0.053325 Val kTau: 0.168 Val sRho: 0.242 Val mAP50: 64.29 Val mAP15: 28.36 Val Loss: 0.061882
+Training:  20%|██        | 20/100 [1:03:56<4:14:19, 190.74s/it]
+Epoch 21/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 21/100:   8%|▊         | 1/13 [00:13<02:44, 13.72s/it][A
+Epoch 21/100:  15%|█▌        | 2/13 [00:25<02:19, 12.72s/it][A
+Epoch 21/100:  23%|██▎       | 3/13 [00:39<02:13, 13.33s/it][A
+Epoch 21/100:  31%|███       | 4/13 [00:52<01:57, 13.04s/it][A
+Epoch 21/100:  38%|███▊      | 5/13 [01:07<01:49, 13.74s/it][A
+Epoch 21/100:  46%|████▌     | 6/13 [01:21<01:38, 14.00s/it][A
+Epoch 21/100:  54%|█████▍    | 7/13 [01:36<01:25, 14.27s/it][A
+Epoch 21/100:  62%|██████▏   | 8/13 [01:51<01:11, 14.34s/it][A
+Epoch 21/100:  69%|██████▉   | 9/13 [02:03<00:54, 13.71s/it][A
+Epoch 21/100:  77%|███████▋  | 10/13 [02:16<00:40, 13.57s/it][A
+Epoch 21/100:  85%|████████▍ | 11/13 [02:30<00:26, 13.47s/it][A
+Epoch 21/100:  92%|█████████▏| 12/13 [02:43<00:13, 13.49s/it][A
+Epoch 21/100: 100%|██████████| 13/13 [02:53<00:00, 12.52s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.84s/it][A
+Evaluating train set: 2it [00:07,  3.85s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.73s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.82s/it][A
+                                                                 [A[Epoch 021] Train kTau: 0.270 Train sRho: 0.376 Train mAP50: 71.16 Train mAP15: 40.82 Train Loss: 0.052717 Val kTau: 0.175 Val sRho: 0.251 Val mAP50: 64.94 Val mAP15: 28.72 Val Loss: 0.061920
+Training:  21%|██        | 21/100 [1:07:04<4:09:50, 189.75s/it]
+Epoch 22/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 22/100:   8%|▊         | 1/13 [00:14<02:56, 14.69s/it][A
+Epoch 22/100:  15%|█▌        | 2/13 [00:28<02:33, 13.99s/it][A
+Epoch 22/100:  23%|██▎       | 3/13 [00:41<02:18, 13.84s/it][A
+Epoch 22/100:  31%|███       | 4/13 [00:56<02:07, 14.16s/it][A
+Epoch 22/100:  38%|███▊      | 5/13 [01:09<01:48, 13.60s/it][A
+Epoch 22/100:  46%|████▌     | 6/13 [01:23<01:36, 13.75s/it][A
+Epoch 22/100:  54%|█████▍    | 7/13 [01:36<01:22, 13.74s/it][A
+Epoch 22/100:  62%|██████▏   | 8/13 [01:51<01:09, 13.94s/it][A
+Epoch 22/100:  69%|██████▉   | 9/13 [02:05<00:56, 14.16s/it][A
+Epoch 22/100:  77%|███████▋  | 10/13 [02:20<00:42, 14.32s/it][A
+Epoch 22/100:  85%|████████▍ | 11/13 [02:34<00:28, 14.34s/it][A
+Epoch 22/100:  92%|█████████▏| 12/13 [02:48<00:14, 14.15s/it][A
+Epoch 22/100: 100%|██████████| 13/13 [02:57<00:00, 12.56s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.91s/it][A
+Evaluating train set: 2it [00:08,  4.02s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.80s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.87s/it][A
+                                                                 [A[Epoch 022] Train kTau: 0.260 Train sRho: 0.366 Train mAP50: 70.60 Train mAP15: 38.06 Train Loss: 0.049090 Val kTau: 0.174 Val sRho: 0.248 Val mAP50: 64.75 Val mAP15: 29.18 Val Loss: 0.063009
+Training:  22%|██▏       | 22/100 [1:10:15<4:07:23, 190.30s/it]
+Epoch 23/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 23/100:   8%|▊         | 1/13 [00:15<03:01, 15.10s/it][A
+Epoch 23/100:  15%|█▌        | 2/13 [00:30<02:45, 15.04s/it][A
+Epoch 23/100:  23%|██▎       | 3/13 [00:44<02:28, 14.83s/it][A
+Epoch 23/100:  31%|███       | 4/13 [00:57<02:05, 14.00s/it][A
+Epoch 23/100:  38%|███▊      | 5/13 [01:11<01:52, 14.00s/it][A
+Epoch 23/100:  46%|████▌     | 6/13 [01:25<01:37, 13.97s/it][A
+Epoch 23/100:  54%|█████▍    | 7/13 [01:39<01:24, 14.10s/it][A
+Epoch 23/100:  62%|██████▏   | 8/13 [01:54<01:11, 14.32s/it][A
+Epoch 23/100:  69%|██████▉   | 9/13 [02:08<00:57, 14.30s/it][A
+Epoch 23/100:  77%|███████▋  | 10/13 [02:21<00:41, 13.81s/it][A
+Epoch 23/100:  85%|████████▍ | 11/13 [02:36<00:28, 14.07s/it][A
+Epoch 23/100:  92%|█████████▏| 12/13 [02:49<00:13, 13.96s/it][A
+Epoch 23/100: 100%|██████████| 13/13 [02:59<00:00, 12.53s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.94s/it][A
+Evaluating train set: 2it [00:08,  4.03s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.77s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.86s/it][A
+                                                                 [A[Epoch 023] Train kTau: 0.268 Train sRho: 0.376 Train mAP50: 71.01 Train mAP15: 40.50 Train Loss: 0.047309 Val kTau: 0.172 Val sRho: 0.245 Val mAP50: 64.65 Val mAP15: 29.43 Val Loss: 0.062394
+Training:  23%|██▎       | 23/100 [1:13:28<4:05:17, 191.14s/it]
+Epoch 24/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 24/100:   8%|▊         | 1/13 [00:14<02:59, 14.97s/it][A
+Epoch 24/100:  15%|█▌        | 2/13 [00:28<02:37, 14.32s/it][A
+Epoch 24/100:  23%|██▎       | 3/13 [00:40<02:11, 13.15s/it][A
+Epoch 24/100:  31%|███       | 4/13 [00:54<02:01, 13.46s/it][A
+Epoch 24/100:  38%|███▊      | 5/13 [01:06<01:43, 12.90s/it][A
+Epoch 24/100:  46%|████▌     | 6/13 [01:20<01:33, 13.42s/it][A
+Epoch 24/100:  54%|█████▍    | 7/13 [01:34<01:21, 13.50s/it][A
+Epoch 24/100:  62%|██████▏   | 8/13 [01:48<01:08, 13.62s/it][A
+Epoch 24/100:  69%|██████▉   | 9/13 [02:03<00:56, 14.12s/it][A
+Epoch 24/100:  77%|███████▋  | 10/13 [02:15<00:40, 13.49s/it][A
+Epoch 24/100:  85%|████████▍ | 11/13 [02:30<00:27, 13.76s/it][A
+Epoch 24/100:  92%|█████████▏| 12/13 [02:43<00:13, 13.51s/it][A
+Epoch 24/100: 100%|██████████| 13/13 [02:54<00:00, 12.86s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.84s/it][A
+Evaluating train set: 2it [00:07,  3.88s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.77s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.80s/it][A
+                                                                 [A[Epoch 024] Train kTau: 0.254 Train sRho: 0.355 Train mAP50: 70.03 Train mAP15: 41.17 Train Loss: 0.047779 Val kTau: 0.181 Val sRho: 0.257 Val mAP50: 65.62 Val mAP15: 30.51 Val Loss: 0.063509
+	# New best model at epoch 24
+Training:  24%|██▍       | 24/100 [1:16:37<4:00:58, 190.24s/it]
+Epoch 25/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 25/100:   8%|▊         | 1/13 [00:14<02:59, 14.95s/it][A
+Epoch 25/100:  15%|█▌        | 2/13 [00:29<02:40, 14.56s/it][A
+Epoch 25/100:  23%|██▎       | 3/13 [00:42<02:20, 14.05s/it][A
+Epoch 25/100:  31%|███       | 4/13 [00:56<02:06, 14.06s/it][A
+Epoch 25/100:  38%|███▊      | 5/13 [01:09<01:49, 13.63s/it][A
+Epoch 25/100:  46%|████▌     | 6/13 [01:23<01:36, 13.80s/it][A
+Epoch 25/100:  54%|█████▍    | 7/13 [01:38<01:24, 14.11s/it][A
+Epoch 25/100:  62%|██████▏   | 8/13 [01:52<01:10, 14.11s/it][A
+Epoch 25/100:  69%|██████▉   | 9/13 [02:06<00:56, 14.10s/it][A
+Epoch 25/100:  77%|███████▋  | 10/13 [02:20<00:42, 14.01s/it][A
+Epoch 25/100:  85%|████████▍ | 11/13 [02:34<00:28, 14.09s/it][A
+Epoch 25/100:  92%|█████████▏| 12/13 [02:49<00:14, 14.17s/it][A
+Epoch 25/100: 100%|██████████| 13/13 [03:00<00:00, 13.20s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.90s/it][A
+Evaluating train set: 2it [00:07,  3.85s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.73s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.82s/it][A
+                                                                 [A[Epoch 025] Train kTau: 0.259 Train sRho: 0.365 Train mAP50: 70.87 Train mAP15: 37.51 Train Loss: 0.049359 Val kTau: 0.179 Val sRho: 0.253 Val mAP50: 65.24 Val mAP15: 30.62 Val Loss: 0.063333
+Training:  25%|██▌       | 25/100 [1:19:50<3:59:06, 191.29s/it]
+Epoch 26/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 26/100:   8%|▊         | 1/13 [00:14<02:54, 14.51s/it][A
+Epoch 26/100:  15%|█▌        | 2/13 [00:28<02:37, 14.32s/it][A
+Epoch 26/100:  23%|██▎       | 3/13 [00:42<02:19, 13.96s/it][A
+Epoch 26/100:  31%|███       | 4/13 [00:57<02:10, 14.49s/it][A
+Epoch 26/100:  38%|███▊      | 5/13 [01:10<01:51, 13.94s/it][A
+Epoch 26/100:  46%|████▌     | 6/13 [01:24<01:38, 14.06s/it][A
+Epoch 26/100:  54%|█████▍    | 7/13 [01:39<01:25, 14.22s/it][A
+Epoch 26/100:  62%|██████▏   | 8/13 [01:52<01:10, 14.02s/it][A
+Epoch 26/100:  69%|██████▉   | 9/13 [02:07<00:57, 14.29s/it][A
+Epoch 26/100:  77%|███████▋  | 10/13 [02:21<00:42, 14.21s/it][A
+Epoch 26/100:  85%|████████▍ | 11/13 [02:36<00:28, 14.28s/it][A
+Epoch 26/100:  92%|█████████▏| 12/13 [02:52<00:14, 14.78s/it][A
+Epoch 26/100: 100%|██████████| 13/13 [03:01<00:00, 13.20s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.83s/it][A
+Evaluating train set: 2it [00:07,  3.88s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.83s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.86s/it][A
+                                                                 [A[Epoch 026] Train kTau: 0.238 Train sRho: 0.332 Train mAP50: 69.35 Train mAP15: 37.75 Train Loss: 0.047341 Val kTau: 0.172 Val sRho: 0.245 Val mAP50: 64.63 Val mAP15: 29.85 Val Loss: 0.064794
+Training:  26%|██▌       | 26/100 [1:23:06<3:57:29, 192.57s/it]
+Epoch 27/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 27/100:   8%|▊         | 1/13 [00:13<02:46, 13.87s/it][A
+Epoch 27/100:  15%|█▌        | 2/13 [00:28<02:39, 14.46s/it][A
+Epoch 27/100:  23%|██▎       | 3/13 [00:43<02:27, 14.80s/it][A
+Epoch 27/100:  31%|███       | 4/13 [00:55<02:00, 13.36s/it][A
+Epoch 27/100:  38%|███▊      | 5/13 [01:07<01:43, 12.89s/it][A
+Epoch 27/100:  46%|████▌     | 6/13 [01:21<01:32, 13.22s/it][A
+Epoch 27/100:  54%|█████▍    | 7/13 [01:34<01:20, 13.42s/it][A
+Epoch 27/100:  62%|██████▏   | 8/13 [01:49<01:09, 13.81s/it][A
+Epoch 27/100:  69%|██████▉   | 9/13 [02:03<00:55, 13.82s/it][A
+Epoch 27/100:  77%|███████▋  | 10/13 [02:17<00:41, 13.88s/it][A
+Epoch 27/100:  85%|████████▍ | 11/13 [02:31<00:27, 13.96s/it][A
+Epoch 27/100:  92%|█████████▏| 12/13 [02:43<00:13, 13.48s/it][A
+Epoch 27/100: 100%|██████████| 13/13 [02:56<00:00, 13.10s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.84s/it][A
+Evaluating train set: 2it [00:07,  3.68s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.71s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.80s/it][A
+                                                                 [A[Epoch 027] Train kTau: 0.285 Train sRho: 0.402 Train mAP50: 73.25 Train mAP15: 38.33 Train Loss: 0.048285 Val kTau: 0.183 Val sRho: 0.260 Val mAP50: 65.49 Val mAP15: 31.02 Val Loss: 0.063273
+	# New best model at epoch 27
+Training:  27%|██▋       | 27/100 [1:26:15<3:53:10, 191.65s/it]
+Epoch 28/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 28/100:   8%|▊         | 1/13 [00:14<02:59, 14.98s/it][A
+Epoch 28/100:  15%|█▌        | 2/13 [00:28<02:34, 14.09s/it][A
+Epoch 28/100:  23%|██▎       | 3/13 [00:41<02:17, 13.76s/it][A
+Epoch 28/100:  31%|███       | 4/13 [00:54<02:00, 13.40s/it][A
+Epoch 28/100:  38%|███▊      | 5/13 [01:09<01:51, 13.94s/it][A
+Epoch 28/100:  46%|████▌     | 6/13 [01:23<01:36, 13.83s/it][A
+Epoch 28/100:  54%|█████▍    | 7/13 [01:36<01:22, 13.69s/it][A
+Epoch 28/100:  62%|██████▏   | 8/13 [01:50<01:08, 13.72s/it][A
+Epoch 28/100:  69%|██████▉   | 9/13 [02:03<00:53, 13.47s/it][A
+Epoch 28/100:  77%|███████▋  | 10/13 [02:17<00:41, 13.80s/it][A
+Epoch 28/100:  85%|████████▍ | 11/13 [02:29<00:26, 13.19s/it][A
+Epoch 28/100:  92%|█████████▏| 12/13 [02:43<00:13, 13.44s/it][A
+Epoch 28/100: 100%|██████████| 13/13 [02:54<00:00, 12.79s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.81s/it][A
+Evaluating train set: 2it [00:07,  3.89s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.83s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.84s/it][A
+                                                                 [A[Epoch 028] Train kTau: 0.292 Train sRho: 0.408 Train mAP50: 72.70 Train mAP15: 41.81 Train Loss: 0.044921 Val kTau: 0.178 Val sRho: 0.252 Val mAP50: 65.11 Val mAP15: 31.16 Val Loss: 0.063663
+Training:  28%|██▊       | 28/100 [1:29:24<3:48:54, 190.75s/it]
+Epoch 29/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 29/100:   8%|▊         | 1/13 [00:14<02:52, 14.34s/it][A
+Epoch 29/100:  15%|█▌        | 2/13 [00:28<02:35, 14.11s/it][A
+Epoch 29/100:  23%|██▎       | 3/13 [00:39<02:08, 12.83s/it][A
+Epoch 29/100:  31%|███       | 4/13 [00:54<02:01, 13.45s/it][A
+Epoch 29/100:  38%|███▊      | 5/13 [01:08<01:51, 13.89s/it][A
+Epoch 29/100:  46%|████▌     | 6/13 [01:22<01:37, 13.87s/it][A
+Epoch 29/100:  54%|█████▍    | 7/13 [01:36<01:23, 13.95s/it][A
+Epoch 29/100:  62%|██████▏   | 8/13 [01:50<01:10, 14.08s/it][A
+Epoch 29/100:  69%|██████▉   | 9/13 [02:04<00:55, 13.96s/it][A
+Epoch 29/100:  77%|███████▋  | 10/13 [02:18<00:41, 13.77s/it][A
+Epoch 29/100:  85%|████████▍ | 11/13 [02:31<00:27, 13.64s/it][A
+Epoch 29/100:  92%|█████████▏| 12/13 [02:44<00:13, 13.39s/it][A
+Epoch 29/100: 100%|██████████| 13/13 [02:55<00:00, 12.68s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.90s/it][A
+Evaluating train set: 2it [00:07,  3.82s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.69s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.75s/it][A
+                                                                 [A[Epoch 029] Train kTau: 0.274 Train sRho: 0.383 Train mAP50: 72.15 Train mAP15: 41.01 Train Loss: 0.046942 Val kTau: 0.181 Val sRho: 0.255 Val mAP50: 65.51 Val mAP15: 31.54 Val Loss: 0.063908
+Training:  29%|██▉       | 29/100 [1:32:33<3:44:59, 190.13s/it]
+Epoch 30/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 30/100:   8%|▊         | 1/13 [00:14<02:49, 14.14s/it][A
+Epoch 30/100:  15%|█▌        | 2/13 [00:28<02:38, 14.44s/it][A
+Epoch 30/100:  23%|██▎       | 3/13 [00:43<02:23, 14.37s/it][A
+Epoch 30/100:  31%|███       | 4/13 [00:57<02:08, 14.33s/it][A
+Epoch 30/100:  38%|███▊      | 5/13 [01:11<01:53, 14.18s/it][A
+Epoch 30/100:  46%|████▌     | 6/13 [01:24<01:37, 13.92s/it][A
+Epoch 30/100:  54%|█████▍    | 7/13 [01:38<01:23, 13.88s/it][A
+Epoch 30/100:  62%|██████▏   | 8/13 [01:51<01:07, 13.59s/it][A
+Epoch 30/100:  69%|██████▉   | 9/13 [02:03<00:52, 13.19s/it][A
+Epoch 30/100:  77%|███████▋  | 10/13 [02:18<00:41, 13.67s/it][A
+Epoch 30/100:  85%|████████▍ | 11/13 [02:30<00:26, 13.22s/it][A
+Epoch 30/100:  92%|█████████▏| 12/13 [02:45<00:13, 13.74s/it][A
+Epoch 30/100: 100%|██████████| 13/13 [02:56<00:00, 12.83s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.92s/it][A
+Evaluating train set: 2it [00:07,  3.87s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.69s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.77s/it][A
+                                                                 [A[Epoch 030] Train kTau: 0.325 Train sRho: 0.451 Train mAP50: 74.85 Train mAP15: 42.75 Train Loss: 0.042719 Val kTau: 0.187 Val sRho: 0.264 Val mAP50: 65.71 Val mAP15: 31.26 Val Loss: 0.065155
+	# New best model at epoch 30
+Training:  30%|███       | 30/100 [1:35:43<3:41:47, 190.10s/it]
+Epoch 31/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 31/100:   8%|▊         | 1/13 [00:15<03:01, 15.11s/it][A
+Epoch 31/100:  15%|█▌        | 2/13 [00:28<02:37, 14.30s/it][A
+Epoch 31/100:  23%|██▎       | 3/13 [00:42<02:18, 13.81s/it][A
+Epoch 31/100:  31%|███       | 4/13 [00:56<02:07, 14.17s/it][A
+Epoch 31/100:  38%|███▊      | 5/13 [01:08<01:45, 13.24s/it][A
+Epoch 31/100:  46%|████▌     | 6/13 [01:22<01:34, 13.47s/it][A
+Epoch 31/100:  54%|█████▍    | 7/13 [01:35<01:20, 13.47s/it][A
+Epoch 31/100:  62%|██████▏   | 8/13 [01:49<01:07, 13.56s/it][A
+Epoch 31/100:  69%|██████▉   | 9/13 [02:04<00:55, 13.96s/it][A
+Epoch 31/100:  77%|███████▋  | 10/13 [02:18<00:42, 14.05s/it][A
+Epoch 31/100:  85%|████████▍ | 11/13 [02:31<00:27, 13.76s/it][A
+Epoch 31/100:  92%|█████████▏| 12/13 [02:45<00:13, 13.77s/it][A
+Epoch 31/100: 100%|██████████| 13/13 [02:56<00:00, 12.90s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.93s/it][A
+Evaluating train set: 2it [00:07,  3.85s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.81s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.87s/it][A
+                                                                 [A[Epoch 031] Train kTau: 0.316 Train sRho: 0.439 Train mAP50: 74.98 Train mAP15: 41.93 Train Loss: 0.043740 Val kTau: 0.179 Val sRho: 0.252 Val mAP50: 64.97 Val mAP15: 30.98 Val Loss: 0.064678
+Training:  31%|███       | 31/100 [1:38:53<3:38:38, 190.13s/it]
+Epoch 32/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 32/100:   8%|▊         | 1/13 [00:14<02:53, 14.42s/it][A
+Epoch 32/100:  15%|█▌        | 2/13 [00:28<02:38, 14.42s/it][A
+Epoch 32/100:  23%|██▎       | 3/13 [00:43<02:25, 14.57s/it][A
+Epoch 32/100:  31%|███       | 4/13 [00:58<02:12, 14.77s/it][A
+Epoch 32/100:  38%|███▊      | 5/13 [01:12<01:55, 14.46s/it][A
+Epoch 32/100:  46%|████▌     | 6/13 [01:27<01:41, 14.47s/it][A
+Epoch 32/100:  54%|█████▍    | 7/13 [01:41<01:26, 14.47s/it][A
+Epoch 32/100:  62%|██████▏   | 8/13 [01:54<01:10, 14.12s/it][A
+Epoch 32/100:  69%|██████▉   | 9/13 [02:09<00:56, 14.23s/it][A
+Epoch 32/100:  77%|███████▋  | 10/13 [02:20<00:40, 13.43s/it][A
+Epoch 32/100:  85%|████████▍ | 11/13 [02:34<00:27, 13.55s/it][A
+Epoch 32/100:  92%|█████████▏| 12/13 [02:47<00:13, 13.15s/it][A
+Epoch 32/100: 100%|██████████| 13/13 [02:57<00:00, 12.38s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.91s/it][A
+Evaluating train set: 2it [00:07,  3.81s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.65s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.77s/it][A
+                                                                 [A[Epoch 032] Train kTau: 0.270 Train sRho: 0.377 Train mAP50: 72.48 Train mAP15: 42.56 Train Loss: 0.044040 Val kTau: 0.184 Val sRho: 0.259 Val mAP50: 65.49 Val mAP15: 31.46 Val Loss: 0.065074
+Training:  32%|███▏      | 32/100 [1:42:04<3:35:48, 190.43s/it]
+Epoch 33/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 33/100:   8%|▊         | 1/13 [00:14<02:51, 14.30s/it][A
+Epoch 33/100:  15%|█▌        | 2/13 [00:27<02:29, 13.55s/it][A
+Epoch 33/100:  23%|██▎       | 3/13 [00:41<02:17, 13.70s/it][A
+Epoch 33/100:  31%|███       | 4/13 [00:54<02:03, 13.71s/it][A
+Epoch 33/100:  38%|███▊      | 5/13 [01:08<01:49, 13.69s/it][A
+Epoch 33/100:  46%|████▌     | 6/13 [01:23<01:38, 14.02s/it][A
+Epoch 33/100:  54%|█████▍    | 7/13 [01:39<01:28, 14.74s/it][A
+Epoch 33/100:  62%|██████▏   | 8/13 [01:53<01:12, 14.47s/it][A
+Epoch 33/100:  69%|██████▉   | 9/13 [02:07<00:57, 14.45s/it][A
+Epoch 33/100:  77%|███████▋  | 10/13 [02:20<00:41, 13.98s/it][A
+Epoch 33/100:  85%|████████▍ | 11/13 [02:32<00:26, 13.42s/it][A
+Epoch 33/100:  92%|█████████▏| 12/13 [02:46<00:13, 13.43s/it][A
+Epoch 33/100: 100%|██████████| 13/13 [02:56<00:00, 12.34s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.85s/it][A
+Evaluating train set: 2it [00:07,  3.87s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.78s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.81s/it][A
+                                                                 [A[Epoch 033] Train kTau: 0.301 Train sRho: 0.420 Train mAP50: 74.14 Train mAP15: 42.85 Train Loss: 0.040957 Val kTau: 0.187 Val sRho: 0.262 Val mAP50: 65.71 Val mAP15: 31.90 Val Loss: 0.064838
+Training:  33%|███▎      | 33/100 [1:45:14<3:32:25, 190.23s/it]
+Epoch 34/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 34/100:   8%|▊         | 1/13 [00:13<02:45, 13.80s/it][A
+Epoch 34/100:  15%|█▌        | 2/13 [00:28<02:39, 14.51s/it][A
+Epoch 34/100:  23%|██▎       | 3/13 [00:42<02:20, 14.07s/it][A
+Epoch 34/100:  31%|███       | 4/13 [00:55<02:04, 13.84s/it][A
+Epoch 34/100:  38%|███▊      | 5/13 [01:07<01:44, 13.03s/it][A
+Epoch 34/100:  46%|████▌     | 6/13 [01:17<01:24, 12.14s/it][A
+Epoch 34/100:  54%|█████▍    | 7/13 [01:31<01:16, 12.69s/it][A
+Epoch 34/100:  62%|██████▏   | 8/13 [01:44<01:04, 12.88s/it][A
+Epoch 34/100:  69%|██████▉   | 9/13 [01:58<00:52, 13.13s/it][A
+Epoch 34/100:  77%|███████▋  | 10/13 [02:10<00:38, 12.68s/it][A
+Epoch 34/100:  85%|████████▍ | 11/13 [02:24<00:26, 13.20s/it][A
+Epoch 34/100:  92%|█████████▏| 12/13 [02:39<00:13, 13.55s/it][A
+Epoch 34/100: 100%|██████████| 13/13 [02:50<00:00, 12.85s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.62s/it][A
+Evaluating train set: 2it [00:07,  3.73s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.71s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.79s/it][A
+                                                                 [A[Epoch 034] Train kTau: 0.337 Train sRho: 0.470 Train mAP50: 76.44 Train mAP15: 43.60 Train Loss: 0.044570 Val kTau: 0.189 Val sRho: 0.265 Val mAP50: 65.95 Val mAP15: 32.96 Val Loss: 0.065697
+	# New best model at epoch 34
+Training:  34%|███▍      | 34/100 [1:48:18<3:27:05, 188.26s/it]
+Epoch 35/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 35/100:   8%|▊         | 1/13 [00:14<02:58, 14.84s/it][A
+Epoch 35/100:  15%|█▌        | 2/13 [00:28<02:36, 14.21s/it][A
+Epoch 35/100:  23%|██▎       | 3/13 [00:42<02:21, 14.20s/it][A
+Epoch 35/100:  31%|███       | 4/13 [00:55<02:03, 13.70s/it][A
+Epoch 35/100:  38%|███▊      | 5/13 [01:08<01:48, 13.52s/it][A
+Epoch 35/100:  46%|████▌     | 6/13 [01:21<01:33, 13.29s/it][A
+Epoch 35/100:  54%|█████▍    | 7/13 [01:35<01:20, 13.35s/it][A
+Epoch 35/100:  62%|██████▏   | 8/13 [01:47<01:05, 13.09s/it][A
+Epoch 35/100:  69%|██████▉   | 9/13 [02:00<00:52, 13.09s/it][A
+Epoch 35/100:  77%|███████▋  | 10/13 [02:14<00:40, 13.39s/it][A
+Epoch 35/100:  85%|████████▍ | 11/13 [02:28<00:27, 13.51s/it][A
+Epoch 35/100:  92%|█████████▏| 12/13 [02:42<00:13, 13.68s/it][A
+Epoch 35/100: 100%|██████████| 13/13 [02:54<00:00, 13.12s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.89s/it][A
+Evaluating train set: 2it [00:07,  3.85s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.94s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.92s/it][A
+                                                                 [A[Epoch 035] Train kTau: 0.315 Train sRho: 0.436 Train mAP50: 74.80 Train mAP15: 42.27 Train Loss: 0.040814 Val kTau: 0.184 Val sRho: 0.259 Val mAP50: 65.30 Val mAP15: 31.20 Val Loss: 0.066112
+Training:  35%|███▌      | 35/100 [1:51:26<3:24:01, 188.33s/it]
+Epoch 36/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 36/100:   8%|▊         | 1/13 [00:14<02:52, 14.40s/it][A
+Epoch 36/100:  15%|█▌        | 2/13 [00:28<02:33, 13.96s/it][A
+Epoch 36/100:  23%|██▎       | 3/13 [00:43<02:24, 14.46s/it][A
+Epoch 36/100:  31%|███       | 4/13 [00:55<02:02, 13.64s/it][A
+Epoch 36/100:  38%|███▊      | 5/13 [01:07<01:43, 12.93s/it][A
+Epoch 36/100:  46%|████▌     | 6/13 [01:20<01:32, 13.15s/it][A
+Epoch 36/100:  54%|█████▍    | 7/13 [01:32<01:15, 12.59s/it][A
+Epoch 36/100:  62%|██████▏   | 8/13 [01:45<01:03, 12.67s/it][A
+Epoch 36/100:  69%|██████▉   | 9/13 [01:59<00:52, 13.23s/it][A
+Epoch 36/100:  77%|███████▋  | 10/13 [02:13<00:40, 13.57s/it][A
+Epoch 36/100:  85%|████████▍ | 11/13 [02:27<00:27, 13.76s/it][A
+Epoch 36/100:  92%|█████████▏| 12/13 [02:42<00:13, 13.85s/it][A
+Epoch 36/100: 100%|██████████| 13/13 [02:54<00:00, 13.50s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.98s/it][A
+Evaluating train set: 2it [00:07,  3.99s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.72s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.79s/it][A
+                                                                 [A[Epoch 036] Train kTau: 0.275 Train sRho: 0.383 Train mAP50: 71.07 Train mAP15: 42.01 Train Loss: 0.040316 Val kTau: 0.188 Val sRho: 0.263 Val mAP50: 65.54 Val mAP15: 31.79 Val Loss: 0.067184
+Training:  36%|███▌      | 36/100 [1:54:35<3:20:57, 188.41s/it]
+Epoch 37/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 37/100:   8%|▊         | 1/13 [00:15<03:01, 15.15s/it][A
+Epoch 37/100:  15%|█▌        | 2/13 [00:29<02:43, 14.84s/it][A
+Epoch 37/100:  23%|██▎       | 3/13 [00:41<02:13, 13.32s/it][A
+Epoch 37/100:  31%|███       | 4/13 [00:55<02:02, 13.61s/it][A
+Epoch 37/100:  38%|███▊      | 5/13 [01:08<01:47, 13.46s/it][A
+Epoch 37/100:  46%|████▌     | 6/13 [01:22<01:34, 13.50s/it][A
+Epoch 37/100:  54%|█████▍    | 7/13 [01:35<01:21, 13.51s/it][A
+Epoch 37/100:  62%|██████▏   | 8/13 [01:49<01:07, 13.47s/it][A
+Epoch 37/100:  69%|██████▉   | 9/13 [02:02<00:54, 13.52s/it][A
+Epoch 37/100:  77%|███████▋  | 10/13 [02:16<00:41, 13.70s/it][A
+Epoch 37/100:  85%|████████▍ | 11/13 [02:29<00:27, 13.53s/it][A
+Epoch 37/100:  92%|█████████▏| 12/13 [02:44<00:13, 13.76s/it][A
+Epoch 37/100: 100%|██████████| 13/13 [02:54<00:00, 12.76s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.95s/it][A
+Evaluating train set: 2it [00:07,  3.90s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.74s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.81s/it][A
+                                                                 [A[Epoch 037] Train kTau: 0.326 Train sRho: 0.452 Train mAP50: 75.19 Train mAP15: 42.66 Train Loss: 0.039039 Val kTau: 0.188 Val sRho: 0.264 Val mAP50: 65.59 Val mAP15: 32.23 Val Loss: 0.065573
+Training:  37%|███▋      | 37/100 [1:57:43<3:17:49, 188.40s/it]
+Epoch 38/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 38/100:   8%|▊         | 1/13 [00:13<02:38, 13.20s/it][A
+Epoch 38/100:  15%|█▌        | 2/13 [00:27<02:33, 13.98s/it][A
+Epoch 38/100:  23%|██▎       | 3/13 [00:41<02:19, 13.98s/it][A
+Epoch 38/100:  31%|███       | 4/13 [00:55<02:06, 14.01s/it][A
+Epoch 38/100:  38%|███▊      | 5/13 [01:09<01:52, 14.07s/it][A
+Epoch 38/100:  46%|████▌     | 6/13 [01:25<01:41, 14.51s/it][A
+Epoch 38/100:  54%|█████▍    | 7/13 [01:38<01:24, 14.12s/it][A
+Epoch 38/100:  62%|██████▏   | 8/13 [01:52<01:10, 14.15s/it][A
+Epoch 38/100:  69%|██████▉   | 9/13 [02:06<00:55, 13.98s/it][A
+Epoch 38/100:  77%|███████▋  | 10/13 [02:20<00:42, 14.01s/it][A
+Epoch 38/100:  85%|████████▍ | 11/13 [02:34<00:28, 14.06s/it][A
+Epoch 38/100:  92%|█████████▏| 12/13 [02:48<00:14, 14.08s/it][A
+Epoch 38/100: 100%|██████████| 13/13 [02:59<00:00, 12.96s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.85s/it][A
+Evaluating train set: 2it [00:07,  3.80s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.84s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.86s/it][A
+                                                                 [A[Epoch 038] Train kTau: 0.324 Train sRho: 0.450 Train mAP50: 75.06 Train mAP15: 43.48 Train Loss: 0.043155 Val kTau: 0.185 Val sRho: 0.259 Val mAP50: 65.16 Val mAP15: 30.81 Val Loss: 0.068067
+Training:  38%|███▊      | 38/100 [2:00:56<3:16:03, 189.73s/it]
+Epoch 39/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 39/100:   8%|▊         | 1/13 [00:14<02:49, 14.10s/it][A
+Epoch 39/100:  15%|█▌        | 2/13 [00:27<02:29, 13.59s/it][A
+Epoch 39/100:  23%|██▎       | 3/13 [00:40<02:11, 13.19s/it][A
+Epoch 39/100:  31%|███       | 4/13 [00:53<01:59, 13.31s/it][A
+Epoch 39/100:  38%|███▊      | 5/13 [01:06<01:46, 13.36s/it][A
+Epoch 39/100:  46%|████▌     | 6/13 [01:20<01:33, 13.36s/it][A
+Epoch 39/100:  54%|█████▍    | 7/13 [01:33<01:20, 13.41s/it][A
+Epoch 39/100:  62%|██████▏   | 8/13 [01:47<01:07, 13.56s/it][A
+Epoch 39/100:  69%|██████▉   | 9/13 [02:01<00:54, 13.73s/it][A
+Epoch 39/100:  77%|███████▋  | 10/13 [02:15<00:40, 13.64s/it][A
+Epoch 39/100:  85%|████████▍ | 11/13 [02:28<00:27, 13.61s/it][A
+Epoch 39/100:  92%|█████████▏| 12/13 [02:42<00:13, 13.72s/it][A
+Epoch 39/100: 100%|██████████| 13/13 [02:54<00:00, 13.02s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.78s/it][A
+Evaluating train set: 2it [00:07,  3.79s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.89s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.90s/it][A
+                                                                 [A[Epoch 039] Train kTau: 0.340 Train sRho: 0.472 Train mAP50: 75.91 Train mAP15: 47.35 Train Loss: 0.038972 Val kTau: 0.193 Val sRho: 0.269 Val mAP50: 65.85 Val mAP15: 32.47 Val Loss: 0.067613
+	# New best model at epoch 39
+Training:  39%|███▉      | 39/100 [2:04:04<3:12:21, 189.21s/it]
+Epoch 40/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 40/100:   8%|▊         | 1/13 [00:14<02:49, 14.11s/it][A
+Epoch 40/100:  15%|█▌        | 2/13 [00:27<02:33, 13.95s/it][A
+Epoch 40/100:  23%|██▎       | 3/13 [00:41<02:17, 13.72s/it][A
+Epoch 40/100:  31%|███       | 4/13 [00:55<02:05, 13.97s/it][A
+Epoch 40/100:  38%|███▊      | 5/13 [01:08<01:48, 13.56s/it][A
+Epoch 40/100:  46%|████▌     | 6/13 [01:21<01:33, 13.32s/it][A
+Epoch 40/100:  54%|█████▍    | 7/13 [01:33<01:17, 12.87s/it][A
+Epoch 40/100:  62%|██████▏   | 8/13 [01:46<01:04, 12.85s/it][A
+Epoch 40/100:  69%|██████▉   | 9/13 [01:58<00:50, 12.73s/it][A
+Epoch 40/100:  77%|███████▋  | 10/13 [02:11<00:38, 12.84s/it][A
+Epoch 40/100:  85%|████████▍ | 11/13 [02:25<00:26, 13.07s/it][A
+Epoch 40/100:  92%|█████████▏| 12/13 [02:38<00:13, 13.05s/it][A
+Epoch 40/100: 100%|██████████| 13/13 [02:49<00:00, 12.42s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.74s/it][A
+Evaluating train set: 2it [00:07,  3.75s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.67s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.72s/it][A
+                                                                 [A[Epoch 040] Train kTau: 0.361 Train sRho: 0.497 Train mAP50: 77.38 Train mAP15: 47.16 Train Loss: 0.038210 Val kTau: 0.185 Val sRho: 0.259 Val mAP50: 65.06 Val mAP15: 31.21 Val Loss: 0.068170
+Training:  40%|████      | 40/100 [2:07:06<3:07:12, 187.21s/it]
+Epoch 41/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 41/100:   8%|▊         | 1/13 [00:13<02:39, 13.32s/it][A
+Epoch 41/100:  15%|█▌        | 2/13 [00:27<02:33, 13.95s/it][A
+Epoch 41/100:  23%|██▎       | 3/13 [00:39<02:10, 13.01s/it][A
+Epoch 41/100:  31%|███       | 4/13 [00:53<02:01, 13.47s/it][A
+Epoch 41/100:  38%|███▊      | 5/13 [01:07<01:49, 13.70s/it][A
+Epoch 41/100:  46%|████▌     | 6/13 [01:21<01:35, 13.58s/it][A
+Epoch 41/100:  54%|█████▍    | 7/13 [01:34<01:20, 13.49s/it][A
+Epoch 41/100:  62%|██████▏   | 8/13 [01:47<01:06, 13.33s/it][A
+Epoch 41/100:  69%|██████▉   | 9/13 [02:01<00:54, 13.56s/it][A
+Epoch 41/100:  77%|███████▋  | 10/13 [02:16<00:41, 13.97s/it][A
+Epoch 41/100:  85%|████████▍ | 11/13 [02:30<00:27, 13.99s/it][A
+Epoch 41/100:  92%|█████████▏| 12/13 [02:44<00:13, 13.91s/it][A
+Epoch 41/100: 100%|██████████| 13/13 [02:55<00:00, 13.12s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:04,  4.01s/it][A
+Evaluating train set: 2it [00:07,  3.64s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.76s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.84s/it][A
+                                                                 [A[Epoch 041] Train kTau: 0.318 Train sRho: 0.441 Train mAP50: 75.41 Train mAP15: 45.74 Train Loss: 0.042236 Val kTau: 0.190 Val sRho: 0.265 Val mAP50: 65.39 Val mAP15: 32.08 Val Loss: 0.068806
+Training:  41%|████      | 41/100 [2:10:15<3:04:35, 187.72s/it]
+Epoch 42/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 42/100:   8%|▊         | 1/13 [00:13<02:46, 13.85s/it][A
+Epoch 42/100:  15%|█▌        | 2/13 [00:27<02:33, 13.95s/it][A
+Epoch 42/100:  23%|██▎       | 3/13 [00:41<02:17, 13.77s/it][A
+Epoch 42/100:  31%|███       | 4/13 [00:54<02:00, 13.41s/it][A
+Epoch 42/100:  38%|███▊      | 5/13 [01:08<01:49, 13.63s/it][A
+Epoch 42/100:  46%|████▌     | 6/13 [01:22<01:37, 13.93s/it][A
+Epoch 42/100:  54%|█████▍    | 7/13 [01:35<01:21, 13.55s/it][A
+Epoch 42/100:  62%|██████▏   | 8/13 [01:49<01:08, 13.79s/it][A
+Epoch 42/100:  69%|██████▉   | 9/13 [02:04<00:55, 13.94s/it][A
+Epoch 42/100:  77%|███████▋  | 10/13 [02:17<00:41, 13.74s/it][A
+Epoch 42/100:  85%|████████▍ | 11/13 [02:29<00:26, 13.35s/it][A
+Epoch 42/100:  92%|█████████▏| 12/13 [02:44<00:13, 13.65s/it][A
+Epoch 42/100: 100%|██████████| 13/13 [02:55<00:00, 12.78s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.85s/it][A
+Evaluating train set: 2it [00:07,  3.74s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.73s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.81s/it][A
+                                                                 [A[Epoch 042] Train kTau: 0.350 Train sRho: 0.482 Train mAP50: 76.95 Train mAP15: 49.33 Train Loss: 0.036513 Val kTau: 0.189 Val sRho: 0.264 Val mAP50: 65.33 Val mAP15: 31.63 Val Loss: 0.070053
+Training:  42%|████▏     | 42/100 [2:13:24<3:01:40, 187.94s/it]
+Epoch 43/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 43/100:   8%|▊         | 1/13 [00:14<02:51, 14.29s/it][A
+Epoch 43/100:  15%|█▌        | 2/13 [00:28<02:36, 14.26s/it][A
+Epoch 43/100:  23%|██▎       | 3/13 [00:39<02:08, 12.87s/it][A
+Epoch 43/100:  31%|███       | 4/13 [00:54<02:03, 13.70s/it][A
+Epoch 43/100:  38%|███▊      | 5/13 [01:08<01:50, 13.84s/it][A
+Epoch 43/100:  46%|████▌     | 6/13 [01:22<01:35, 13.69s/it][A
+Epoch 43/100:  54%|█████▍    | 7/13 [01:35<01:22, 13.71s/it][A
+Epoch 43/100:  62%|██████▏   | 8/13 [01:48<01:06, 13.38s/it][A
+Epoch 43/100:  69%|██████▉   | 9/13 [02:01<00:53, 13.37s/it][A
+Epoch 43/100:  77%|███████▋  | 10/13 [02:14<00:39, 13.25s/it][A
+Epoch 43/100:  85%|████████▍ | 11/13 [02:28<00:26, 13.40s/it][A
+Epoch 43/100:  92%|█████████▏| 12/13 [02:42<00:13, 13.38s/it][A
+Epoch 43/100: 100%|██████████| 13/13 [02:52<00:00, 12.52s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.76s/it][A
+Evaluating train set: 2it [00:07,  3.79s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.82s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.81s/it][A
+                                                                 [A[Epoch 043] Train kTau: 0.360 Train sRho: 0.497 Train mAP50: 76.97 Train mAP15: 44.09 Train Loss: 0.037666 Val kTau: 0.189 Val sRho: 0.264 Val mAP50: 65.15 Val mAP15: 31.69 Val Loss: 0.069399
+Training:  43%|████▎     | 43/100 [2:16:30<2:58:00, 187.38s/it]
+Epoch 44/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 44/100:   8%|▊         | 1/13 [00:14<02:48, 14.03s/it][A
+Epoch 44/100:  15%|█▌        | 2/13 [00:28<02:35, 14.16s/it][A
+Epoch 44/100:  23%|██▎       | 3/13 [00:40<02:14, 13.49s/it][A
+Epoch 44/100:  31%|███       | 4/13 [00:54<02:01, 13.49s/it][A
+Epoch 44/100:  38%|███▊      | 5/13 [01:08<01:48, 13.52s/it][A
+Epoch 44/100:  46%|████▌     | 6/13 [01:20<01:32, 13.27s/it][A
+Epoch 44/100:  54%|█████▍    | 7/13 [01:33<01:18, 13.16s/it][A
+Epoch 44/100:  62%|██████▏   | 8/13 [01:46<01:05, 13.07s/it][A
+Epoch 44/100:  69%|██████▉   | 9/13 [01:59<00:52, 13.06s/it][A
+Epoch 44/100:  77%|███████▋  | 10/13 [02:13<00:39, 13.21s/it][A
+Epoch 44/100:  85%|████████▍ | 11/13 [02:27<00:26, 13.45s/it][A
+Epoch 44/100:  92%|█████████▏| 12/13 [02:39<00:13, 13.20s/it][A
+Epoch 44/100: 100%|██████████| 13/13 [02:50<00:00, 12.35s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.99s/it][A
+Evaluating train set: 2it [00:07,  3.74s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.71s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.80s/it][A
+                                                                 [A[Epoch 044] Train kTau: 0.338 Train sRho: 0.468 Train mAP50: 75.38 Train mAP15: 45.09 Train Loss: 0.038792 Val kTau: 0.195 Val sRho: 0.270 Val mAP50: 65.66 Val mAP15: 32.41 Val Loss: 0.069184
+	# New best model at epoch 44
+Training:  44%|████▍     | 44/100 [2:19:34<2:53:52, 186.30s/it]
+Epoch 45/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 45/100:   8%|▊         | 1/13 [00:13<02:38, 13.23s/it][A
+Epoch 45/100:  15%|█▌        | 2/13 [00:26<02:27, 13.37s/it][A
+Epoch 45/100:  23%|██▎       | 3/13 [00:38<02:05, 12.52s/it][A
+Epoch 45/100:  31%|███       | 4/13 [00:51<01:56, 12.94s/it][A
+Epoch 45/100:  38%|███▊      | 5/13 [01:05<01:47, 13.39s/it][A
+Epoch 45/100:  46%|████▌     | 6/13 [01:19<01:34, 13.54s/it][A
+Epoch 45/100:  54%|█████▍    | 7/13 [01:31<01:17, 12.87s/it][A
+Epoch 45/100:  62%|██████▏   | 8/13 [01:46<01:07, 13.46s/it][A
+Epoch 45/100:  69%|██████▉   | 9/13 [01:57<00:51, 12.84s/it][A
+Epoch 45/100:  77%|███████▋  | 10/13 [02:11<00:39, 13.19s/it][A
+Epoch 45/100:  85%|████████▍ | 11/13 [02:25<00:26, 13.33s/it][A
+Epoch 45/100:  92%|█████████▏| 12/13 [02:39<00:13, 13.63s/it][A
+Epoch 45/100: 100%|██████████| 13/13 [02:49<00:00, 12.63s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.90s/it][A
+Evaluating train set: 2it [00:07,  3.78s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.80s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.84s/it][A
+                                                                 [A[Epoch 045] Train kTau: 0.391 Train sRho: 0.538 Train mAP50: 79.03 Train mAP15: 47.02 Train Loss: 0.038087 Val kTau: 0.197 Val sRho: 0.273 Val mAP50: 65.87 Val mAP15: 32.61 Val Loss: 0.070122
+	# New best model at epoch 45
+Training:  45%|████▌     | 45/100 [2:22:37<2:49:59, 185.44s/it]
+Epoch 46/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 46/100:   8%|▊         | 1/13 [00:14<02:54, 14.52s/it][A
+Epoch 46/100:  15%|█▌        | 2/13 [00:28<02:36, 14.22s/it][A
+Epoch 46/100:  23%|██▎       | 3/13 [00:41<02:16, 13.66s/it][A
+Epoch 46/100:  31%|███       | 4/13 [00:55<02:03, 13.71s/it][A
+Epoch 46/100:  38%|███▊      | 5/13 [01:08<01:49, 13.68s/it][A
+Epoch 46/100:  46%|████▌     | 6/13 [01:22<01:35, 13.65s/it][A
+Epoch 46/100:  54%|█████▍    | 7/13 [01:36<01:21, 13.65s/it][A
+Epoch 46/100:  62%|██████▏   | 8/13 [01:50<01:08, 13.74s/it][A
+Epoch 46/100:  69%|██████▉   | 9/13 [02:03<00:54, 13.66s/it][A
+Epoch 46/100:  77%|███████▋  | 10/13 [02:16<00:39, 13.32s/it][A
+Epoch 46/100:  85%|████████▍ | 11/13 [02:30<00:27, 13.64s/it][A
+Epoch 46/100:  92%|█████████▏| 12/13 [02:42<00:12, 13.00s/it][A
+Epoch 46/100: 100%|██████████| 13/13 [02:51<00:00, 11.99s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.94s/it][A
+Evaluating train set: 2it [00:07,  3.92s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.87s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:06<00:00,  2.89s/it][A
+                                                                 [A[Epoch 046] Train kTau: 0.334 Train sRho: 0.463 Train mAP50: 75.88 Train mAP15: 47.85 Train Loss: 0.036926 Val kTau: 0.191 Val sRho: 0.265 Val mAP50: 65.22 Val mAP15: 31.88 Val Loss: 0.070534
+Training:  46%|████▌     | 46/100 [2:25:43<2:46:57, 185.50s/it]
+Epoch 47/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 47/100:   8%|▊         | 1/13 [00:13<02:46, 13.88s/it][A
+Epoch 47/100:  15%|█▌        | 2/13 [00:27<02:32, 13.90s/it][A
+Epoch 47/100:  23%|██▎       | 3/13 [00:41<02:18, 13.90s/it][A
+Epoch 47/100:  31%|███       | 4/13 [00:54<02:01, 13.50s/it][A
+Epoch 47/100:  38%|███▊      | 5/13 [01:05<01:41, 12.70s/it][A
+Epoch 47/100:  46%|████▌     | 6/13 [01:19<01:30, 12.90s/it][A
+Epoch 47/100:  54%|█████▍    | 7/13 [01:32<01:18, 13.13s/it][A
+Epoch 47/100:  62%|██████▏   | 8/13 [01:46<01:06, 13.29s/it][A
+Epoch 47/100:  69%|██████▉   | 9/13 [02:00<00:53, 13.44s/it][A
+Epoch 47/100:  77%|███████▋  | 10/13 [02:14<00:40, 13.58s/it][A
+Epoch 47/100:  85%|████████▍ | 11/13 [02:27<00:26, 13.46s/it][A
+Epoch 47/100:  92%|█████████▏| 12/13 [02:39<00:13, 13.17s/it][A
+Epoch 47/100: 100%|██████████| 13/13 [02:49<00:00, 12.19s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.96s/it][A
+Evaluating train set: 2it [00:07,  3.84s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.78s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.81s/it][A
+                                                                 [A[Epoch 047] Train kTau: 0.360 Train sRho: 0.499 Train mAP50: 76.66 Train mAP15: 47.41 Train Loss: 0.039539 Val kTau: 0.191 Val sRho: 0.265 Val mAP50: 65.16 Val mAP15: 31.23 Val Loss: 0.071975
+Training:  47%|████▋     | 47/100 [2:28:46<2:43:16, 184.85s/it]
+Epoch 48/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 48/100:   8%|▊         | 1/13 [00:12<02:28, 12.40s/it][A
+Epoch 48/100:  15%|█▌        | 2/13 [00:24<02:15, 12.33s/it][A
+Epoch 48/100:  23%|██▎       | 3/13 [00:37<02:03, 12.39s/it][A
+Epoch 48/100:  31%|███       | 4/13 [00:49<01:51, 12.39s/it][A
+Epoch 48/100:  38%|███▊      | 5/13 [01:01<01:37, 12.15s/it][A
+Epoch 48/100:  46%|████▌     | 6/13 [01:14<01:28, 12.67s/it][A
+Epoch 48/100:  54%|█████▍    | 7/13 [01:27<01:16, 12.77s/it][A
+Epoch 48/100:  62%|██████▏   | 8/13 [01:40<01:04, 12.85s/it][A
+Epoch 48/100:  69%|██████▉   | 9/13 [01:53<00:50, 12.65s/it][A
+Epoch 48/100:  77%|███████▋  | 10/13 [02:05<00:38, 12.71s/it][A
+Epoch 48/100:  85%|████████▍ | 11/13 [02:18<00:25, 12.63s/it][A
+Epoch 48/100:  92%|█████████▏| 12/13 [02:31<00:12, 12.70s/it][A
+Epoch 48/100: 100%|██████████| 13/13 [02:41<00:00, 11.98s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.92s/it][A
+Evaluating train set: 2it [00:07,  3.81s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.66s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.77s/it][A
+                                                                 [A[Epoch 048] Train kTau: 0.392 Train sRho: 0.533 Train mAP50: 78.37 Train mAP15: 48.04 Train Loss: 0.035107 Val kTau: 0.193 Val sRho: 0.266 Val mAP50: 65.46 Val mAP15: 31.80 Val Loss: 0.072114
+Training:  48%|████▊     | 48/100 [2:31:41<2:37:39, 181.92s/it]
+Epoch 49/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 49/100:   8%|▊         | 1/13 [00:11<02:22, 11.91s/it][A
+Epoch 49/100:  15%|█▌        | 2/13 [00:24<02:15, 12.29s/it][A
+Epoch 49/100:  23%|██▎       | 3/13 [00:37<02:04, 12.48s/it][A
+Epoch 49/100:  31%|███       | 4/13 [00:50<01:53, 12.64s/it][A
+Epoch 49/100:  38%|███▊      | 5/13 [01:03<01:42, 12.85s/it][A
+Epoch 49/100:  46%|████▌     | 6/13 [01:16<01:29, 12.83s/it][A
+Epoch 49/100:  54%|█████▍    | 7/13 [01:28<01:16, 12.81s/it][A
+Epoch 49/100:  62%|██████▏   | 8/13 [01:40<01:02, 12.51s/it][A
+Epoch 49/100:  69%|██████▉   | 9/13 [01:53<00:50, 12.67s/it][A
+Epoch 49/100:  77%|███████▋  | 10/13 [02:06<00:38, 12.79s/it][A
+Epoch 49/100:  85%|████████▍ | 11/13 [02:19<00:25, 12.66s/it][A
+Epoch 49/100:  92%|█████████▏| 12/13 [02:31<00:12, 12.63s/it][A
+Epoch 49/100: 100%|██████████| 13/13 [02:41<00:00, 11.81s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.83s/it][A
+Evaluating train set: 2it [00:07,  3.73s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.76s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.81s/it][A
+                                                                 [A[Epoch 049] Train kTau: 0.405 Train sRho: 0.555 Train mAP50: 80.15 Train mAP15: 49.69 Train Loss: 0.035484 Val kTau: 0.194 Val sRho: 0.268 Val mAP50: 65.47 Val mAP15: 31.72 Val Loss: 0.072317
+Training:  49%|████▉     | 49/100 [2:34:36<2:32:52, 179.86s/it]
+Epoch 50/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 50/100:   8%|▊         | 1/13 [00:11<02:18, 11.57s/it][A
+Epoch 50/100:  15%|█▌        | 2/13 [00:24<02:14, 12.25s/it][A
+Epoch 50/100:  23%|██▎       | 3/13 [00:37<02:05, 12.56s/it][A
+Epoch 50/100:  31%|███       | 4/13 [00:49<01:52, 12.51s/it][A
+Epoch 50/100:  38%|███▊      | 5/13 [01:02<01:39, 12.49s/it][A
+Epoch 50/100:  46%|████▌     | 6/13 [01:14<01:27, 12.50s/it][A
+Epoch 50/100:  54%|█████▍    | 7/13 [01:27<01:14, 12.49s/it][A
+Epoch 50/100:  62%|██████▏   | 8/13 [01:39<01:01, 12.37s/it][A
+Epoch 50/100:  69%|██████▉   | 9/13 [01:51<00:49, 12.43s/it][A
+Epoch 50/100:  77%|███████▋  | 10/13 [02:03<00:36, 12.28s/it][A
+Epoch 50/100:  85%|████████▍ | 11/13 [02:15<00:24, 12.15s/it][A
+Epoch 50/100:  92%|█████████▏| 12/13 [02:27<00:12, 12.16s/it][A
+Epoch 50/100: 100%|██████████| 13/13 [02:37<00:00, 11.50s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.83s/it][A
+Evaluating train set: 2it [00:07,  3.79s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.71s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.72s/it][A
+                                                                 [A[Epoch 050] Train kTau: 0.397 Train sRho: 0.545 Train mAP50: 79.35 Train mAP15: 52.87 Train Loss: 0.034187 Val kTau: 0.192 Val sRho: 0.266 Val mAP50: 65.49 Val mAP15: 31.56 Val Loss: 0.072714
+Training:  50%|█████     | 50/100 [2:37:27<2:27:41, 177.22s/it]
+Epoch 51/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 51/100:   8%|▊         | 1/13 [00:12<02:28, 12.36s/it][A
+Epoch 51/100:  15%|█▌        | 2/13 [00:23<02:08, 11.64s/it][A
+Epoch 51/100:  23%|██▎       | 3/13 [00:36<02:00, 12.09s/it][A
+Epoch 51/100:  31%|███       | 4/13 [00:48<01:51, 12.34s/it][A
+Epoch 51/100:  38%|███▊      | 5/13 [01:00<01:36, 12.03s/it][A
+Epoch 51/100:  46%|████▌     | 6/13 [01:12<01:25, 12.23s/it][A
+Epoch 51/100:  54%|█████▍    | 7/13 [01:25<01:14, 12.37s/it][A
+Epoch 51/100:  62%|██████▏   | 8/13 [01:37<01:01, 12.24s/it][A
+Epoch 51/100:  69%|██████▉   | 9/13 [01:49<00:48, 12.22s/it][A
+Epoch 51/100:  77%|███████▋  | 10/13 [02:02<00:37, 12.42s/it][A
+Epoch 51/100:  85%|████████▍ | 11/13 [02:15<00:24, 12.49s/it][A
+Epoch 51/100:  92%|█████████▏| 12/13 [02:27<00:12, 12.46s/it][A
+Epoch 51/100: 100%|██████████| 13/13 [02:37<00:00, 11.70s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.82s/it][A
+Evaluating train set: 2it [00:07,  3.89s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.79s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.82s/it][A
+                                                                 [A[Epoch 051] Train kTau: 0.392 Train sRho: 0.538 Train mAP50: 79.32 Train mAP15: 54.52 Train Loss: 0.035438 Val kTau: 0.197 Val sRho: 0.272 Val mAP50: 65.87 Val mAP15: 32.14 Val Loss: 0.073517
+Training:  51%|█████     | 51/100 [2:40:19<2:23:16, 175.44s/it]
+Epoch 52/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 52/100:   8%|▊         | 1/13 [00:12<02:35, 12.92s/it][A
+Epoch 52/100:  15%|█▌        | 2/13 [00:25<02:19, 12.65s/it][A
+Epoch 52/100:  23%|██▎       | 3/13 [00:38<02:06, 12.66s/it][A
+Epoch 52/100:  31%|███       | 4/13 [00:51<01:55, 12.82s/it][A
+Epoch 52/100:  38%|███▊      | 5/13 [01:03<01:42, 12.84s/it][A
+Epoch 52/100:  46%|████▌     | 6/13 [01:16<01:29, 12.80s/it][A
+Epoch 52/100:  54%|█████▍    | 7/13 [01:29<01:16, 12.67s/it][A
+Epoch 52/100:  62%|██████▏   | 8/13 [01:41<01:03, 12.65s/it][A
+Epoch 52/100:  69%|██████▉   | 9/13 [01:54<00:50, 12.59s/it][A
+Epoch 52/100:  77%|███████▋  | 10/13 [02:06<00:37, 12.61s/it][A
+Epoch 52/100:  85%|████████▍ | 11/13 [02:19<00:25, 12.64s/it][A
+Epoch 52/100:  92%|█████████▏| 12/13 [02:31<00:12, 12.52s/it][A
+Epoch 52/100: 100%|██████████| 13/13 [02:41<00:00, 11.73s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.75s/it][A
+Evaluating train set: 2it [00:07,  3.83s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.71s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.77s/it][A
+                                                                 [A[Epoch 052] Train kTau: 0.398 Train sRho: 0.544 Train mAP50: 79.66 Train mAP15: 53.16 Train Loss: 0.034397 Val kTau: 0.192 Val sRho: 0.266 Val mAP50: 65.49 Val mAP15: 31.76 Val Loss: 0.074217
+Training:  52%|█████▏    | 52/100 [2:43:14<2:20:17, 175.36s/it]
+Epoch 53/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 53/100:   8%|▊         | 1/13 [00:11<02:21, 11.75s/it][A
+Epoch 53/100:  15%|█▌        | 2/13 [00:24<02:16, 12.39s/it][A
+Epoch 53/100:  23%|██▎       | 3/13 [00:37<02:04, 12.45s/it][A
+Epoch 53/100:  31%|███       | 4/13 [00:49<01:53, 12.59s/it][A
+Epoch 53/100:  38%|███▊      | 5/13 [01:01<01:39, 12.38s/it][A
+Epoch 53/100:  46%|████▌     | 6/13 [01:16<01:30, 12.99s/it][A
+Epoch 53/100:  54%|█████▍    | 7/13 [01:29<01:19, 13.23s/it][A
+Epoch 53/100:  62%|██████▏   | 8/13 [01:42<01:05, 13.08s/it][A
+Epoch 53/100:  69%|██████▉   | 9/13 [01:54<00:51, 12.76s/it][A
+Epoch 53/100:  77%|███████▋  | 10/13 [02:07<00:38, 12.70s/it][A
+Epoch 53/100:  85%|████████▍ | 11/13 [02:19<00:25, 12.55s/it][A
+Epoch 53/100:  92%|█████████▏| 12/13 [02:32<00:12, 12.59s/it][A
+Epoch 53/100: 100%|██████████| 13/13 [02:41<00:00, 11.70s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.84s/it][A
+Evaluating train set: 2it [00:07,  3.82s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.63s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.73s/it][A
+                                                                 [A[Epoch 053] Train kTau: 0.401 Train sRho: 0.548 Train mAP50: 80.14 Train mAP15: 52.32 Train Loss: 0.034929 Val kTau: 0.194 Val sRho: 0.269 Val mAP50: 65.77 Val mAP15: 32.05 Val Loss: 0.074595
+Training:  53%|█████▎    | 53/100 [2:46:09<2:17:18, 175.29s/it]
+Epoch 54/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 54/100:   8%|▊         | 1/13 [00:12<02:26, 12.19s/it][A
+Epoch 54/100:  15%|█▌        | 2/13 [00:24<02:17, 12.54s/it][A
+Epoch 54/100:  23%|██▎       | 3/13 [00:37<02:05, 12.60s/it][A
+Epoch 54/100:  31%|███       | 4/13 [00:50<01:54, 12.67s/it][A
+Epoch 54/100:  38%|███▊      | 5/13 [01:03<01:41, 12.67s/it][A
+Epoch 54/100:  46%|████▌     | 6/13 [01:15<01:27, 12.46s/it][A
+Epoch 54/100:  54%|█████▍    | 7/13 [01:27<01:15, 12.55s/it][A
+Epoch 54/100:  62%|██████▏   | 8/13 [01:40<01:03, 12.62s/it][A
+Epoch 54/100:  69%|██████▉   | 9/13 [01:53<00:50, 12.57s/it][A
+Epoch 54/100:  77%|███████▋  | 10/13 [02:05<00:37, 12.64s/it][A
+Epoch 54/100:  85%|████████▍ | 11/13 [02:18<00:25, 12.69s/it][A
+Epoch 54/100:  92%|█████████▏| 12/13 [02:31<00:12, 12.73s/it][A
+Epoch 54/100: 100%|██████████| 13/13 [02:41<00:00, 11.84s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.93s/it][A
+Evaluating train set: 2it [00:07,  3.89s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.76s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.81s/it][A
+                                                                 [A[Epoch 054] Train kTau: 0.419 Train sRho: 0.569 Train mAP50: 81.10 Train mAP15: 53.58 Train Loss: 0.031929 Val kTau: 0.196 Val sRho: 0.271 Val mAP50: 65.76 Val mAP15: 32.17 Val Loss: 0.075531
+Training:  54%|█████▍    | 54/100 [2:49:04<2:14:19, 175.21s/it]
+Epoch 55/100:   0%|          | 0/13 [00:00<?, ?it/s][A
+Epoch 55/100:   8%|▊         | 1/13 [00:11<02:19, 11.66s/it][A
+Epoch 55/100:  15%|█▌        | 2/13 [00:24<02:13, 12.18s/it][A
+Epoch 55/100:  23%|██▎       | 3/13 [00:37<02:05, 12.53s/it][A
+Epoch 55/100:  31%|███       | 4/13 [00:49<01:52, 12.55s/it][A
+Epoch 55/100:  38%|███▊      | 5/13 [01:02<01:40, 12.56s/it][A
+Epoch 55/100:  46%|████▌     | 6/13 [01:14<01:27, 12.43s/it][A
+Epoch 55/100:  54%|█████▍    | 7/13 [01:26<01:14, 12.39s/it][A
+Epoch 55/100:  62%|██████▏   | 8/13 [01:38<01:01, 12.31s/it][A
+Epoch 55/100:  69%|██████▉   | 9/13 [01:51<00:49, 12.42s/it][A
+Epoch 55/100:  77%|███████▋  | 10/13 [02:02<00:35, 12.00s/it][A
+Epoch 55/100:  85%|████████▍ | 11/13 [02:16<00:24, 12.42s/it][A
+Epoch 55/100:  92%|█████████▏| 12/13 [02:29<00:12, 12.80s/it][A
+Epoch 55/100: 100%|██████████| 13/13 [02:39<00:00, 11.94s/it][A
+                                                             [A
+Evaluating train set: 0it [00:00, ?it/s][A
+Evaluating train set: 1it [00:03,  3.89s/it][A
+Evaluating train set: 2it [00:07,  3.81s/it][A
+                                            [A
+Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.74s/it][A
+Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.78s/it][A
+                                                                 [A[Epoch 055] Train kTau: 0.375 Train sRho: 0.516 Train mAP50: 77.45 Train mAP15: 49.09 Train Loss: 0.033846 Val kTau: 0.192 Val sRho: 0.265 Val mAP50: 65.48 Val mAP15: 31.71 Val Loss: 0.076182
+	# Early stopping at epoch 55
+                                                               Evaluating train set: 0it [00:00, ?it/s]Evaluating train set: 1it [00:03,  3.96s/it]Evaluating train set: 2it [00:07,  3.91s/it]                                            Evaluating val set:   0%|          | 0/2 [00:00<?, ?it/s]Evaluating val set:  50%|█████     | 1/2 [00:03<00:03,  3.80s/it]Evaluating val set: 100%|██████████| 2/2 [00:05<00:00,  2.78s/it]                                                                 Evaluating test set:   0%|          | 0/2 [00:00<?, ?it/s]Evaluating test set:  50%|█████     | 1/2 [00:03<00:03,  3.87s/it]Evaluating test set: 100%|██████████| 2/2 [00:04<00:00,  2.23s/it]                                                                  [TRAIN Results] kTau: 0.371 sRho: 0.508 mAP50: 77.68 mAP15: 48.48
+[  VAL Results] kTau: 0.197 sRho: 0.273 mAP50: 65.87 mAP15: 32.61
+[ TEST Results] kTau: 0.129 sRho: 0.183 mAP50: 61.26 mAP15: 30.37
+

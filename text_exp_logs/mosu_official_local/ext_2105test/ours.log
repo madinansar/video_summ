@@ -1,0 +1,21 @@
+device cpu; train_keys 819, val_keys 100, test_keys 2105
+   seed 0: CTVSUM V trained + scored (300s)
+   seed 0: CTVSUM T trained + scored (574s)
+   seed 0: prior for 3024 videos (587s)
+/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/pytorch-CTVSUM/.venv/lib/python3.10/site-packages/torch/nn/modules/transformer.py:276: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/NestedTensorImpl.cpp:177.)
+  output = torch._nested_tensor_from_mask(output, src_key_padding_mask.logical_not(), mask_check=False)
+   seed 0 ours + head, PE (N = 819): τ 0.194 ρ 0.278 mAP50 66.58 mAP15 32.71 (55 epochs, 1542s)
+   seed 0 ours + head, no PE (N = 819): τ 0.161 ρ 0.233 mAP50 64.16 mAP15 30.07 (76 epochs, 2107s)
+   seed 0 head without prior, PE (N = 819): τ 0.192 ρ 0.273 mAP50 66.17 mAP15 32.40 (24 epochs, 677s)
+   seed 0 ours + head, PE (N = 100): τ 0.110 ρ 0.160 mAP50 61.64 mAP15 27.27 (100 epochs, 412s)
+== MoSu, TripleSumm protocol: test = official test set (2105 videos); train subset 819 videos; seeds [0]
+   row                                                      kTau    sRho   mAP50   mAP15  dτ vs ours better        p
+   ours (unsupervised)                            0.076 ± 0.000   0.112   60.12   27.28      +0.000    nan      nan
+   position: earlier is better                    0.094 ± 0.000   0.107   58.55   29.27      +0.017   0.53   0.0077
+   ours + head, PE (N = 819)                      0.194 ± 0.000   0.278   66.58   32.71      +0.118   0.74 5.1e-127  epochs [55]
+   ours + head, no PE (N = 819)                   0.161 ± 0.000   0.233   64.16   30.07      +0.085   0.71  2.4e-98  epochs [76]
+   head without prior, PE (N = 819)               0.192 ± 0.000   0.273   66.17   32.40      +0.116   0.69  7.6e-88  epochs [24]
+   ours + head, PE (N = 100)                      0.110 ± 0.000   0.160   61.64   27.27      +0.034   0.61  1.6e-33  epochs [100]
+   TripleSumm (their code) released               0.347           0.466   74.29   43.86      +0.271
+   TripleSumm (their code) subset_seed0           0.193           0.270   66.36   34.00      +0.117
+   TripleSumm, paper (42k train videos, Table 2)  0.351           0.472   74.72   44.42      +0.275

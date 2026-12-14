@@ -1,0 +1,20 @@
+device cpu
+   summe seed 0 split 0: λ 0 done (31s)
+   summe seed 0 split 0: λ 1 done (59s)
+   summe seed 0 split 0: λ 10 done (88s)
+   summe seed 0 split 0: λ 100 done (116s)
+summe seed 0 split 0: 12 rows, 201s
+   summe seed 0 split 1: λ 0 done (22s)
+   summe seed 0 split 1: λ 1 done (42s)
+   summe seed 0 split 1: λ 10 done (63s)
+   summe seed 0 split 1: λ 100 done (83s)
+summe seed 0 split 1: 12 rows, 157s
+   summe seed 0 split 2: λ 0 done (20s)
+   summe seed 0 split 2: λ 1 done (48s)
+   summe seed 0 split 2: λ 10 done (76s)
+   summe seed 0 split 2: λ 100 done (103s)
+summe seed 0 split 2: 12 rows, 185s
+   summe seed 0 split 3: λ 0 done (23s)
+   summe seed 0 split 3: λ 1 done (43s)
+   summe seed 0 split 3: λ 10 done (65s)
+   summe seed 0 split 3: λ 100 done (85s)

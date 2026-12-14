@@ -1,0 +1,136 @@
+
+== tvsum: 34 distinct held-out videos
+   -- typicality (default): base tau +0.1285
+      AND prod                         +0.0947  d -0.0338  better on 0.21  p 3.2e-05
+      AND min                          +0.1056  d -0.0229  better on 0.26  p 0.0018
+      + r V global tau 0.05            +0.1307  d +0.0021  better on 0.76  p 0.00037
+      + r V global tau 0.1             +0.1304  d +0.0019  better on 0.53  p 0.15
+      + r V global tau 0.2             +0.1268  d -0.0017  better on 0.41  p 0.38
+      + r V window tau 0.05            +0.1295  d +0.0010  better on 0.71  p 0.0077
+      + r V window tau 0.1             +0.1295  d +0.0009  better on 0.59  p 0.087
+      + r V window tau 0.2             +0.1290  d +0.0005  better on 0.53  p 0.79
+      + r T global tau 0.05            +0.1303  d +0.0018  better on 0.68  p 0.011
+      + r T global tau 0.1             +0.1319  d +0.0034  better on 0.68  p 0.0061
+      + r T global tau 0.2             +0.1349  d +0.0063  better on 0.71  p 0.0036
+      + r T window tau 0.05            +0.1292  d +0.0007  better on 0.65  p 0.11
+      + r T window tau 0.1             +0.1291  d +0.0006  better on 0.56  p 0.21
+      + r T window tau 0.2             +0.1292  d +0.0007  better on 0.62  p 0.47
+      + r X c->v global tau 0.05       +0.1282  d -0.0003  better on 0.41  p 0.26
+      + r X c->v global tau 0.1        +0.1291  d +0.0006  better on 0.44  p 0.87
+      + r X c->v global tau 0.2        +0.1301  d +0.0016  better on 0.50  p 0.51
+      + r X c->v window tau 0.05       +0.1283  d -0.0003  better on 0.44  p 0.57
+      + r X c->v window tau 0.1        +0.1287  d +0.0002  better on 0.41  p 0.75
+      + r X c->v window tau 0.2        +0.1292  d +0.0007  better on 0.62  p 0.55
+   -- rarity: base tau +0.0763
+      AND prod                         +0.0507  d -0.0257  better on 0.15  p 3.8e-05
+      AND min                          +0.0593  d -0.0170  better on 0.38  p 0.023
+      + r V global tau 0.05            +0.0761  d -0.0002  better on 0.44  p 0.47
+      + r V global tau 0.1             +0.0769  d +0.0006  better on 0.53  p 0.53
+      + r V global tau 0.2             +0.0768  d +0.0005  better on 0.56  p 0.55
+      + r V window tau 0.05            +0.0760  d -0.0004  better on 0.53  p 0.81
+      + r V window tau 0.1             +0.0763  d -0.0000  better on 0.53  p 0.97
+      + r V window tau 0.2             +0.0769  d +0.0006  better on 0.56  p 0.44
+      + r T global tau 0.05            +0.0755  d -0.0008  better on 0.44  p 0.36
+      + r T global tau 0.1             +0.0745  d -0.0018  better on 0.38  p 0.057
+      + r T global tau 0.2             +0.0706  d -0.0057  better on 0.24  p 0.00012
+      + r T window tau 0.05            +0.0758  d -0.0005  better on 0.50  p 0.34
+      + r T window tau 0.1             +0.0759  d -0.0005  better on 0.44  p 0.45
+      + r T window tau 0.2             +0.0760  d -0.0003  better on 0.50  p 0.6
+      + r X c->v global tau 0.05       +0.0748  d -0.0015  better on 0.56  p 0.96
+      + r X c->v global tau 0.1        +0.0741  d -0.0022  better on 0.50  p 0.76
+      + r X c->v global tau 0.2        +0.0733  d -0.0030  better on 0.44  p 0.42
+      + r X c->v window tau 0.05       +0.0754  d -0.0010  better on 0.53  p 0.72
+      + r X c->v window tau 0.1        +0.0751  d -0.0012  better on 0.50  p 0.6
+      + r X c->v window tau 0.2        +0.0747  d -0.0016  better on 0.47  p 0.31
+
+== summe: 18 distinct held-out videos
+   -- rarity (default): base tau +0.1155
+      AND prod                         +0.1036  d -0.0120  better on 0.33  p 0.18
+      AND min                          +0.0953  d -0.0202  better on 0.44  p 0.17
+      + r V global tau 0.05            +0.1147  d -0.0008  better on 0.56  p 1
+      + r V global tau 0.1             +0.1155  d -0.0000  better on 0.50  p 0.55
+      + r V global tau 0.2             +0.1162  d +0.0006  better on 0.61  p 0.52
+      + r V window tau 0.05            +0.1157  d +0.0002  better on 0.50  p 1
+      + r V window tau 0.1             +0.1156  d +0.0001  better on 0.33  p 0.87
+      + r V window tau 0.2             +0.1158  d +0.0003  better on 0.50  p 0.93
+      + r T global tau 0.05            +0.1148  d -0.0008  better on 0.44  p 0.5
+      + r T global tau 0.1             +0.1154  d -0.0001  better on 0.33  p 0.15
+      + r T global tau 0.2             +0.1130  d -0.0025  better on 0.33  p 0.23
+      + r T window tau 0.05            +0.1159  d +0.0004  better on 0.50  p 0.58
+      + r T window tau 0.1             +0.1138  d -0.0017  better on 0.44  p 0.14
+      + r T window tau 0.2             +0.1123  d -0.0032  better on 0.44  p 0.09
+      + r X c->v global tau 0.05       +0.1090  d -0.0065  better on 0.22  p 0.043
+      + r X c->v global tau 0.1        +0.1099  d -0.0056  better on 0.22  p 0.081
+      + r X c->v global tau 0.2        +0.1107  d -0.0048  better on 0.28  p 0.11
+      + r X c->v window tau 0.05       +0.1080  d -0.0075  better on 0.11  p 0.00053
+      + r X c->v window tau 0.1        +0.1079  d -0.0076  better on 0.11  p 0.00014
+      + r X c->v window tau 0.2        +0.1085  d -0.0070  better on 0.11  p 7.6e-05
+   -- typicality: base tau +0.0649
+      AND prod                         +0.0613  d -0.0037  better on 0.50  p 0.8
+      AND min                          +0.0458  d -0.0191  better on 0.50  p 0.3
+      + r V global tau 0.05            +0.0582  d -0.0068  better on 0.28  p 0.027
+      + r V global tau 0.1             +0.0534  d -0.0115  better on 0.28  p 0.018
+      + r V global tau 0.2             +0.0480  d -0.0169  better on 0.17  p 0.0023
+      + r V window tau 0.05            +0.0616  d -0.0034  better on 0.39  p 0.038
+      + r V window tau 0.1             +0.0608  d -0.0041  better on 0.50  p 0.09
+      + r V window tau 0.2             +0.0603  d -0.0046  better on 0.50  p 0.25
+      + r T global tau 0.05            +0.0632  d -0.0017  better on 0.44  p 0.35
+      + r T global tau 0.1             +0.0602  d -0.0047  better on 0.44  p 0.23
+      + r T global tau 0.2             +0.0617  d -0.0032  better on 0.39  p 0.42
+      + r T window tau 0.05            +0.0645  d -0.0004  better on 0.50  p 0.93
+      + r T window tau 0.1             +0.0660  d +0.0011  better on 0.39  p 0.8
+      + r T window tau 0.2             +0.0673  d +0.0024  better on 0.50  p 0.47
+      + r X c->v global tau 0.05       +0.0697  d +0.0048  better on 0.67  p 0.14
+      + r X c->v global tau 0.1        +0.0683  d +0.0033  better on 0.61  p 0.28
+      + r X c->v global tau 0.2        +0.0659  d +0.0009  better on 0.56  p 0.87
+      + r X c->v window tau 0.05       +0.0677  d +0.0028  better on 0.61  p 0.25
+      + r X c->v window tau 0.1        +0.0688  d +0.0039  better on 0.67  p 0.12
+      + r X c->v window tau 0.2        +0.0697  d +0.0048  better on 0.78  p 0.06
+
+== mosu: 670 distinct held-out videos
+   -- typicality (default): base tau +0.0906
+      AND prod                         +0.0822  d -0.0084  better on 0.47  p 0.03
+      AND min                          +0.0909  d +0.0003  better on 0.51  p 0.52
+      + r V global tau 0.05            +0.0898  d -0.0008  better on 0.50  p 0.29
+      + r V global tau 0.1             +0.0915  d +0.0009  better on 0.52  p 0.56
+      + r V global tau 0.2             +0.0937  d +0.0030  better on 0.53  p 0.027
+      + r V window tau 0.05            +0.0859  d -0.0047  better on 0.35  p 4.6e-22
+      + r V window tau 0.1             +0.0826  d -0.0080  better on 0.27  p 2.6e-39
+      + r V window tau 0.2             +0.0782  d -0.0124  better on 0.23  p 2.6e-51
+      + r T global tau 0.05            +0.0886  d -0.0021  better on 0.50  p 0.38
+      + r T global tau 0.1             +0.0885  d -0.0021  better on 0.50  p 0.38
+      + r T global tau 0.2             +0.0885  d -0.0021  better on 0.49  p 0.37
+      + r T window tau 0.05            +0.0473  d -0.0433  better on 0.17  p 4.5e-70
+      + r T window tau 0.1             +0.0454  d -0.0452  better on 0.17  p 2.1e-70
+      + r T window tau 0.2             +0.0443  d -0.0463  better on 0.18  p 1.7e-70
+   -- rarity: base tau +0.0234
+      AND prod                         +0.0512  d +0.0278  better on 0.63  p 3e-16
+      AND min                          +0.0641  d +0.0407  better on 0.65  p 1.1e-19
+      + r V global tau 0.05            +0.0266  d +0.0032  better on 0.57  p 1.9e-06
+      + r V global tau 0.1             +0.0252  d +0.0019  better on 0.53  p 0.031
+      + r V global tau 0.2             +0.0211  d -0.0023  better on 0.48  p 0.051
+      + r V window tau 0.05            +0.0294  d +0.0061  better on 0.67  p 2.2e-23
+      + r V window tau 0.1             +0.0327  d +0.0094  better on 0.70  p 3.4e-32
+      + r V window tau 0.2             +0.0371  d +0.0138  better on 0.72  p 1.7e-37
+      + r T global tau 0.05            +0.0186  d -0.0047  better on 0.44  p 6.3e-05
+      + r T global tau 0.1             +0.0186  d -0.0047  better on 0.44  p 6.6e-05
+      + r T global tau 0.2             +0.0186  d -0.0047  better on 0.44  p 6.7e-05
+      + r T window tau 0.05            +0.0663  d +0.0429  better on 0.77  p 6.9e-52
+      + r T window tau 0.1             +0.0684  d +0.0450  better on 0.77  p 9.8e-53
+      + r T window tau 0.2             +0.0695  d +0.0462  better on 0.77  p 3.8e-53
+
+== videoxum: 4000 distinct held-out videos
+   -- typicality (default): base tau +0.0333
+      + r V global tau 0.05            +0.0363  d +0.0030  better on 0.60  p 9.7e-38
+      + r V global tau 0.1             +0.0379  d +0.0046  better on 0.60  p 3.7e-48
+      + r V global tau 0.2             +0.0414  d +0.0081  better on 0.62  p 5.7e-71
+      + r V window tau 0.05            +0.0343  d +0.0010  better on 0.54  p 5.5e-08
+      + r V window tau 0.1             +0.0338  d +0.0006  better on 0.52  p 0.005
+      + r V window tau 0.2             +0.0334  d +0.0001  better on 0.51  p 0.6
+   -- rarity: base tau -0.0438
+      + r V global tau 0.05            -0.0439  d -0.0001  better on 0.49  p 0.71
+      + r V global tau 0.1             -0.0437  d +0.0001  better on 0.50  p 0.12
+      + r V global tau 0.2             -0.0455  d -0.0017  better on 0.45  p 9.5e-10
+      + r V window tau 0.05            -0.0433  d +0.0004  better on 0.51  p 0.0086
+      + r V window tau 0.1             -0.0429  d +0.0008  better on 0.52  p 8.6e-05
+      + r V window tau 0.2             -0.0419  d +0.0018  better on 0.53  p 2.5e-07

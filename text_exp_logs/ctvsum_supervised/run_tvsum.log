@@ -1,0 +1,173 @@
+device cpu
+   tvsum seed 0 split 0: λ 0 done (41s)
+   tvsum seed 0 split 0: λ 1 done (79s)
+   tvsum seed 0 split 0: λ 10 done (117s)
+   tvsum seed 0 split 0: λ 100 done (150s)
+tvsum seed 0 split 0: 18 rows, 461s
+   tvsum seed 0 split 1: λ 0 done (37s)
+   tvsum seed 0 split 1: λ 1 done (71s)
+   tvsum seed 0 split 1: λ 10 done (105s)
+   tvsum seed 0 split 1: λ 100 done (137s)
+tvsum seed 0 split 1: 18 rows, 463s
+   tvsum seed 0 split 2: λ 0 done (35s)
+   tvsum seed 0 split 2: λ 1 done (69s)
+   tvsum seed 0 split 2: λ 10 done (103s)
+   tvsum seed 0 split 2: λ 100 done (150s)
+tvsum seed 0 split 2: 18 rows, 474s
+   tvsum seed 0 split 3: λ 0 done (51s)
+   tvsum seed 0 split 3: λ 1 done (99s)
+   tvsum seed 0 split 3: λ 10 done (162s)
+   tvsum seed 0 split 3: λ 100 done (221s)
+tvsum seed 0 split 3: 18 rows, 578s
+   tvsum seed 0 split 4: λ 0 done (37s)
+   tvsum seed 0 split 4: λ 1 done (72s)
+   tvsum seed 0 split 4: λ 10 done (109s)
+   tvsum seed 0 split 4: λ 100 done (144s)
+tvsum seed 0 split 4: 18 rows, 451s
+   tvsum seed 1 split 0: λ 0 done (39s)
+   tvsum seed 1 split 0: λ 1 done (75s)
+   tvsum seed 1 split 0: λ 10 done (109s)
+   tvsum seed 1 split 0: λ 100 done (142s)
+tvsum seed 1 split 0: 18 rows, 504s
+   tvsum seed 1 split 1: λ 0 done (36s)
+   tvsum seed 1 split 1: λ 1 done (69s)
+   tvsum seed 1 split 1: λ 10 done (103s)
+   tvsum seed 1 split 1: λ 100 done (136s)
+tvsum seed 1 split 1: 18 rows, 457s
+   tvsum seed 1 split 2: λ 0 done (36s)
+   tvsum seed 1 split 2: λ 1 done (69s)
+   tvsum seed 1 split 2: λ 10 done (101s)
+   tvsum seed 1 split 2: λ 100 done (132s)
+tvsum seed 1 split 2: 18 rows, 419s
+   tvsum seed 1 split 3: λ 0 done (39s)
+   tvsum seed 1 split 3: λ 1 done (73s)
+   tvsum seed 1 split 3: λ 10 done (107s)
+   tvsum seed 1 split 3: λ 100 done (139s)
+tvsum seed 1 split 3: 18 rows, 455s
+   tvsum seed 1 split 4: λ 0 done (37s)
+   tvsum seed 1 split 4: λ 1 done (72s)
+   tvsum seed 1 split 4: λ 10 done (106s)
+   tvsum seed 1 split 4: λ 100 done (141s)
+tvsum seed 1 split 4: 18 rows, 447s
+   tvsum seed 2 split 0: λ 0 done (37s)
+   tvsum seed 2 split 0: λ 1 done (71s)
+   tvsum seed 2 split 0: λ 10 done (105s)
+   tvsum seed 2 split 0: λ 100 done (137s)
+tvsum seed 2 split 0: 18 rows, 386s
+   tvsum seed 2 split 1: λ 0 done (27s)
+   tvsum seed 2 split 1: λ 1 done (52s)
+   tvsum seed 2 split 1: λ 10 done (77s)
+   tvsum seed 2 split 1: λ 100 done (102s)
+tvsum seed 2 split 1: 18 rows, 285s
+   tvsum seed 2 split 2: λ 0 done (27s)
+   tvsum seed 2 split 2: λ 1 done (52s)
+   tvsum seed 2 split 2: λ 10 done (76s)
+   tvsum seed 2 split 2: λ 100 done (101s)
+tvsum seed 2 split 2: 18 rows, 295s
+   tvsum seed 2 split 3: λ 0 done (27s)
+   tvsum seed 2 split 3: λ 1 done (52s)
+   tvsum seed 2 split 3: λ 10 done (76s)
+   tvsum seed 2 split 3: λ 100 done (101s)
+tvsum seed 2 split 3: 18 rows, 303s
+   tvsum seed 2 split 4: λ 0 done (27s)
+   tvsum seed 2 split 4: λ 1 done (53s)
+   tvsum seed 2 split 4: λ 10 done (77s)
+   tvsum seed 2 split 4: λ 100 done (102s)
+tvsum seed 2 split 4: 18 rows, 304s
+   tvsum seed 3 split 0: λ 0 done (27s)
+   tvsum seed 3 split 0: λ 1 done (53s)
+   tvsum seed 3 split 0: λ 10 done (78s)
+   tvsum seed 3 split 0: λ 100 done (104s)
+tvsum seed 3 split 0: 18 rows, 301s
+   tvsum seed 3 split 1: λ 0 done (28s)
+   tvsum seed 3 split 1: λ 1 done (53s)
+   tvsum seed 3 split 1: λ 10 done (79s)
+   tvsum seed 3 split 1: λ 100 done (104s)
+tvsum seed 3 split 1: 18 rows, 315s
+   tvsum seed 3 split 2: λ 0 done (27s)
+   tvsum seed 3 split 2: λ 1 done (52s)
+   tvsum seed 3 split 2: λ 10 done (77s)
+   tvsum seed 3 split 2: λ 100 done (102s)
+tvsum seed 3 split 2: 18 rows, 297s
+   tvsum seed 3 split 3: λ 0 done (27s)
+   tvsum seed 3 split 3: λ 1 done (53s)
+   tvsum seed 3 split 3: λ 10 done (79s)
+   tvsum seed 3 split 3: λ 100 done (105s)
+tvsum seed 3 split 3: 18 rows, 337s
+   tvsum seed 3 split 4: λ 0 done (28s)
+   tvsum seed 3 split 4: λ 1 done (53s)
+   tvsum seed 3 split 4: λ 10 done (78s)
+   tvsum seed 3 split 4: λ 100 done (103s)
+tvsum seed 3 split 4: 18 rows, 323s
+   tvsum seed 4 split 0: λ 0 done (27s)
+   tvsum seed 4 split 0: λ 1 done (53s)
+   tvsum seed 4 split 0: λ 10 done (78s)
+   tvsum seed 4 split 0: λ 100 done (104s)
+tvsum seed 4 split 0: 18 rows, 308s
+   tvsum seed 4 split 1: λ 0 done (28s)
+   tvsum seed 4 split 1: λ 1 done (54s)
+   tvsum seed 4 split 1: λ 10 done (79s)
+   tvsum seed 4 split 1: λ 100 done (105s)
+tvsum seed 4 split 1: 18 rows, 313s
+   tvsum seed 4 split 2: λ 0 done (28s)
+   tvsum seed 4 split 2: λ 1 done (53s)
+   tvsum seed 4 split 2: λ 10 done (79s)
+   tvsum seed 4 split 2: λ 100 done (105s)
+tvsum seed 4 split 2: 18 rows, 332s
+   tvsum seed 4 split 3: λ 0 done (28s)
+   tvsum seed 4 split 3: λ 1 done (54s)
+   tvsum seed 4 split 3: λ 10 done (79s)
+   tvsum seed 4 split 3: λ 100 done (104s)
+tvsum seed 4 split 3: 18 rows, 297s
+   tvsum seed 4 split 4: λ 0 done (28s)
+   tvsum seed 4 split 4: λ 1 done (53s)
+   tvsum seed 4 split 4: λ 10 done (78s)
+   tvsum seed 4 split 4: λ 100 done (104s)
+tvsum seed 4 split 4: 18 rows, 313s
+
+== tvsum: baseline = ours (λ = 0, retrained here); 25 models (seeds [0, 1, 2, 3, 4]); 34 distinct test videos
+   λ nested picks per (seed, split): (0, 0): 1, (0, 1): 1, (0, 2): 1, (0, 3): 10, (0, 4): 10, (1, 0): 1, (1, 1): 1, (1, 2): 1, (1, 3): 1, (1, 4): 10, (2, 0): 10, (2, 1): 10, (2, 2): 10, (2, 3): 10, (2, 4): 10, (3, 0): 1, (3, 1): 1, (3, 2): 1, (3, 3): 1, (3, 4): 10, (4, 0): 1, (4, 1): 10, (4, 2): 1, (4, 3): 1, (4, 4): 10
+   row                                                      F1              tau     rho  mAP@5 shotAP     dtau better        p
+   ours (λ = 0, retrained here)                         60.60% 0.1583 ± 0.0019 0.2079  0.834  0.379  +0.0000    nan      nan
+   ours: full method (nested pick, λ = 0, retrained here) 61.33% 0.1737 ± 0.0025 0.2284  0.834  0.416  +0.0154   0.65    0.067
+   CTVSUM visual, λ = 0                                 60.70% 0.1506 ± 0.0035 0.1980  0.770  0.391  -0.0077   0.41     0.14
+   ours + joint MSE, λ = 1                              61.15% 0.1847 ± 0.0048 0.2421  0.858  0.431  +0.0263   0.82  1.9e-05
+   ours (full) + joint MSE, λ = 1                       61.71% 0.1894 ± 0.0033 0.2481  0.881  0.449  +0.0311   0.74  0.00013
+   CTVSUM visual, λ = 1                                 60.84% 0.1697 ± 0.0054 0.2225  0.823  0.415  +0.0114   0.62     0.23
+   ours + joint MSE, λ = 10                             61.12% 0.1837 ± 0.0048 0.2410  0.864  0.427  +0.0254   0.79  0.00011
+   ours (full) + joint MSE, λ = 10                      61.42% 0.1872 ± 0.0031 0.2454  0.862  0.446  +0.0288   0.74   0.0005
+   CTVSUM visual, λ = 10                                60.56% 0.1657 ± 0.0054 0.2173  0.849  0.405  +0.0074   0.56     0.52
+   ours + joint MSE, λ = 100                            60.92% 0.1690 ± 0.0060 0.2218  0.830  0.401  +0.0106   0.68    0.075
+   ours + joint MSE, λ nested (validation)              61.09% 0.1834 ± 0.0050 0.2405  0.859  0.428  +0.0250   0.82  4.2e-05
+   ours (full) + joint MSE, λ = 100                     61.22% 0.1794 ± 0.0054 0.2355  0.849  0.422  +0.0210   0.62    0.025
+   ours (full) + joint MSE, λ nested (validation)       61.58% 0.1856 ± 0.0044 0.2432  0.865  0.441  +0.0273   0.71  0.00084
+   CTVSUM visual, λ = 100                               60.19% 0.1541 ± 0.0059 0.2023  0.807  0.388  -0.0042   0.47     0.91
+   ours (full) + supervised head (all labels)           60.54% 0.1873 ± 0.0045 0.2448  0.839  0.459  +0.0290   0.65    0.048
+   supervised head, no prior (all labels)               61.25% 0.1891 ± 0.0111 0.2472  0.859  0.481  +0.0308   0.62     0.05
+   ours (full) + supervised head, k = 5                 59.91% 0.1267 ± 0.0042 0.1665  0.777  0.397  -0.0317   0.32    0.018
+   ours (full) + supervised head, k = 10                60.31% 0.1371 ± 0.0047 0.1797  0.793  0.404  -0.0213   0.32      0.1
+   ours (full) + supervised head, k = 20                60.59% 0.1621 ± 0.0037 0.2120  0.822  0.434  +0.0038   0.50      0.8
+   ours (hybrid + text) + supervised head (all labels)  60.60% 0.1955 ± 0.0049 0.2554  0.851  0.452  +0.0371   0.68    0.012
+
+== tvsum: baseline = ours: full method (nested pick, λ = 0, retrained here); 25 models (seeds [0, 1, 2, 3, 4]); 34 distinct test videos
+   row                                                      F1              tau     rho  mAP@5 shotAP     dtau better        p
+   ours (λ = 0, retrained here)                         60.60% 0.1583 ± 0.0019 0.2079  0.834  0.379  -0.0154   0.35    0.067
+   ours: full method (nested pick, λ = 0, retrained here) 61.33% 0.1737 ± 0.0025 0.2284  0.834  0.416  +0.0000    nan      nan
+   CTVSUM visual, λ = 0                                 60.70% 0.1506 ± 0.0035 0.1980  0.770  0.391  -0.0231   0.26   0.0015
+   ours + joint MSE, λ = 1                              61.15% 0.1847 ± 0.0048 0.2421  0.858  0.431  +0.0110   0.62     0.16
+   ours (full) + joint MSE, λ = 1                       61.71% 0.1894 ± 0.0033 0.2481  0.881  0.449  +0.0157   0.82  0.00012
+   CTVSUM visual, λ = 1                                 60.84% 0.1697 ± 0.0054 0.2225  0.823  0.415  -0.0040   0.47     0.79
+   ours + joint MSE, λ = 10                             61.12% 0.1837 ± 0.0048 0.2410  0.864  0.427  +0.0100   0.56     0.35
+   ours (full) + joint MSE, λ = 10                      61.42% 0.1872 ± 0.0031 0.2454  0.862  0.446  +0.0135   0.79  0.00078
+   CTVSUM visual, λ = 10                                60.56% 0.1657 ± 0.0054 0.2173  0.849  0.405  -0.0080   0.41     0.36
+   ours + joint MSE, λ = 100                            60.92% 0.1690 ± 0.0060 0.2218  0.830  0.401  -0.0047   0.44     0.67
+   ours + joint MSE, λ nested (validation)              61.09% 0.1834 ± 0.0050 0.2405  0.859  0.428  +0.0097   0.62     0.19
+   ours (full) + joint MSE, λ = 100                     61.22% 0.1794 ± 0.0054 0.2355  0.849  0.422  +0.0057   0.62     0.27
+   ours (full) + joint MSE, λ nested (validation)       61.58% 0.1856 ± 0.0044 0.2432  0.865  0.441  +0.0119   0.79  0.00097
+   CTVSUM visual, λ = 100                               60.19% 0.1541 ± 0.0059 0.2023  0.807  0.388  -0.0196   0.38     0.15
+   ours (full) + supervised head (all labels)           60.54% 0.1873 ± 0.0045 0.2448  0.839  0.459  +0.0136   0.53     0.38
+   supervised head, no prior (all labels)               61.25% 0.1891 ± 0.0111 0.2472  0.859  0.481  +0.0154   0.53     0.42
+   ours (full) + supervised head, k = 5                 59.91% 0.1267 ± 0.0042 0.1665  0.777  0.397  -0.0470   0.15  0.00013
+   ours (full) + supervised head, k = 10                60.31% 0.1371 ± 0.0047 0.1797  0.793  0.404  -0.0366   0.26   0.0023
+   ours (full) + supervised head, k = 20                60.59% 0.1621 ± 0.0037 0.2120  0.822  0.434  -0.0115   0.41     0.29
+   ours (hybrid + text) + supervised head (all labels)  60.60% 0.1955 ± 0.0049 0.2554  0.851  0.452  +0.0218   0.65     0.07

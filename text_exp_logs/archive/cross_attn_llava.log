@@ -1,0 +1,103 @@
+features: visual-x-cap-mpnet (cross-attention)
+40
+Number of training videos: 40
+tvsum seed 0 split 0 done
+40
+Number of training videos: 40
+tvsum seed 0 split 1 done
+40
+Number of training videos: 40
+tvsum seed 0 split 2 done
+40
+Number of training videos: 40
+tvsum seed 0 split 3 done
+40
+Number of training videos: 40
+tvsum seed 0 split 4 done
+-- tvsum seed 0: F1 60.48%  tau 0.1237  rho 0.1624
+40
+Number of training videos: 40
+tvsum seed 1 split 0 done
+40
+Number of training videos: 40
+tvsum seed 1 split 1 done
+40
+Number of training videos: 40
+tvsum seed 1 split 2 done
+40
+Number of training videos: 40
+tvsum seed 1 split 3 done
+40
+Number of training videos: 40
+tvsum seed 1 split 4 done
+-- tvsum seed 1: F1 59.94%  tau 0.1154  rho 0.1516
+40
+Number of training videos: 40
+tvsum seed 2 split 0 done
+40
+Number of training videos: 40
+tvsum seed 2 split 1 done
+40
+Number of training videos: 40
+tvsum seed 2 split 2 done
+40
+Number of training videos: 40
+tvsum seed 2 split 3 done
+40
+Number of training videos: 40
+tvsum seed 2 split 4 done
+-- tvsum seed 2: F1 60.66%  tau 0.1073  rho 0.1404
+
+== tvsum cross-attention, seeds [0, 1, 2]: F1 60.36% ± 0.31%  tau 0.1155 ± 0.0067  rho 0.1515 ± 0.0089
+
+20
+Number of training videos: 20
+summe seed 0 split 0 done
+20
+Number of training videos: 20
+summe seed 0 split 1 done
+20
+Number of training videos: 20
+summe seed 0 split 2 done
+20
+Number of training videos: 20
+summe seed 0 split 3 done
+20
+Number of training videos: 20
+summe seed 0 split 4 done
+-- summe seed 0: F1 46.39%  tau 0.0413  rho 0.0505
+20
+Number of training videos: 20
+summe seed 1 split 0 done
+20
+Number of training videos: 20
+summe seed 1 split 1 done
+20
+Number of training videos: 20
+summe seed 1 split 2 done
+20
+Number of training videos: 20
+summe seed 1 split 3 done
+20
+Number of training videos: 20
+summe seed 1 split 4 done
+-- summe seed 1: F1 45.76%  tau 0.0483  rho 0.0590
+20
+Number of training videos: 20
+summe seed 2 split 0 done
+20
+Number of training videos: 20
+summe seed 2 split 1 done
+20
+Number of training videos: 20
+summe seed 2 split 2 done
+20
+Number of training videos: 20
+summe seed 2 split 3 done
+20
+Number of training videos: 20
+summe seed 2 split 4 done
+-- summe seed 2: F1 48.44%  tau 0.0622  rho 0.0760
+
+== summe cross-attention, seeds [0, 1, 2]: F1 46.86% ± 1.14%  tau 0.0506 ± 0.0087  rho 0.0619 ± 0.0106
+

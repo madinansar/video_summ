@@ -43,18 +43,48 @@ class LitModel(pl.LightningModule):
         self.hpms = hpms 
         self.setup_cfg = cfg.setup
         self.lit_cfg = cfg.lightning
-        self.model = TransformerEncoder(d_inp=self.model_cfg.get('d_inp', 1024), n_layers=self.hpms.n_layer, n_head=self.hpms.n_head, num_patches=self.hpms.num_frames)
+        # nbr_cap_w set: input is [visual | caption], the model sees only the visual part and the captions only
+        # change which frames count as neighbours (see neighbour_sim)
+        self.nbr_cap_w = self.model_cfg.get('nbr_cap_w', None)
+        self.nbr_mode = self.model_cfg.get('nbr_mode', 'sum')
+        self.d_vis = self.model_cfg.get('d_vis', None)
+        if self.nbr_cap_w is None:
+            self.model = TransformerEncoder(d_inp=self.model_cfg.get('d_inp', 1024), n_layers=self.hpms.n_layer, n_head=self.hpms.n_head, num_patches=self.hpms.num_frames,
+                                            d_vis=self.d_vis)
+        else:
+            self.model = TransformerEncoder(d_inp=self.d_vis, n_layers=self.hpms.n_layer, n_head=self.hpms.n_head, num_patches=self.hpms.num_frames)
         self.bce = nn.BCELoss()
-        
+
     def forward(self,x):
+        if self.nbr_cap_w is not None:
+            x = x[..., :self.d_vis]
         out, scores = self.model(x)
         return out, scores
+
+    def neighbour_feats(self, feats):
+        """Features whose cosine similarity picks each frame's neighbours for local dissimilarity:
+        the input features, or with cross-attention the fused (cross-attention + linear) features."""
+        if not self.model.cross_modal:
+            return feats
+        with torch.no_grad():
+            return self.model.embed(feats)
+
+    def neighbour_sim(self, feats):
+        """Frame-to-frame cosine similarity that ranks the neighbours. With nbr_cap_w, visual and caption similarity
+        are combined: 'sum' = (1 - w) * S_vis + w * S_cap, 'prod' = S_vis * S_cap (both mapped to [0, 1]: similar only
+        if both modalities agree)."""
+        cos = lambda x: (lambda n: torch.einsum('bmc, bnc -> bmn', n, n))(F.normalize(x, p=2, dim=-1))
+        if self.nbr_cap_w is None:
+            return cos(feats)
+        s_vis, s_cap = cos(feats[..., :self.d_vis]), cos(feats[..., self.d_vis:])
+        if self.nbr_mode == 'prod':
+            return (s_vis + 1) * (s_cap + 1) / 4
+        return (1 - self.nbr_cap_w) * s_vis + self.nbr_cap_w * s_cap
 
     def get_values(self, feats, proj, scores, train=True):
         assert (len(feats.shape) == 3) and (len(proj.shape) == 3)
         with torch.no_grad():
-            norm_raw = F.normalize(feats, p=2, dim=-1)
-            xy_raw = torch.einsum('bmc, bnc -> bmn', norm_raw, norm_raw)
+            xy_raw = self.neighbour_sim(feats)
         norm_proj = F.normalize(proj, p=2, dim=-1)
         xy = torch.einsum('bmc, bnc -> bmn', norm_proj, norm_proj)
         sort_ids = torch.argsort(xy_raw, -1, descending=True)
@@ -91,7 +121,7 @@ class LitModel(pl.LightningModule):
     def training_step(self, batch, batch_idx):
         out, scores = self(batch)
 
-        laln, lunif, lunif_fv, lunq = self.get_values(batch, out, scores)
+        laln, lunif, lunif_fv, lunq = self.get_values(self.neighbour_feats(batch), out, scores)
 
         if self.use_unq:
             loss = laln.mean() + self.hpms.alpha * lunif.mean()  + 0.1 * lunif_fv.mean() + 0.1 * lunq
@@ -130,7 +160,7 @@ class LitModel(pl.LightningModule):
         laln_raw = (laln_raw - laln_raw.min()) / (laln_raw.max() - laln_raw.min())
         lunif_raw = (lunif_raw - lunif_raw.min()) / (lunif_raw.max() - lunif_raw.min())
 
-        laln, lunif = self.get_values(feats, proj, unq_scores, train=False)
+        laln, lunif = self.get_values(self.neighbour_feats(feats), proj, unq_scores, train=False)
         laln = laln.flatten().cpu()
         lunif = lunif.flatten().cpu()
 

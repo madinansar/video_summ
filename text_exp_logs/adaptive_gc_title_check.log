@@ -1,0 +1,28 @@
+
+== tvsum: mean tau over 5 seeds x splits (per-video mean); Wilcoxon vs trained CTVSUM
+   title relevance alone                    tau 0.1641   vs CTVSUM +0.0203 p 0.34
+   untrained visual LD alone                tau 0.0952   vs CTVSUM -0.0486 p 3.2e-06
+   trained CTVSUM (visual)                  tau 0.1438   vs CTVSUM +0.0000 p 1
+   trained CTVSUM + 0.2 title               tau 0.1636   vs CTVSUM +0.0198 p 2.9e-09
+   untrained LD + 0.2 title                 tau 0.1192   vs CTVSUM -0.0246 p 0.01
+   hybrid visual + 0.2 title (no text)      tau 0.1673   vs CTVSUM +0.0235 p 8.9e-05
+   hybrid + text + 0 title                  tau 0.1515   vs CTVSUM +0.0076 p 0.14
+   hybrid + text + 0.1 title                tau 0.1632   vs CTVSUM +0.0194 p 0.0061
+   hybrid + text + 0.2 title                tau 0.1734   vs CTVSUM +0.0296 p 0.0004
+   hybrid + text + 0.3 title                tau 0.1822   vs CTVSUM +0.0384 p 6.2e-05
+   hybrid + text + 0.5 title                tau 0.1958   vs CTVSUM +0.0520 p 4.6e-06
+   hybrid + text + 1 title                  tau 0.2068   vs CTVSUM +0.0630 p 0.00019
+
+== summe: mean tau over 5 seeds x splits (per-video mean); Wilcoxon vs trained CTVSUM
+   title relevance alone                    tau 0.0696   vs CTVSUM +0.0132 p 0.87
+   untrained visual LD alone                tau 0.1067   vs CTVSUM +0.0504 p 0.0034
+   trained CTVSUM (visual)                  tau 0.0563   vs CTVSUM +0.0000 p 1
+   trained CTVSUM + 0.2 title               tau 0.0714   vs CTVSUM +0.0150 p 0.25
+   untrained LD + 0.2 title                 tau 0.1217   vs CTVSUM +0.0654 p 0.0013
+   hybrid visual + 0.2 title (no text)      tau 0.0750   vs CTVSUM +0.0187 p 0.26
+   hybrid + text + 0 title                  tau 0.0594   vs CTVSUM +0.0031 p 0.9
+   hybrid + text + 0.1 title                tau 0.0699   vs CTVSUM +0.0136 p 0.52
+   hybrid + text + 0.2 title                tau 0.0787   vs CTVSUM +0.0223 p 0.3
+   hybrid + text + 0.3 title                tau 0.0825   vs CTVSUM +0.0262 p 0.2
+   hybrid + text + 0.5 title                tau 0.0857   vs CTVSUM +0.0294 p 0.17
+   hybrid + text + 1 title                  tau 0.0872   vs CTVSUM +0.0309 p 0.26

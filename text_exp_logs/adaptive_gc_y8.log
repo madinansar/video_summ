@@ -1,0 +1,15 @@
+checkpoint logs/aln/2026-10-20T00-30-55/checkpoints/last.ckpt; gc rule: stat wvar_cv, thresh 0.8
+
+== tvsum (Youtube8M-trained, 50 test videos)
+ctvsum    F1 57.66%  tau 0.1268  rho 0.1660
+off       F1 59.37%  tau 0.1458  rho 0.1913  mean spike strength 0.000
+spike     F1 57.84%  tau 0.1088  rho 0.1427  mean spike strength 1.000
+soft t0.1 F1 59.25%  tau 0.1466  rho 0.1923  mean spike strength 0.016
+soft t0.2 F1 59.33%  tau 0.1479  rho 0.1942  mean spike strength 0.076
+
+== summe (Youtube8M-trained, 25 test videos)
+ctvsum    F1 48.34%  tau 0.0777  rho 0.0961
+off       F1 44.19%  tau 0.0446  rho 0.0549  mean spike strength 0.000
+spike     F1 46.88%  tau 0.0915  rho 0.1131  mean spike strength 1.000
+soft t0.1 F1 45.94%  tau 0.0546  rho 0.0673  mean spike strength 0.100
+soft t0.2 F1 46.63%  tau 0.0621  rho 0.0766  mean spike strength 0.172

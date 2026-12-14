@@ -1,0 +1,20 @@
+== tvsum: 34 distinct videos; tau per video averaged over seeds and overlapping splits
+   base (hybrid + text)                                 tau +0.1515
+   + visual shot GC [GoogLeNet]                         tau +0.1499   vs base -0.0016 (p 0.973) | vs saliency+text shot GC -0.0200 (p 3.85e-05)
+   + visual shot GC [CLIP]                              tau +0.1568   vs base +0.0053 (p 0.0343) | vs saliency+text shot GC -0.0131 (p 0.0065)
+   + text shot GC                                       tau +0.1634   vs base +0.0119 (p 0.0065) | vs saliency+text shot GC -0.0065 (p 0.0313)
+   + saliency                                           tau +0.1618   vs base +0.0104 (p 0.00339) | vs saliency+text shot GC -0.0080 (p 0.00813)
+   + saliency + text shot GC                            tau +0.1699   vs base +0.0184 (p 0.003)
+   + saliency + text shot GC + visual shot GC [CLIP]    tau +0.1696   vs base +0.0181 (p 0.0065) | vs saliency+text shot GC -0.0003 (p 0.624)
+   alone: visual shot GC [CLIP]                         tau +0.0940   vs base -0.0575 (p 0.158) | vs saliency+text shot GC -0.0759 (p 0.0058)
+   alone: visual shot GC [GoogLeNet]                    tau +0.0134   vs base -0.1381 (p 0.000398) | vs saliency+text shot GC -0.1565 (p 1.4e-05)
+== summe: 18 distinct videos; tau per video averaged over seeds and overlapping splits
+   base (hybrid + text)                                 tau +0.0594
+   + visual shot GC [GoogLeNet]                         tau +0.0347   vs base -0.0247 (p 0.000534) | vs saliency+text shot GC -0.0142 (p 0.196)
+   + visual shot GC [CLIP]                              tau +0.0368   vs base -0.0226 (p 0.00658) | vs saliency+text shot GC -0.0121 (p 0.417)
+   + text shot GC                                       tau +0.0471   vs base -0.0123 (p 0.108) | vs saliency+text shot GC -0.0018 (p 0.932)
+   + saliency                                           tau +0.0605   vs base +0.0011 (p 0.865) | vs saliency+text shot GC +0.0116 (p 0.0385)
+   + saliency + text shot GC                            tau +0.0489   vs base -0.0106 (p 0.393)
+   + saliency + text shot GC + visual shot GC [CLIP]    tau +0.0323   vs base -0.0272 (p 0.0665) | vs saliency+text shot GC -0.0166 (p 0.00233)
+   alone: visual shot GC [CLIP]                         tau -0.0458   vs base -0.1053 (p 0.000839) | vs saliency+text shot GC -0.0947 (p 0.000534)
+   alone: visual shot GC [GoogLeNet]                    tau -0.0775   vs base -0.1370 (p 0.000252) | vs saliency+text shot GC -0.1264 (p 7.63e-05)

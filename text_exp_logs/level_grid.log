@@ -1,0 +1,50 @@
+
+== tvsum: 34 distinct held-out videos
+   V   frame      hand-picked +0.1478 [typicality x UNQ]   router k=5 +0.1434 (80%) | k=10 +0.1456 (94%) | k=20 +0.1471 (100%)
+   V   shot       hand-picked +0.0415 [rarity]   router k=5 +0.0212 (56%) | k=10 +0.0192 (63%) | k=20 +0.0178 (76%)
+   V   frame+shot hand-picked +0.1460 [typicality x UNQ]   router k=5 +0.1370 (71%) | k=10 +0.1412 (89%) | k=20 +0.1460 (99%)
+      frame+shot [typicality x UNQ] vs frame [typicality x UNQ]: -0.0018 (better on 0.56, p 0.919)
+      frame+shot [typicality x UNQ] vs shot [typicality]: +0.1326 (better on 0.74, p 0.000164)
+   V+T frame      hand-picked +0.1487 [typicality x UNQ]   router k=5 +0.1462 (92%) | k=10 +0.1484 (99%) | k=20 +0.1488 (100%)
+   V+T shot       hand-picked +0.0441 [typicality]   router k=5 +0.0267 (62%) | k=10 +0.0232 (66%) | k=20 +0.0193 (74%)
+   V+T frame+shot hand-picked +0.1522 [typicality x UNQ]   router k=5 +0.1472 (89%) | k=10 +0.1516 (99%) | k=20 +0.1522 (100%)
+      frame+shot [typicality x UNQ] vs frame [typicality x UNQ]: +0.0035 (better on 0.62, p 0.0842)
+      frame+shot [typicality x UNQ] vs shot [typicality]: +0.1080 (better on 0.65, p 0.00137)
+
+== summe: 18 distinct held-out videos
+   V   frame      hand-picked +0.1067 [rarity]   router k=5 +0.1019 (87%) | k=10 +0.1057 (99%)
+   V   shot       hand-picked +0.0836 [rarity]   router k=5 +0.0824 (100%) | k=10 +0.0839 (100%)
+   V   frame+shot hand-picked +0.1188 [rarity]   router k=5 +0.1153 (95%) | k=10 +0.1183 (100%)
+      frame+shot [rarity] vs frame [rarity]: +0.0120 (better on 0.67, p 0.442)
+      frame+shot [rarity] vs shot [rarity]: +0.0352 (better on 0.72, p 0.0737)
+   V+T frame      hand-picked +0.1034 [rarity]   router k=5 +0.0982 (78%) | k=10 +0.1015 (95%)
+   V+T shot       hand-picked +0.0898 [rarity]   router k=5 +0.0888 (100%) | k=10 +0.0895 (100%)
+   V+T frame+shot hand-picked +0.1155 [rarity]   router k=5 +0.1108 (93%) | k=10 +0.1161 (100%)
+      frame+shot [rarity] vs frame [rarity]: +0.0121 (better on 0.72, p 0.0898)
+      frame+shot [rarity] vs shot [rarity]: +0.0257 (better on 0.56, p 0.325)
+
+== mosu: 670 distinct held-out videos
+   V   frame      hand-picked +0.0783 [typicality]   router k=5 +0.0721 (42%) | k=10 +0.0740 (47%) | k=20 +0.0762 (53%)
+   V   shot       hand-picked +0.0407 [typicality]   router k=5 +0.0293 (57%) | k=10 +0.0294 (58%) | k=20 +0.0296 (60%)
+   V   frame+shot hand-picked +0.0899 [typicality x UNQ]   router k=5 +0.0793 (43%) | k=10 +0.0843 (50%) | k=20 +0.0878 (54%)
+      frame+shot [typicality x UNQ] vs frame [typicality x UNQ]: +0.0136 (better on 0.64, p 2.01e-15)
+      frame+shot [typicality x UNQ] vs shot [typicality]: +0.0493 (better on 0.59, p 7.14e-07)
+   V+T frame      hand-picked +0.0825 [typicality]   router k=5 +0.0726 (54%) | k=10 +0.0764 (61%) | k=20 +0.0793 (72%)
+   V+T shot       hand-picked +0.0265 [typicality]   router k=5 +0.0197 (51%) | k=10 +0.0198 (54%) | k=20 +0.0197 (56%)
+   V+T frame+shot hand-picked +0.0906 [typicality]   router k=5 +0.0781 (50%) | k=10 +0.0834 (58%) | k=20 +0.0870 (68%)
+      frame+shot [typicality] vs frame [typicality]: +0.0081 (better on 0.57, p 2.07e-07)
+      frame+shot [typicality] vs shot [typicality]: +0.0641 (better on 0.63, p 3.16e-10)
+  return fm, kendalltau(gt, scores)[0], spearmanr(gt, scores)[0]
+  return fm, kendalltau(gt, scores)[0], spearmanr(gt, scores)[0]
+  return fm, kendalltau(gt, scores)[0], spearmanr(gt, scores)[0]
+  return fm, kendalltau(gt, scores)[0], spearmanr(gt, scores)[0]
+  return fm, kendalltau(gt, scores)[0], spearmanr(gt, scores)[0]
+  return fm, kendalltau(gt, scores)[0], spearmanr(gt, scores)[0]
+  return fm, kendalltau(gt, scores)[0], spearmanr(gt, scores)[0]
+
+== videoxum: 3943 distinct held-out videos
+   V   frame      hand-picked +0.0239 [typicality x UNQ]   router k=5 +0.0140 (46%) | k=10 +0.0179 (51%) | k=20 +0.0207 (58%)
+   V   shot       hand-picked +0.0761 [typicality]   router k=5 +0.0481 (80%) | k=10 +0.0630 (91%) | k=20 +0.0711 (96%)
+   V   frame+shot hand-picked +0.0386 [typicality x UNQ]   router k=5 +0.0255 (49%) | k=10 +0.0308 (53%) | k=20 +0.0350 (58%)
+      frame+shot [typicality x UNQ] vs frame [typicality x UNQ]: +0.0147 (better on 0.65, p 6.02e-89)
+      frame+shot [typicality x UNQ] vs shot [typicality]: -0.0375 (better on 0.44, p 8.44e-24)

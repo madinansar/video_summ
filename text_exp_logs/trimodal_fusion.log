@@ -1,0 +1,102 @@
+summe T seed 2 done
+summe V seed 0 done
+summe T seed 1 done
+summe T seed 0 done
+summe V seed 2 done
+summe V seed 1 done
+summe VT-flat seed 1 done
+summe A seed 1 done
+summe VT-flat seed 0 done
+summe A seed 0 done
+summe VT-flat seed 2 done
+summe A seed 2 done
+summe VT-concat seed 1 done
+summe VT-concat seed 0 done
+summe VT-concat seed 2 done
+summe VT-gate seed 0 done
+summe VT-gate seed 1 done
+summe VT-gate seed 2 done
+summe VT-xattn seed 1 done
+summe VT-xattn seed 0 done
+summe VT-xattn seed 2 done
+summe VTA-flat seed 0 done
+summe VTA-flat seed 1 done
+summe VTA-flat seed 2 done
+summe VTA-concat seed 0 done
+summe VTA-concat seed 2 done
+summe VTA-concat seed 1 done
+summe VTA-gate seed 1 done
+summe VTA-gate seed 2 done
+summe VTA-gate seed 0 done
+summe VTA-xattn seed 0 done
+summe VTA-xattn seed 2 done
+summe VTA-xattn seed 1 done
+/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/pytorch-CTVSUM/lit_models/lit_aln_uni.py:26: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  f = lambda x, y: spearmanr(x, y)
+
+== summe: CTVSUM score, mean ± std over seeds [0, 1, 2] (per-video Wilcoxon on seed-mean tau)
+V            F1 45.78% ± 1.42%  tau 0.0641 ± 0.0092  vs late VTA p 0.231
+T            F1 48.96% ± 1.16%  tau 0.0182 ± 0.0071  vs V p 0.017  vs late VTA p 0.001
+A            F1 48.64% ± 0.28%  tau nan ± nan  vs V p nan  vs late VTA p nan
+VT-flat      F1 48.20% ± 0.62%  tau 0.0401 ± 0.0035  vs V p 0.051  vs late VTA p 0.001
+VT-concat    F1 47.73% ± 0.90%  tau 0.0543 ± 0.0138  vs V p 0.527  vs late VTA p 0.174
+VT-gate      F1 46.46% ± 0.82%  tau 0.0408 ± 0.0032  vs V p 0.073  vs late VTA p 0.012
+VT-xattn     F1 47.62% ± 1.13%  tau 0.0269 ± 0.0087  vs V p 0.045  vs late VTA p 0.000
+VTA-flat     F1 48.64% ± 3.91%  tau 0.0529 ± 0.0110  vs V p 0.716  vs late VTA p 0.174
+VTA-concat   F1 48.91% ± 0.34%  tau 0.0441 ± 0.0068  vs V p 0.192  vs late VTA p 0.035
+VTA-gate     F1 47.71% ± 0.79%  tau 0.0373 ± 0.0036  vs V p 0.035  vs late VTA p 0.001
+VTA-xattn    F1 47.29% ± 0.56%  tau 0.0394 ± 0.0062  vs V p 0.042  vs late VTA p 0.000
+late VT      F1 47.18% ± 1.54%  tau 0.0579 ± 0.0077  vs V p 0.221  vs late VTA p 0.030
+late VTA     F1 48.40% ± 0.97%  tau 0.0733 ± 0.0075  vs V p 0.231
+VT-gate gate mean V=0.477 T=0.523  within-video std 0.089 0.089
+VTA-gate gate mean V=0.410 T=0.440 A=0.149  within-video std 0.079 0.080 0.046
+tvsum T seed 2 done
+tvsum T seed 0 done
+tvsum T seed 1 done
+tvsum V seed 1 done
+tvsum V seed 0 done
+tvsum V seed 2 done
+tvsum VT-flat seed 0 done
+tvsum VT-flat seed 1 done
+tvsum VT-flat seed 2 done
+tvsum A seed 0 done
+tvsum A seed 1 done
+tvsum A seed 2 done
+tvsum VT-concat seed 0 done
+tvsum VT-concat seed 1 done
+tvsum VT-concat seed 2 done
+tvsum VT-gate seed 0 done
+tvsum VT-gate seed 1 done
+tvsum VT-gate seed 2 done
+tvsum VT-xattn seed 0 done
+tvsum VT-xattn seed 1 done
+tvsum VT-xattn seed 2 done
+tvsum VTA-flat seed 0 done
+tvsum VTA-flat seed 1 done
+tvsum VTA-flat seed 2 done
+tvsum VTA-concat seed 0 done
+tvsum VTA-concat seed 1 done
+tvsum VTA-concat seed 2 done
+tvsum VTA-gate seed 0 done
+tvsum VTA-gate seed 2 done
+tvsum VTA-gate seed 1 done
+tvsum VTA-xattn seed 0 done
+tvsum VTA-xattn seed 1 done
+tvsum VTA-xattn seed 2 done
+
+== tvsum: CTVSUM score, mean ± std over seeds [0, 1, 2] (per-video Wilcoxon on seed-mean tau)
+V            F1 60.77% ± 0.49%  tau 0.1493 ± 0.0037  vs late VTA p 0.304
+T            F1 59.92% ± 0.57%  tau 0.1162 ± 0.0023  vs V p 0.043  vs late VTA p 0.009
+A            F1 60.11% ± 0.25%  tau 0.0273 ± 0.0013  vs V p 0.000  vs late VTA p 0.000
+VT-flat      F1 60.81% ± 0.36%  tau 0.1522 ± 0.0041  vs V p 0.342  vs late VTA p 0.843
+VT-concat    F1 60.35% ± 0.12%  tau 0.1416 ± 0.0049  vs V p 0.533  vs late VTA p 0.226
+VT-gate      F1 59.99% ± 0.41%  tau 0.1335 ± 0.0071  vs V p 0.138  vs late VTA p 0.032
+VT-xattn     F1 60.13% ± 0.53%  tau 0.1432 ± 0.0086  vs V p 0.357  vs late VTA p 0.092
+VTA-flat     F1 60.38% ± 0.31%  tau 0.1467 ± 0.0067  vs V p 0.873  vs late VTA p 0.585
+VTA-concat   F1 60.64% ± 0.05%  tau 0.1413 ± 0.0033  vs V p 0.295  vs late VTA p 0.131
+VTA-gate     F1 60.41% ± 0.46%  tau 0.1361 ± 0.0055  vs V p 0.257  vs late VTA p 0.070
+VTA-xattn    F1 60.61% ± 0.51%  tau 0.1456 ± 0.0038  vs V p 0.904  vs late VTA p 0.357
+late VT      F1 61.05% ± 0.42%  tau 0.1531 ± 0.0032  vs V p 0.047  vs late VTA p 0.732
+late VTA     F1 60.91% ± 0.31%  tau 0.1528 ± 0.0031  vs V p 0.304
+VT-gate gate mean V=0.329 T=0.671  within-video std 0.111 0.111
+VTA-gate gate mean V=0.306 T=0.613 A=0.082  within-video std 0.097 0.105 0.036

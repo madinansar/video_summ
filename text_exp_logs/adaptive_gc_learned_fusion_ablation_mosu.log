@@ -1,0 +1,9 @@
+
+== mosu: ablations of the per-frame fusion; mean tau over seeds (± std); Wilcoxon vs A
+   A              tau 0.0968 ± 0.0038
+   B              tau 0.1469 ± 0.0061   d +0.0493, better on 0.72, p 5.6e-32
+   B replicate    tau 0.1228 ± 0.0055   d +0.0246, better on 0.67, p 1.4e-21
+   B no conv      tau 0.1037 ± 0.0046   d +0.0067, better on 0.55, p 0.0087
+   A context      tau 0.1154 ± 0.0027   d +0.0170, better on 0.63, p 1.5e-12
+   position       tau 0.1648 ± 0.0013   d +0.0591, better on 0.56, p 1.5e-05
+   A + position   tau 0.1923 ± 0.0023   d +0.0866, better on 0.66, p 1.4e-22

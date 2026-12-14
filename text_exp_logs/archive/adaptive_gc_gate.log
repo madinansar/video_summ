@@ -1,0 +1,12 @@
+  'dist_kurt': kurtosis(d),
+670 videos with held-out scores; inputs ['bias', 'stats', 'emb', 'both']
+  c /= stddev[:, None]
+seed 0 done
+seed 1 done
+seed 2 done
+
+== MoSu test videos, gate trained on held-out videos; mean ± std over seeds [0, 1, 2]  (level-1 grid reference: tau 0.0750, rho 0.1090)
+bias   tau 0.0790 ± 0.0009  rho 0.1151 ± 0.0010  F1 56.94%   per-video outputs (mean±std over test videos): a_vis 0.05±0.07 b_vis 0.02±0.03 c_vis 0.02±0.02 a_txt 0.04±0.04 b_txt 0.11±0.11 c_txt 0.05±0.03 w 0.73±0.06
+stats  tau 0.0638 ± 0.0038  rho 0.0931 ± 0.0057  F1 55.73%   per-video outputs (mean±std over test videos): a_vis 0.31±0.31 b_vis 0.15±0.33 c_vis 0.18±0.33 a_txt 0.18±0.42 b_txt 0.25±0.48 c_txt 0.27±0.37 w 0.70±0.12
+emb    tau 0.0662 ± 0.0059  rho 0.0961 ± 0.0086  F1 55.60%   per-video outputs (mean±std over test videos): a_vis 0.36±0.36 b_vis 0.18±0.33 c_vis 0.19±0.34 a_txt 0.22±0.36 b_txt 0.18±0.41 c_txt 0.22±0.35 w 0.71±0.12
+both   tau 0.0613 ± 0.0026  rho 0.0892 ± 0.0038  F1 55.29%   per-video outputs (mean±std over test videos): a_vis 0.37±0.39 b_vis 0.24±0.42 c_vis 0.21±0.40 a_txt 0.24±0.46 b_txt 0.25±0.55 c_txt 0.27±0.46 w 0.70±0.13

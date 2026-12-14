@@ -1,0 +1,18 @@
+== summe: mean ± std over seeds [0, 1, 2] (25 test videos)
+objective               F1              tau              rho               AP            HIT@1
+classify   0.4208 ± 0.0108  0.0054 ± 0.0056  0.0066 ± 0.0069  0.3245 ± 0.0164  0.1867 ± 0.0499
+regress    0.4221 ± 0.0211  0.0020 ± 0.0056  0.0024 ± 0.0069  0.3387 ± 0.0286  0.3867 ± 0.1236
+rank       0.4570 ± 0.0092  0.0303 ± 0.0065  0.0370 ± 0.0079  0.3734 ± 0.0091  0.4400 ± 0.0864
+per-video Wilcoxon p (seed means, 18 distinct videos):
+  classify vs rank: F1 p 0.265  tau p 0.229  AP p 0.119
+  regress vs rank: F1 p 0.407  tau p 0.212  AP p 0.799
+  classify vs regress: F1 p 0.795  tau p 0.832  AP p 0.734
+== tvsum: mean ± std over seeds [0, 1, 2] (50 test videos)
+objective               F1              tau              rho               AP            HIT@1
+classify   0.5912 ± 0.0037  0.1181 ± 0.0107  0.1561 ± 0.0139  0.3508 ± 0.0124  0.3133 ± 0.0499
+regress    0.6115 ± 0.0015  0.1504 ± 0.0088  0.1979 ± 0.0118  0.4360 ± 0.0080  0.4000 ± 0.0864
+rank       0.6093 ± 0.0038  0.1356 ± 0.0111  0.1781 ± 0.0144  0.4124 ± 0.0243  0.3533 ± 0.0618
+per-video Wilcoxon p (seed means, 34 distinct videos):
+  classify vs rank: F1 p 0.037  tau p 0.031  AP p 0.048
+  regress vs rank: F1 p 0.829  tau p 0.062  AP p 0.427
+  classify vs regress: F1 p 0.022  tau p 0.006  AP p 0.030

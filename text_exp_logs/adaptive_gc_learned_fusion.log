@@ -1,0 +1,45 @@
+tvsum: audio for 50 of 50 videos
+
+== tvsum: supervised fusion on frozen unsupervised terms; mean tau over seeds (± std)
+   fixed hybrid + text                tau 0.1592 ± 0.0018
+   nested selection (audio grid)      tau 0.1580 ± 0.0030
+   A static (learned exponents)       tau 0.1473 ± 0.0022
+   B per-frame modality attention     tau 0.1423 ± 0.0074
+   C per-video recipe attention       tau 0.1563 ± 0.0020
+   A static (learned exponents)     vs nested selection (audio grid)  n=  34 dtau -0.0075 better on 0.44 p 0.648
+   A static (learned exponents)     vs fixed hybrid + text            n=  34 dtau -0.0083 better on 0.47 p 0.37
+   B per-frame modality attention   vs A static (learned exponents)   n=  34 dtau -0.0012 better on 0.47 p 0.826
+   C per-video recipe attention     vs A static (learned exponents)   n=  34 dtau +0.0047 better on 0.50 p 0.636
+   A learned exponents (mean over runs): vis LDr +0.61, vis UNQ +0.47, txt LDt +0.29, txt GCr +0.28, vis 1-GCr +0.28, txt GCt +0.24, txt UNQ +0.23, vis GCr +0.21
+   B mean per-frame weights visual/text/audio: 0.42/0.35/0.23
+   C mean recipe weights: r0 0.10, r1 0.08, r2 0.09, r3 0.11, r4 0.10, r5 0.11, r6 0.11, r7 0.09, r8 0.09, r9 0.10; mean max weight per video 0.12 (1/K = 0.10)
+summe: audio for 23 of 25 videos
+
+== summe: supervised fusion on frozen unsupervised terms; mean tau over seeds (± std)
+   fixed hybrid + text                tau 0.0556 ± 0.0088
+   nested selection (audio grid)      tau 0.1099 ± 0.0062
+   A static (learned exponents)       tau 0.1167 ± 0.0055
+   B per-frame modality attention     tau 0.1066 ± 0.0160
+   C per-video recipe attention       tau 0.0790 ± 0.0024
+   A static (learned exponents)     vs nested selection (audio grid)  n=  18 dtau +0.0016 better on 0.50 p 0.966
+   A static (learned exponents)     vs fixed hybrid + text            n=  18 dtau +0.0600 better on 0.89 p 3.81e-05
+   B per-frame modality attention   vs A static (learned exponents)   n=  18 dtau -0.0083 better on 0.50 p 0.523
+   C per-video recipe attention     vs A static (learned exponents)   n=  18 dtau -0.0360 better on 0.22 p 0.00129
+   A learned exponents (mean over runs): vis LDr +0.65, vis GCr +0.31, aud LD +0.18, txt GCt +0.15, txt LDt +0.13, vis 1-GCr +0.13, txt UNQ -0.12, txt GCr +0.09
+   B mean per-frame weights visual/text/audio: 0.41/0.28/0.31
+   C mean recipe weights: r0 0.08, r1 0.18, r2 0.13, r3 0.09, r4 0.08, r5 0.08, r6 0.08, r7 0.12, r8 0.08, r9 0.09; mean max weight per video 0.18 (1/K = 0.10)
+mosu: audio for 1000 of 1000 videos
+
+== mosu: supervised fusion on frozen unsupervised terms; mean tau over seeds (± std)
+   fixed hybrid + text                tau 0.0833 ± 0.0012
+   nested selection (audio grid)      tau 0.1006 ± 0.0019
+   A static (learned exponents)       tau 0.0968 ± 0.0038
+   B per-frame modality attention     tau 0.1469 ± 0.0061
+   C per-video recipe attention       tau 0.0858 ± 0.0015
+   A static (learned exponents)     vs nested selection (audio grid)  n= 670 dtau -0.0010 better on 0.47 p 0.376
+   A static (learned exponents)     vs fixed hybrid + text            n= 670 dtau +0.0162 better on 0.52 p 0.0116
+   B per-frame modality attention   vs A static (learned exponents)   n= 670 dtau +0.0493 better on 0.72 p 5.62e-32
+   C per-video recipe attention     vs A static (learned exponents)   n= 670 dtau -0.0146 better on 0.47 p 0.0149
+   A learned exponents (mean over runs): vis GCr +0.42, aud GC +0.37, vis LDr +0.30, vis 1-GCt +0.11, txt GCt +0.11, aud 1-GC +0.09, vis 1-GCr -0.07, vis LDt -0.07
+   B mean per-frame weights visual/text/audio: 0.54/0.18/0.28
+   C mean recipe weights: r0 0.09, r1 0.07, r2 0.11, r3 0.07, r4 0.09, r5 0.10, r6 0.09, r7 0.14, r8 0.15, r9 0.10; mean max weight per video 0.15 (1/K = 0.10)

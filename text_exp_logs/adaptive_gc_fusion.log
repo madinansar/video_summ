@@ -1,0 +1,102 @@
+== tvsum cap-mpnet-qwen_short (gc on both): mean ± std over seeds [0, 1, 2]
+off   visual only        F1 61.11% ± 0.27%  tau 0.1510 ± 0.0029  rho 0.1984 ± 0.0038
+off   caption only       F1 59.26% ± 0.44%  tau 0.0955 ± 0.0038  rho 0.1264 ± 0.0050
+off   fused 50% visual   F1 60.58% ± 0.45%  tau 0.1421 ± 0.0031  rho 0.1876 ± 0.0041
+off   fused 60% visual   F1 60.75% ± 0.40%  tau 0.1468 ± 0.0030  rho 0.1936 ± 0.0040
+off   fused 70% visual   F1 61.00% ± 0.16%  tau 0.1493 ± 0.0028  rho 0.1968 ± 0.0038
+soft  visual only        F1 61.19% ± 0.40%  tau 0.1487 ± 0.0033  rho 0.1952 ± 0.0044
+soft  caption only       F1 58.96% ± 0.62%  tau 0.0939 ± 0.0042  rho 0.1245 ± 0.0055
+soft  fused 50% visual   F1 60.36% ± 0.39%  tau 0.1392 ± 0.0026  rho 0.1837 ± 0.0036
+soft  fused 60% visual   F1 60.60% ± 0.37%  tau 0.1439 ± 0.0022  rho 0.1897 ± 0.0030
+soft  fused 70% visual   F1 60.65% ± 0.13%  tau 0.1467 ± 0.0023  rho 0.1933 ± 0.0032
+== tvsum cap-mpnet-qwen (gc on both): mean ± std over seeds [0, 1, 2]
+off   visual only        F1 61.11% ± 0.27%  tau 0.1510 ± 0.0029  rho 0.1984 ± 0.0038
+off   caption only       F1 60.34% ± 0.21%  tau 0.1170 ± 0.0011  rho 0.1542 ± 0.0013
+off   fused 50% visual   F1 61.02% ± 0.07%  tau 0.1505 ± 0.0024  rho 0.1977 ± 0.0033
+off   fused 60% visual   F1 61.05% ± 0.15%  tau 0.1531 ± 0.0026  rho 0.2010 ± 0.0036
+off   fused 70% visual   F1 61.17% ± 0.18%  tau 0.1542 ± 0.0027  rho 0.2026 ± 0.0038
+soft  visual only        F1 61.19% ± 0.40%  tau 0.1487 ± 0.0033  rho 0.1952 ± 0.0044
+soft  caption only       F1 60.46% ± 0.15%  tau 0.1185 ± 0.0012  rho 0.1560 ± 0.0015
+soft  fused 50% visual   F1 61.08% ± 0.07%  tau 0.1487 ± 0.0025  rho 0.1950 ± 0.0035
+soft  fused 60% visual   F1 61.09% ± 0.14%  tau 0.1510 ± 0.0027  rho 0.1982 ± 0.0038
+soft  fused 70% visual   F1 61.07% ± 0.10%  tau 0.1520 ± 0.0028  rho 0.1995 ± 0.0040
+== tvsum cap-mpnet (gc on both): mean ± std over seeds [0, 1, 2]
+off   visual only        F1 61.11% ± 0.27%  tau 0.1510 ± 0.0029  rho 0.1984 ± 0.0038
+off   caption only       F1 60.74% ± 0.46%  tau 0.0938 ± 0.0042  rho 0.1232 ± 0.0056
+off   fused 50% visual   F1 61.19% ± 0.23%  tau 0.1412 ± 0.0038  rho 0.1857 ± 0.0051
+off   fused 60% visual   F1 61.18% ± 0.12%  tau 0.1459 ± 0.0039  rho 0.1919 ± 0.0052
+off   fused 70% visual   F1 61.27% ± 0.19%  tau 0.1490 ± 0.0037  rho 0.1961 ± 0.0049
+soft  visual only        F1 61.19% ± 0.40%  tau 0.1487 ± 0.0033  rho 0.1952 ± 0.0044
+soft  caption only       F1 60.89% ± 0.54%  tau 0.0965 ± 0.0044  rho 0.1270 ± 0.0058
+soft  fused 50% visual   F1 61.25% ± 0.19%  tau 0.1398 ± 0.0043  rho 0.1840 ± 0.0056
+soft  fused 60% visual   F1 61.23% ± 0.21%  tau 0.1440 ± 0.0043  rho 0.1895 ± 0.0056
+soft  fused 70% visual   F1 61.19% ± 0.14%  tau 0.1468 ± 0.0041  rho 0.1931 ± 0.0054
+== summe cap-mpnet-qwen_short (gc on both): mean ± std over seeds [0, 1, 2]
+off   visual only        F1 44.11% ± 0.66%  tau 0.0527 ± 0.0110  rho 0.0643 ± 0.0134
+off   caption only       F1 46.58% ± 0.80%  tau 0.0331 ± 0.0045  rho 0.0403 ± 0.0055
+off   fused 50% visual   F1 46.82% ± 1.01%  tau 0.0575 ± 0.0092  rho 0.0702 ± 0.0112
+off   fused 60% visual   F1 45.77% ± 1.92%  tau 0.0592 ± 0.0099  rho 0.0723 ± 0.0121
+off   fused 70% visual   F1 45.05% ± 2.02%  tau 0.0592 ± 0.0105  rho 0.0724 ± 0.0128
+soft  visual only        F1 46.41% ± 0.35%  tau 0.0671 ± 0.0112  rho 0.0820 ± 0.0137
+soft  caption only       F1 46.47% ± 0.08%  tau 0.0370 ± 0.0045  rho 0.0450 ± 0.0055
+soft  fused 50% visual   F1 47.52% ± 1.08%  tau 0.0696 ± 0.0080  rho 0.0850 ± 0.0097
+soft  fused 60% visual   F1 47.03% ± 0.74%  tau 0.0729 ± 0.0089  rho 0.0891 ± 0.0109
+soft  fused 70% visual   F1 46.51% ± 1.89%  tau 0.0755 ± 0.0093  rho 0.0922 ± 0.0114
+== summe cap-mpnet-qwen (gc on both): mean ± std over seeds [0, 1, 2]
+off   visual only        F1 44.11% ± 0.66%  tau 0.0527 ± 0.0110  rho 0.0643 ± 0.0134
+off   caption only       F1 44.76% ± 0.88%  tau 0.0227 ± 0.0045  rho 0.0277 ± 0.0055
+off   fused 50% visual   F1 46.38% ± 0.90%  tau 0.0413 ± 0.0052  rho 0.0505 ± 0.0064
+off   fused 60% visual   F1 47.11% ± 0.59%  tau 0.0454 ± 0.0071  rho 0.0555 ± 0.0087
+off   fused 70% visual   F1 46.59% ± 0.59%  tau 0.0484 ± 0.0090  rho 0.0591 ± 0.0110
+soft  visual only        F1 46.41% ± 0.35%  tau 0.0671 ± 0.0112  rho 0.0820 ± 0.0137
+soft  caption only       F1 47.58% ± 1.37%  tau 0.0316 ± 0.0046  rho 0.0386 ± 0.0057
+soft  fused 50% visual   F1 48.15% ± 0.96%  tau 0.0584 ± 0.0061  rho 0.0713 ± 0.0075
+soft  fused 60% visual   F1 48.91% ± 1.50%  tau 0.0636 ± 0.0070  rho 0.0778 ± 0.0086
+soft  fused 70% visual   F1 48.18% ± 0.67%  tau 0.0674 ± 0.0078  rho 0.0823 ± 0.0096
+== summe cap-mpnet (gc on both): mean ± std over seeds [0, 1, 2]
+off   visual only        F1 44.11% ± 0.66%  tau 0.0527 ± 0.0110  rho 0.0643 ± 0.0134
+off   caption only       F1 49.75% ± 1.52%  tau 0.0285 ± 0.0041  rho 0.0346 ± 0.0050
+off   fused 50% visual   F1 46.74% ± 1.90%  tau 0.0474 ± 0.0108  rho 0.0580 ± 0.0132
+off   fused 60% visual   F1 46.54% ± 1.25%  tau 0.0508 ± 0.0117  rho 0.0621 ± 0.0143
+off   fused 70% visual   F1 45.70% ± 1.88%  tau 0.0528 ± 0.0126  rho 0.0645 ± 0.0154
+soft  visual only        F1 46.41% ± 0.35%  tau 0.0671 ± 0.0112  rho 0.0820 ± 0.0137
+soft  caption only       F1 49.95% ± 1.51%  tau 0.0306 ± 0.0034  rho 0.0372 ± 0.0042
+soft  fused 50% visual   F1 46.98% ± 1.77%  tau 0.0589 ± 0.0094  rho 0.0720 ± 0.0115
+soft  fused 60% visual   F1 46.91% ± 1.28%  tau 0.0651 ± 0.0100  rho 0.0796 ± 0.0122
+soft  fused 70% visual   F1 47.37% ± 0.69%  tau 0.0699 ± 0.0103  rho 0.0854 ± 0.0126
+== tvsum cap-mpnet-qwen_short (gc on visual): mean ± std over seeds [0, 1, 2]
+soft  visual only        F1 61.19% ± 0.40%  tau 0.1487 ± 0.0033  rho 0.1952 ± 0.0044
+soft  caption only       F1 59.26% ± 0.44%  tau 0.0955 ± 0.0038  rho 0.1264 ± 0.0050
+soft  fused 50% visual   F1 60.46% ± 0.41%  tau 0.1403 ± 0.0024  rho 0.1852 ± 0.0033
+soft  fused 60% visual   F1 60.55% ± 0.28%  tau 0.1447 ± 0.0023  rho 0.1907 ± 0.0032
+soft  fused 70% visual   F1 60.78% ± 0.09%  tau 0.1474 ± 0.0024  rho 0.1941 ± 0.0034
+== tvsum cap-mpnet-qwen (gc on visual): mean ± std over seeds [0, 1, 2]
+soft  visual only        F1 61.19% ± 0.40%  tau 0.1487 ± 0.0033  rho 0.1952 ± 0.0044
+soft  caption only       F1 60.34% ± 0.21%  tau 0.1170 ± 0.0011  rho 0.1542 ± 0.0013
+soft  fused 50% visual   F1 61.09% ± 0.05%  tau 0.1495 ± 0.0025  rho 0.1961 ± 0.0034
+soft  fused 60% visual   F1 61.08% ± 0.18%  tau 0.1517 ± 0.0027  rho 0.1990 ± 0.0037
+soft  fused 70% visual   F1 61.17% ± 0.15%  tau 0.1525 ± 0.0028  rho 0.2002 ± 0.0039
+== tvsum cap-mpnet (gc on visual): mean ± std over seeds [0, 1, 2]
+soft  visual only        F1 61.19% ± 0.40%  tau 0.1487 ± 0.0033  rho 0.1952 ± 0.0044
+soft  caption only       F1 60.74% ± 0.46%  tau 0.0938 ± 0.0042  rho 0.1232 ± 0.0056
+soft  fused 50% visual   F1 61.06% ± 0.24%  tau 0.1393 ± 0.0041  rho 0.1832 ± 0.0054
+soft  fused 60% visual   F1 61.14% ± 0.09%  tau 0.1437 ± 0.0042  rho 0.1890 ± 0.0055
+soft  fused 70% visual   F1 61.18% ± 0.08%  tau 0.1467 ± 0.0041  rho 0.1930 ± 0.0054
+== summe cap-mpnet-qwen_short (gc on visual): mean ± std over seeds [0, 1, 2]
+soft  visual only        F1 46.41% ± 0.35%  tau 0.0671 ± 0.0112  rho 0.0820 ± 0.0137
+soft  caption only       F1 46.58% ± 0.80%  tau 0.0331 ± 0.0045  rho 0.0403 ± 0.0055
+soft  fused 50% visual   F1 47.49% ± 1.04%  tau 0.0680 ± 0.0067  rho 0.0831 ± 0.0082
+soft  fused 60% visual   F1 46.93% ± 0.76%  tau 0.0719 ± 0.0078  rho 0.0878 ± 0.0096
+soft  fused 70% visual   F1 46.64% ± 2.11%  tau 0.0747 ± 0.0086  rho 0.0913 ± 0.0105
+== summe cap-mpnet-qwen (gc on visual): mean ± std over seeds [0, 1, 2]
+soft  visual only        F1 46.41% ± 0.35%  tau 0.0671 ± 0.0112  rho 0.0820 ± 0.0137
+soft  caption only       F1 44.76% ± 0.88%  tau 0.0227 ± 0.0045  rho 0.0277 ± 0.0055
+soft  fused 50% visual   F1 46.72% ± 0.31%  tau 0.0517 ± 0.0033  rho 0.0632 ± 0.0041
+soft  fused 60% visual   F1 48.29% ± 1.05%  tau 0.0579 ± 0.0044  rho 0.0708 ± 0.0054
+soft  fused 70% visual   F1 48.11% ± 0.60%  tau 0.0624 ± 0.0052  rho 0.0762 ± 0.0063
+== summe cap-mpnet (gc on visual): mean ± std over seeds [0, 1, 2]
+soft  visual only        F1 46.41% ± 0.35%  tau 0.0671 ± 0.0112  rho 0.0820 ± 0.0137
+soft  caption only       F1 49.75% ± 1.52%  tau 0.0285 ± 0.0041  rho 0.0346 ± 0.0050
+soft  fused 50% visual   F1 47.10% ± 1.64%  tau 0.0544 ± 0.0090  rho 0.0665 ± 0.0110
+soft  fused 60% visual   F1 47.03% ± 1.01%  tau 0.0605 ± 0.0097  rho 0.0740 ± 0.0119
+soft  fused 70% visual   F1 47.20% ± 0.56%  tau 0.0658 ± 0.0101  rho 0.0804 ± 0.0123

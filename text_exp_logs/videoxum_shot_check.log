@@ -1,0 +1,14 @@
+VideoXum: 4000 test videos, shots per video 1-249 (median 37), seeds [0, 1, 2]; Wilcoxon on per-video tau (mean over seeds) vs the row's base
+   trained LD x GC (nested pick) | base                                 tau +0.0467 ± 0.0005
+   trained LD x GC (nested pick) | + 0.2 visual shot GC                 tau +0.0561 ± 0.0004   dtau +0.0094, better on 0.63, p 4.27e-77   <- PRIMARY
+   trained LD x GC (nested pick) | + 0.2 pooled frame score (control)   tau +0.0473 ± 0.0004   dtau +0.0005, better on 0.53, p 1.71e-07
+   trained LD x GC (nested pick) | + 0.2 short shots (control)          tau +0.0411 ± 0.0006   dtau -0.0056, better on 0.43, p 6.74e-18
+   trained LD x GC (nested pick) | + 0.2 visual shot LD (expected to hurt) tau +0.0323 ± 0.0006   dtau -0.0144, better on 0.33, p 5.19e-109
+   trained CTVSUM | base                                                tau +0.0337 ± 0.0005
+   trained CTVSUM | + 0.2 visual shot GC                                tau +0.0460 ± 0.0004   dtau +0.0124, better on 0.64, p 1.94e-92
+   hybrid visual | base                                                 tau +0.0234 ± 0.0003
+   hybrid visual | + 0.2 visual shot GC                                 tau +0.0380 ± 0.0003   dtau +0.0146, better on 0.64, p 6.62e-89
+   alone | visual shot GC                                               tau +0.0751 ± 0.0000
+   alone | visual shot LD                                               tau -0.0641 ± 0.0000
+   alone | short shots                                                  tau -0.0013 ± 0.0000
+   alone | position: earlier is better                                  tau +0.1063 ± 0.0000

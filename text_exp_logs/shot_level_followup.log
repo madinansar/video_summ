@@ -1,0 +1,26 @@
+== tvsum: mean tau over seeds [0, 1, 2, 3, 4]; Wilcoxon on distinct videos vs the row's base
+   base            | hybrid + text                                tau +0.1591
+   base            | + 0.2 short shots (control)                  tau +0.1607   dtau -0.0016, better on 0.44, p 0.521
+   base            | + 0.2 text shot GC [Qwen MPNet]              tau +0.1706   dtau +0.0119, better on 0.74, p 0.0065
+   base            | + 0.2 text shot GC [Qwen-short MPNet]        tau +0.1727   dtau +0.0124, better on 0.74, p 0.00265
+   base            | + 0.2 text shot GC [Qwen CLIP-text]          tau +0.1704   dtau +0.0112, better on 0.74, p 0.00179
+   base            | + 0.2 visual shot LD [GoogLeNet]             tau +0.1527   dtau -0.0070, better on 0.35, p 0.0227
+   base            | + 0.2 visual shot LD [CLIP img]              tau +0.1477   dtau -0.0111, better on 0.26, p 0.00084
+   base            | + 0.2 text shot GC + 0.2 visual shot LD      tau +0.1699   dtau +0.0107, better on 0.76, p 0.000465
+   untrained LD    | alone                                        tau +0.1036
+   untrained LD    | + 0.2 short shots (control)                  tau +0.1053   dtau -0.0003, better on 0.50, p 0.601
+   untrained LD    | + 0.2 visual shot LD [GoogLeNet]             tau +0.1000   dtau -0.0042, better on 0.35, p 0.121
+   untrained LD    | + 0.2 text shot GC [Qwen MPNet]              tau +0.1234   dtau +0.0226, better on 0.79, p 0.000178
+== summe: mean tau over seeds [0, 1, 2, 3, 4]; Wilcoxon on distinct videos vs the row's base
+   base            | hybrid + text                                tau +0.0556
+   base            | + 0.2 short shots (control)                  tau +0.0691   dtau +0.0138, better on 0.83, p 0.00658
+   base            | + 0.2 text shot GC [Qwen MPNet]              tau +0.0487   dtau -0.0123, better on 0.28, p 0.108
+   base            | + 0.2 text shot GC [Qwen-short MPNet]        tau +0.0499   dtau -0.0114, better on 0.33, p 0.196
+   base            | + 0.2 text shot GC [Qwen CLIP-text]          tau +0.0435   dtau -0.0155, better on 0.28, p 0.0432
+   base            | + 0.2 visual shot LD [GoogLeNet]             tau +0.0870   dtau +0.0280, better on 0.83, p 0.00193
+   base            | + 0.2 visual shot LD [CLIP img]              tau +0.0876   dtau +0.0290, better on 0.83, p 0.0056
+   base            | + 0.2 text shot GC + 0.2 visual shot LD      tau +0.0732   dtau +0.0105, better on 0.61, p 0.347
+   untrained LD    | alone                                        tau +0.0960
+   untrained LD    | + 0.2 short shots (control)                  tau +0.1046   dtau +0.0075, better on 0.61, p 0.212
+   untrained LD    | + 0.2 visual shot LD [GoogLeNet]             tau +0.1140   dtau +0.0120, better on 0.67, p 0.442
+   untrained LD    | + 0.2 text shot GC [Qwen MPNet]              tau +0.0912   dtau -0.0103, better on 0.39, p 0.304

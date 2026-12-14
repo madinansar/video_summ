@@ -1,0 +1,98 @@
+tvsum: audio for 50 of 50 videos
+tvsum: 1040 recipes
+summe: 1040 recipes
+mosu: audio for 1000 of 1000 videos
+mosu: 1040 recipes
+
+== tvsum: seeds [0, 1, 2, 3, 4]; mean tau over seeds x splits x test videos
+-- descriptive top 10 (chosen on test, optimistic)
+   tau 0.1643 ± 0.0026  F1 61.23%   raw LD * trained GC * UNQ | text trained LD * raw GC * UNQ
+   tau 0.1633 ± 0.0032  F1 61.02%   raw LD * trained GC * UNQ | text trained LD * trained GC * UNQ
+   tau 0.1631 ± 0.0028  F1 61.01%   raw LD * trained GC * UNQ | text trained LD * raw GC * UNQ | audio GC
+   tau 0.1626 ± 0.0020  F1 61.25%   raw LD * trained-soft GC * UNQ | text trained LD * raw GC * UNQ
+   tau 0.1624 ± 0.0031  F1 60.96%   raw LD * trained GC * UNQ | text trained LD * trained GC * UNQ | audio GC
+   tau 0.1619 ± 0.0027  F1 61.10%   raw LD * trained-soft GC * UNQ | text trained LD * trained GC * UNQ
+   tau 0.1616 ± 0.0025  F1 60.98%   raw LD * trained-soft GC * UNQ | text trained LD * raw GC * UNQ | audio GC
+   tau 0.1612 ± 0.0028  F1 60.97%   raw LD * trained-soft GC * UNQ | text trained LD * trained GC * UNQ | audio GC
+   tau 0.1611 ± 0.0024  F1 61.30%   raw LD * trained GC * UNQ | text trained LD * raw GC * UNQ | audio LD
+   tau 0.1610 ± 0.0030  F1 61.06%   raw LD * trained GC * UNQ | text trained LD * raw GC | audio GC
+-- references and honest selection
+   untrained LD alone (paper L*)              tau 0.1036 ± 0.0000  F1 58.08%
+   trained CTVSUM (visual)                    tau 0.1516 ± 0.0038  F1 60.63%
+   trained CTVSUM + text                      tau 0.1553 ± 0.0033  F1 61.05%
+   hybrid + text                              tau 0.1592 ± 0.0018  F1 61.06%
+   hybrid + text + audio GC (MoSu post hoc)   tau 0.1577 ± 0.0021  F1 60.69%
+   nested, no audio (260)                     tau 0.1614 ± 0.0045  F1 60.96%
+   nested, with audio (1040)                  tau 0.1580 ± 0.0030  F1 60.97%
+   nested (with audio) picks: 7x raw LD * trained GC * UNQ | text trained LD * raw GC * UNQ; 4x raw LD * trained GC * UNQ | text trained LD * raw GC * UNQ | audio GC; 3x raw LD * raw GC * UNQ | text trained LD * raw GC * UNQ; 3x raw LD * trained GC * UNQ | text trained LD * trained GC * UNQ
+   audio term in the nested picks: None: 14, LD: 0, GC: 8, LD*GC: 3
+-- per-video Wilcoxon (two-sided), tau averaged over seeds and splits per video
+   nested, with audio (1040)                vs nested, no audio (260)         n=  34  dtau -0.0032  better on 0.29  p 0.0282
+   nested, with audio (1040)                vs trained CTVSUM (visual)        n=  34  dtau +0.0069  better on 0.50  p 0.636
+   nested, with audio (1040)                vs trained CTVSUM + text          n=  34  dtau +0.0029  better on 0.44  p 0.698
+   nested, with audio (1040)                vs untrained LD alone (paper L*)  n=  34  dtau +0.0555  better on 0.85  p 8.87e-08
+   hybrid + text + audio GC (MoSu post hoc) vs hybrid + text                  n=  34  dtau -0.0013  better on 0.50  p 0.685
+
+== summe: seeds [0, 1, 2, 3, 4]; mean tau over seeds x splits x test videos
+-- descriptive top 10 (chosen on test, optimistic)
+   tau 0.1154 ± 0.0079  F1 49.68%   raw LD * trained-soft GC | text trained LD * raw GC | audio LD*GC
+   tau 0.1140 ± 0.0084  F1 49.74%   raw LD * trained-soft GC | audio LD*GC
+   tau 0.1129 ± 0.0054  F1 49.81%   raw LD * trained-soft GC | text trained LD * raw GC * UNQ | audio LD*GC
+   tau 0.1128 ± 0.0080  F1 49.38%   raw LD * trained-soft GC | text trained LD * raw GC | audio LD
+   tau 0.1124 ± 0.0073  F1 49.74%   raw LD * trained-soft GC | text raw LD * raw GC | audio LD*GC
+   tau 0.1117 ± 0.0017  F1 47.78%   raw LD | text trained LD * raw GC | audio LD*GC
+   tau 0.1115 ± 0.0079  F1 50.14%   raw LD * trained-soft GC | text trained LD * trained GC | audio LD*GC
+   tau 0.1115 ± 0.0084  F1 49.87%   raw LD * trained-soft GC | audio LD
+   tau 0.1108 ± 0.0051  F1 50.00%   raw LD * trained-soft GC | text raw LD * raw GC * UNQ | audio LD*GC
+   tau 0.1107 ± 0.0015  F1 50.53%   raw LD * raw-soft GC | text trained LD * raw GC | audio LD*GC
+-- references and honest selection
+   untrained LD alone (paper L*)              tau 0.0960 ± 0.0000  F1 43.47%
+   trained CTVSUM (visual)                    tau 0.0546 ± 0.0089  F1 44.32%
+   trained CTVSUM + text                      tau 0.0524 ± 0.0086  F1 46.56%
+   hybrid + text                              tau 0.0556 ± 0.0088  F1 47.10%
+   hybrid + text + audio GC (MoSu post hoc)   tau 0.0438 ± 0.0085  F1 47.69%
+   nested, no audio (260)                     tau 0.0969 ± 0.0030  F1 47.61%
+   nested, with audio (1040)                  tau 0.1099 ± 0.0062  F1 47.91%
+   nested (with audio) picks: 7x raw LD * trained-soft GC | text trained LD * raw GC | audio LD*GC; 5x raw LD | text trained LD * raw GC | audio LD*GC; 2x trained LD | text trained LD * raw GC | audio LD*GC; 2x trained LD * trained-soft GC | text trained LD * raw GC | audio LD*GC
+   audio term in the nested picks: None: 0, LD: 5, GC: 0, LD*GC: 20
+-- per-video Wilcoxon (two-sided), tau averaged over seeds and splits per video
+   nested, with audio (1040)                vs nested, no audio (260)         n=  18  dtau +0.0106  better on 0.67  p 0.0987
+   nested, with audio (1040)                vs trained CTVSUM (visual)        n=  18  dtau +0.0615  better on 0.89  p 0.000534
+   nested, with audio (1040)                vs trained CTVSUM + text          n=  18  dtau +0.0609  better on 0.89  p 0.000191
+   nested, with audio (1040)                vs untrained LD alone (paper L*)  n=  18  dtau +0.0111  better on 0.56  p 0.58
+   hybrid + text + audio GC (MoSu post hoc) vs hybrid + text                  n=  18  dtau -0.0132  better on 0.11  p 0.00613
+
+== mosu: seeds [0, 1, 2, 3, 4]; mean tau over seeds x splits x test videos
+-- descriptive top 10 (chosen on test, optimistic)
+   tau 0.1022 ± 0.0008  F1 56.69%   raw LD * raw GC | text trained LD * trained GC | audio GC
+   tau 0.1021 ± 0.0008  F1 56.84%   raw LD * raw GC | text raw LD * trained GC | audio GC
+   tau 0.1016 ± 0.0007  F1 56.85%   raw LD * raw GC | text trained LD * trained GC * UNQ | audio GC
+   tau 0.1005 ± 0.0007  F1 56.81%   raw LD * raw GC | text raw LD * trained GC * UNQ | audio GC
+   tau 0.0981 ± 0.0015  F1 56.29%   trained LD * raw GC | text trained LD * trained GC | audio GC
+   tau 0.0976 ± 0.0000  F1 56.60%   raw LD * raw GC | text raw LD * raw GC | audio GC
+   tau 0.0974 ± 0.0015  F1 56.38%   trained LD * raw GC | text trained LD * trained GC * UNQ | audio GC
+   tau 0.0973 ± 0.0019  F1 56.31%   trained LD * raw GC | text raw LD * trained GC | audio GC
+   tau 0.0973 ± 0.0000  F1 56.33%   raw LD * raw GC | audio GC
+   tau 0.0971 ± 0.0007  F1 56.66%   raw LD * raw GC | text trained LD * raw GC | audio GC
+-- references and honest selection
+   untrained LD alone (paper L*)              tau 0.0456 ± 0.0000  F1 51.32%
+   trained CTVSUM (visual)                    tau 0.0589 ± 0.0021  F1 51.52%
+   trained CTVSUM + text                      tau 0.0643 ± 0.0016  F1 53.26%
+   hybrid + text                              tau 0.0833 ± 0.0012  F1 54.01%
+   hybrid + text + audio GC (MoSu post hoc)   tau 0.0958 ± 0.0012  F1 56.10%
+   nested, no audio (260)                     tau 0.0905 ± 0.0031  F1 54.83%
+   nested, with audio (1040)                  tau 0.1006 ± 0.0019  F1 56.65%
+   nested (with audio) picks: 11x raw LD * raw GC | text raw LD * trained GC | audio GC; 11x raw LD * raw GC | text trained LD * trained GC | audio GC; 1x raw LD * raw GC | text trained LD * trained GC * UNQ | audio GC; 1x raw LD * raw GC * UNQ | audio GC
+   audio term in the nested picks: None: 0, LD: 0, GC: 25, LD*GC: 0
+-- per-video Wilcoxon (two-sided), tau averaged over seeds and splits per video
+   nested, with audio (1040)                vs nested, no audio (260)         n= 670  dtau +0.0086  better on 0.52  p 0.0408
+   nested, with audio (1040)                vs trained CTVSUM (visual)        n= 670  dtau +0.0414  better on 0.61  p 1.02e-10
+   nested, with audio (1040)                vs trained CTVSUM + text          n= 670  dtau +0.0347  better on 0.61  p 4.04e-10
+   nested, with audio (1040)                vs untrained LD alone (paper L*)  n= 670  dtau +0.0570  better on 0.63  p 4.57e-17
+   hybrid + text + audio GC (MoSu post hoc) vs hybrid + text                  n= 670  dtau +0.0121  better on 0.59  p 5.15e-05
+
+== universal recipe: chosen on the other two datasets (tau relative to trained CTVSUM), tested on the held-out one
+   tvsum  tau 0.1289 (trained CTVSUM 0.1516, p 0.00813)   recipe: raw LD * raw-soft GC | text trained LD * trained GC | audio LD*GC
+   summe  tau 0.0683 (trained CTVSUM 0.0546, p 0.393)   recipe: raw LD * raw GC | text trained LD * trained GC * UNQ | audio GC
+   mosu   tau 0.0330 (trained CTVSUM 0.0589, p 0.00429)   recipe: raw LD * trained-soft GC | text trained LD * raw GC | audio LD*GC
+   best on all three (descriptive): raw LD * raw GC | text trained LD * trained GC | audio LD*GC -> tvsum 0.1311, summe 0.0946, mosu 0.0877

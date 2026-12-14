@@ -1,0 +1,32 @@
+tvsum saliency notitle: 0.0% of shots unparsed (median-filled)
+tvsum saliency title: 0.0% of shots unparsed (median-filled)
+== tvsum: mean tau over seeds [0, 1, 2, 3, 4] (± std over seeds); Wilcoxon per video
+   alone | saliency (notitle)                    tau 0.0770 ± 0.0000   vs fixed: dtau -0.0742, better on 0.32, p 0.0065
+   alone | saliency (title)                      tau 0.1114 ± 0.0000   vs fixed: dtau -0.0440, better on 0.32, p 0.0811
+   alone | title relevance                       tau 0.1620 ± 0.0000   vs fixed: dtau +0.0127, better on 0.53, p 0.566
+   CTVSUM + text | fixed 0.7 / 0.3               tau 0.1552 ± 0.0033
+   CTVSUM + text | + saliency (notitle)          tau 0.1662 ± 0.0040   vs fixed: dtau +0.0108, better on 0.74, p 0.00319
+   CTVSUM + text | + saliency (title)            tau 0.1777 ± 0.0035   vs fixed: dtau +0.0229, better on 0.85, p 1.25e-05
+   CTVSUM + text | + title                       tau 0.1784 ± 0.0034   vs fixed: dtau +0.0234, better on 0.91, p 8.15e-09
+   CTVSUM + text | + title + saliency (notitle)  tau 0.1865 ± 0.0033   vs fixed: dtau +0.0316, better on 0.88, p 2.5e-06   vs + title: dtau +0.0082, better on 0.68, p 0.0138
+   hybrid + text | fixed 0.7 / 0.3               tau 0.1591 ± 0.0018
+   hybrid + text | + saliency (notitle)          tau 0.1691 ± 0.0019   vs fixed: dtau +0.0104, better on 0.74, p 0.00339
+   hybrid + text | + saliency (title)            tau 0.1800 ± 0.0016   vs fixed: dtau +0.0217, better on 0.88, p 9.05e-06
+   hybrid + text | + title                       tau 0.1812 ± 0.0016   vs fixed: dtau +0.0220, better on 0.91, p 8.15e-09
+   hybrid + text | + title + saliency (notitle)  tau 0.1885 ± 0.0013   vs fixed: dtau +0.0297, better on 0.85, p 1.15e-06   vs + title: dtau +0.0077, better on 0.65, p 0.0238
+summe saliency notitle: 0.0% of shots unparsed (median-filled)
+summe saliency title: 7.2% of shots unparsed (median-filled)
+== summe: mean tau over seeds [0, 1, 2, 3, 4] (± std over seeds); Wilcoxon per video
+   alone | saliency (notitle)                    tau 0.0108 ± 0.0000   vs fixed: dtau -0.0432, better on 0.39, p 0.284
+   alone | saliency (title)                      tau 0.0414 ± 0.0000   vs fixed: dtau -0.0215, better on 0.44, p 0.609
+   alone | title relevance                       tau 0.0612 ± 0.0000   vs fixed: dtau +0.0101, better on 0.61, p 0.865
+   CTVSUM + text | fixed 0.7 / 0.3               tau 0.0524 ± 0.0086
+   CTVSUM + text | + saliency (notitle)          tau 0.0559 ± 0.0080   vs fixed: dtau +0.0018, better on 0.44, p 0.832
+   CTVSUM + text | + saliency (title)            tau 0.0638 ± 0.0084   vs fixed: dtau +0.0104, better on 0.56, p 0.229
+   CTVSUM + text | + title                       tau 0.0755 ± 0.0079   vs fixed: dtau +0.0187, better on 0.67, p 0.0814
+   CTVSUM + text | + title + saliency (notitle)  tau 0.0794 ± 0.0083   vs fixed: dtau +0.0220, better on 0.67, p 0.0737   vs + title: dtau +0.0033, better on 0.44, p 0.932
+   hybrid + text | fixed 0.7 / 0.3               tau 0.0556 ± 0.0088
+   hybrid + text | + saliency (notitle)          tau 0.0584 ± 0.0082   vs fixed: dtau +0.0011, better on 0.44, p 0.865
+   hybrid + text | + saliency (title)            tau 0.0667 ± 0.0083   vs fixed: dtau +0.0099, better on 0.56, p 0.212
+   hybrid + text | + title                       tau 0.0794 ± 0.0079   vs fixed: dtau +0.0192, better on 0.72, p 0.0237
+   hybrid + text | + title + saliency (notitle)  tau 0.0810 ± 0.0073   vs fixed: dtau +0.0206, better on 0.67, p 0.0483   vs + title: dtau +0.0014, better on 0.39, p 0.832

@@ -1,0 +1,44 @@
+
+== tvsum: 34 distinct held-out videos
+   -- typicality (default): base tau +0.1285
+      GC -> R              +0.1141  d -0.0145  better on 0.26  p 0.0069
+      GC -> R (tau 0.1)    +0.0979  d -0.0307  better on 0.32  p 0.0041
+      LD -> R              -0.0086  d -0.1372  better on 0.24  p 0.00029
+      LD -> R (tau 0.1)    +0.0375  d -0.0910  better on 0.32  p 0.00073
+      both -> R            +0.0070  d -0.1216  better on 0.24  p 8.1e-05
+   -- rarity: base tau +0.0763
+      LD -> R              +0.0262  d -0.0502  better on 0.21  p 0.00011
+      LD -> R (tau 0.1)    +0.0465  d -0.0298  better on 0.21  p 0.00015
+
+== summe: 18 distinct held-out videos
+   -- rarity (default): base tau +0.1155
+      LD -> R              +0.0953  d -0.0202  better on 0.33  p 0.099
+      LD -> R (tau 0.1)    +0.1102  d -0.0053  better on 0.44  p 0.17
+   -- typicality: base tau +0.0649
+      GC -> R              +0.0648  d -0.0002  better on 0.44  p 0.93
+      GC -> R (tau 0.1)    +0.0718  d +0.0069  better on 0.50  p 0.55
+      LD -> R              +0.0081  d -0.0568  better on 0.33  p 0.048
+      LD -> R (tau 0.1)    +0.0702  d +0.0052  better on 0.50  p 0.73
+      both -> R            +0.0105  d -0.0544  better on 0.39  p 0.03
+
+== mosu: 670 distinct held-out videos
+   -- typicality (default): base tau +0.0906
+      GC -> R              +0.0803  d -0.0103  better on 0.40  p 3e-08
+      GC -> R (tau 0.1)    +0.0516  d -0.0390  better on 0.33  p 2.1e-25
+      LD -> R              +0.0730  d -0.0176  better on 0.45  p 0.00015
+      LD -> R (tau 0.1)    +0.0786  d -0.0120  better on 0.45  p 0.0011
+      both -> R            +0.0731  d -0.0175  better on 0.44  p 9e-05
+   -- rarity: base tau +0.0234
+      LD -> R              +0.0288  d +0.0055  better on 0.51  p 0.25
+      LD -> R (tau 0.1)    +0.0164  d -0.0070  better on 0.47  p 0.018
+
+== videoxum: 4000 distinct held-out videos
+   -- typicality (default): base tau +0.0333
+      GC -> R              +0.0054  d -0.0279  better on 0.37  p 1.9e-100
+      GC -> R (tau 0.1)    -0.0136  d -0.0469  better on 0.35  p 2.2e-121
+      LD -> R              +0.0440  d +0.0107  better on 0.54  p 1.9e-07
+      LD -> R (tau 0.1)    +0.0376  d +0.0043  better on 0.53  p 4.2e-05
+      both -> R            +0.0406  d +0.0073  better on 0.53  p 0.00034
+   -- rarity: base tau -0.0438
+      LD -> R              -0.0471  d -0.0034  better on 0.51  p 0.098
+      LD -> R (tau 0.1)    -0.0475  d -0.0037  better on 0.52  p 0.22

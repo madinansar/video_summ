@@ -1,0 +1,23 @@
+MoSu: 670 distinct test videos, shots per video 25-101 (median 51), speech on 73% of steps
+seed 0 done
+seed 1 done
+seed 2 done
+seed 3 done
+seed 4 done
+== MoSu: mean tau over seeds [0, 1, 2, 3, 4]; Wilcoxon vs base on 670 distinct videos
+   base  | hybrid + text                          tau +0.0833
+   base  | + 0.2 text shot GC (PRE-SPECIFIED)     tau +0.0793   dtau -0.0047, better on 0.43, p 0.00031
+   base  | + 0.2 text shot GC, speech steps only  tau +0.0810   dtau -0.0027, better on 0.45, p 0.0222
+   base  | + 0.2 shot speech share (control)      tau +0.0870   dtau +0.0051, better on 0.52, p 0.00181
+   base  | + 0.2 short shots (control)            tau +0.0865   dtau +0.0017, better on 0.54, p 0.135
+   base  | + 0.2 pooled frame score (control)     tau +0.0851   dtau +0.0017, better on 0.61, p 3.58e-11
+   base  | + 0.2 visual shot LD (exploratory)     tau +0.0700   dtau -0.0141, better on 0.38, p 1.83e-16
+   base  | + 0.2 visual shot GC (exploratory)     tau +0.0968   dtau +0.0130, better on 0.61, p 2.6e-11
+   alone | text shot GC                           tau -0.0410   dtau -0.1219, better on 0.33, p 1.97e-24
+  d = np.array([np.nanmean(per_video[lb][k]) - np.nanmean(per_video[ref][k]) for k in ks])
+   alone | text shot GC, speech steps only        tau -0.0208   dtau -0.0991, better on 0.34, p 1.86e-19
+   alone | shot speech share                      tau +0.0561   dtau -0.0161, better on 0.46, p 0.0982
+   alone | step speech presence                   tau +0.0583   dtau -0.0143, better on 0.46, p 0.122
+   alone | short shots                            tau +0.0550   dtau -0.0311, better on 0.46, p 0.000126
+   alone | visual shot LD                         tau +0.0215   dtau -0.0655, better on 0.40, p 5.11e-14
+   alone | visual shot GC                         tau +0.0424   dtau -0.0402, better on 0.44, p 5.44e-05

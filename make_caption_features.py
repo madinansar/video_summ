@@ -4,6 +4,7 @@ Reads data/interim/captions/{name}_captions{_source}.json and writes
 data/interim/eccv16_dataset_{name}_cap-{encoder}{-source}.h5 (copy of the llmvs file with `features` = caption embeddings).
   --source llava (default): captions_{name}_captions.json        -> cap-mpnet, cap-clip
   --source qwen:            captions_{name}_captions_qwen.json   -> cap-mpnet-qwen, cap-clip-qwen
+  --source qwen_short:      captions_{name}_captions_qwen_short.json -> cap-mpnet-qwen_short, cap-clip-qwen_short
 
 Needs sentence-transformers, which the CTVSUM .venv does not have; run it from a separate environment with -I
 (CTVSUM's datasets.py would otherwise shadow the Hugging Face `datasets` package):
@@ -23,7 +24,7 @@ ENCODERS = {
 }
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--source', default='llava', choices=['llava', 'qwen'])
+parser.add_argument('--source', default='llava', choices=['llava', 'qwen', 'qwen_short'])
 parser.add_argument('--encoders', nargs='+', default=list(ENCODERS), choices=list(ENCODERS))
 args = parser.parse_args()
 cap_suffix = '' if args.source == 'llava' else f'_{args.source}'

@@ -1,0 +1,69 @@
+== summe: hybrid scores (untrained LD / GC, trained UNQ); mean ± std over seeds [0, 1, 2]
+trained LD*GC*UNQ (CTVSUM) | visual                            tau 0.0527 ± 0.0110  rho 0.0643 ± 0.0134  F1 42.88% ± 1.16%
+raw LD | visual                                                tau 0.0960 ± 0.0000  rho 0.1173 ± 0.0000  F1 43.47% ± 0.00%
+raw LD * raw GC | visual                                       tau 0.0820 ± 0.0000  rho 0.1001 ± 0.0000  F1 46.05% ± 0.00%
+raw LD * soft raw GC | visual                                  tau 0.0969 ± 0.0000  rho 0.1184 ± 0.0000  F1 49.85% ± 0.00%
+raw LD * UNQ | visual                                          tau 0.0727 ± 0.0100  rho 0.0888 ± 0.0123  F1 41.26% ± 1.08%
+raw LD * raw GC * UNQ (hybrid) | visual                        tau 0.0575 ± 0.0115  rho 0.0702 ± 0.0140  F1 45.00% ± 2.00%
+raw LD * soft raw GC * UNQ (hybrid soft) | visual              tau 0.0696 ± 0.0112  rho 0.0850 ± 0.0137  F1 46.06% ± 1.92%
+trained LD*GC*UNQ (CTVSUM) | + text LD*GC                      tau 0.0565 ± 0.0085  rho 0.0691 ± 0.0104  F1 45.44% ± 0.63%
+trained LD*GC*UNQ (CTVSUM) | + text full                       tau 0.0484 ± 0.0090  rho 0.0591 ± 0.0110  F1 46.59% ± 0.59%
+raw LD | + text LD*GC                                          tau 0.0967 ± 0.0009  rho 0.1182 ± 0.0011  F1 46.07% ± 0.17%
+raw LD | + text full                                           tau 0.0915 ± 0.0035  rho 0.1118 ± 0.0043  F1 46.62% ± 0.54%
+raw LD * raw GC | + text LD*GC                                 tau 0.0831 ± 0.0016  rho 0.1016 ± 0.0020  F1 48.91% ± 0.18%
+raw LD * raw GC | + text full                                  tau 0.0769 ± 0.0023  rho 0.0939 ± 0.0028  F1 48.94% ± 0.69%
+raw LD * soft raw GC | + text LD*GC                            tau 0.0944 ± 0.0015  rho 0.1153 ± 0.0019  F1 50.56% ± 0.16%
+raw LD * soft raw GC | + text full                             tau 0.0887 ± 0.0041  rho 0.1084 ± 0.0050  F1 50.32% ± 0.81%
+raw LD * UNQ | + text LD*GC                                    tau 0.0753 ± 0.0070  rho 0.0920 ± 0.0086  F1 44.98% ± 1.14%
+raw LD * UNQ | + text full                                     tau 0.0674 ± 0.0058  rho 0.0823 ± 0.0071  F1 43.70% ± 0.47%
+raw LD * raw GC * UNQ (hybrid) | + text LD*GC                  tau 0.0601 ± 0.0092  rho 0.0734 ± 0.0113  F1 46.58% ± 0.42%
+raw LD * raw GC * UNQ (hybrid) | + text full                   tau 0.0519 ± 0.0093  rho 0.0634 ± 0.0113  F1 46.89% ± 0.67%
+raw LD * soft raw GC * UNQ (hybrid soft) | + text LD*GC        tau 0.0711 ± 0.0070  rho 0.0868 ± 0.0086  F1 47.42% ± 0.33%
+raw LD * soft raw GC * UNQ (hybrid soft) | + text full         tau 0.0633 ± 0.0050  rho 0.0773 ± 0.0062  F1 47.52% ± 0.57%
+trained CTVSUM + soft flip, both models | + text full (earlier chosen) tau 0.0674 ± 0.0078  rho 0.0823 ± 0.0096  F1 48.18% ± 0.67%
+== tvsum: hybrid scores (untrained LD / GC, trained UNQ); mean ± std over seeds [0, 1, 2]
+trained LD*GC*UNQ (CTVSUM) | visual                            tau 0.1503 ± 0.0027  rho 0.1975 ± 0.0035  F1 60.82% ± 0.07%
+raw LD | visual                                                tau 0.1036 ± 0.0000  rho 0.1364 ± 0.0000  F1 58.08% ± 0.00%
+raw LD * raw GC | visual                                       tau 0.1337 ± 0.0000  rho 0.1766 ± 0.0000  F1 58.86% ± 0.00%
+raw LD * soft raw GC | visual                                  tau 0.1316 ± 0.0000  rho 0.1736 ± 0.0000  F1 59.10% ± 0.00%
+raw LD * UNQ | visual                                          tau 0.1365 ± 0.0011  rho 0.1792 ± 0.0013  F1 59.52% ± 0.06%
+raw LD * raw GC * UNQ (hybrid) | visual                        tau 0.1544 ± 0.0024  rho 0.2032 ± 0.0033  F1 60.47% ± 0.42%
+raw LD * soft raw GC * UNQ (hybrid soft) | visual              tau 0.1522 ± 0.0027  rho 0.2001 ± 0.0038  F1 60.58% ± 0.39%
+trained LD*GC*UNQ (CTVSUM) | + text LD*GC                      tau 0.1489 ± 0.0029  rho 0.1957 ± 0.0039  F1 61.24% ± 0.23%
+trained LD*GC*UNQ (CTVSUM) | + text full                       tau 0.1542 ± 0.0027  rho 0.2026 ± 0.0038  F1 61.17% ± 0.18%
+raw LD | + text LD*GC                                          tau 0.1087 ± 0.0012  rho 0.1430 ± 0.0016  F1 58.87% ± 0.29%
+raw LD | + text full                                           tau 0.1189 ± 0.0008  rho 0.1565 ± 0.0010  F1 59.29% ± 0.45%
+raw LD * raw GC | + text LD*GC                                 tau 0.1369 ± 0.0008  rho 0.1808 ± 0.0012  F1 59.47% ± 0.16%
+raw LD * raw GC | + text full                                  tau 0.1443 ± 0.0007  rho 0.1905 ± 0.0010  F1 60.09% ± 0.18%
+raw LD * soft raw GC | + text LD*GC                            tau 0.1344 ± 0.0011  rho 0.1774 ± 0.0015  F1 60.12% ± 0.16%
+raw LD * soft raw GC | + text full                             tau 0.1422 ± 0.0005  rho 0.1875 ± 0.0007  F1 60.41% ± 0.17%
+raw LD * UNQ | + text LD*GC                                    tau 0.1346 ± 0.0019  rho 0.1767 ± 0.0026  F1 60.66% ± 0.11%
+raw LD * UNQ | + text full                                     tau 0.1420 ± 0.0012  rho 0.1862 ± 0.0017  F1 60.55% ± 0.13%
+raw LD * raw GC * UNQ (hybrid) | + text LD*GC                  tau 0.1537 ± 0.0016  rho 0.2022 ± 0.0023  F1 61.31% ± 0.09%
+raw LD * raw GC * UNQ (hybrid) | + text full                   tau 0.1586 ± 0.0020  rho 0.2085 ± 0.0029  F1 61.13% ± 0.14%
+raw LD * soft raw GC * UNQ (hybrid soft) | + text LD*GC        tau 0.1512 ± 0.0017  rho 0.1988 ± 0.0024  F1 61.17% ± 0.09%
+raw LD * soft raw GC * UNQ (hybrid soft) | + text full         tau 0.1566 ± 0.0020  rho 0.2056 ± 0.0029  F1 60.94% ± 0.15%
+trained CTVSUM + soft flip, both models | + text full (earlier chosen) tau 0.1520 ± 0.0028  rho 0.1995 ± 0.0040  F1 61.07% ± 0.10%
+== mosu: hybrid scores (untrained LD / GC, trained UNQ); mean ± std over seeds [0, 1, 2]
+trained LD*GC*UNQ (CTVSUM) | visual                            tau 0.0579 ± 0.0013  rho 0.0841 ± 0.0017  F1 51.56% ± 0.13%
+raw LD | visual                                                tau 0.0456 ± 0.0000  rho 0.0623 ± 0.0000  F1 51.32% ± 0.00%
+raw LD * raw GC | visual                                       tau 0.0820 ± 0.0000  rho 0.1191 ± 0.0000  F1 54.64% ± 0.00%
+raw LD * soft raw GC | visual                                  tau 0.0704 ± 0.0000  rho 0.1010 ± 0.0000  F1 52.75% ± 0.00%
+raw LD * UNQ | visual                                          tau 0.0487 ± 0.0013  rho 0.0678 ± 0.0018  F1 48.94% ± 0.19%
+raw LD * raw GC * UNQ (hybrid) | visual                        tau 0.0805 ± 0.0012  rho 0.1166 ± 0.0018  F1 52.40% ± 0.22%
+raw LD * soft raw GC * UNQ (hybrid soft) | visual              tau 0.0692 ± 0.0014  rho 0.0994 ± 0.0018  F1 50.67% ± 0.21%
+trained LD*GC*UNQ (CTVSUM) | + text LD*GC                      tau 0.0653 ± 0.0009  rho 0.0955 ± 0.0009  F1 53.61% ± 0.27%
+trained LD*GC*UNQ (CTVSUM) | + text full                       tau 0.0635 ± 0.0005  rho 0.0925 ± 0.0005  F1 53.27% ± 0.27%
+raw LD | + text LD*GC                                          tau 0.0415 ± 0.0010  rho 0.0578 ± 0.0015  F1 52.94% ± 0.04%
+raw LD | + text full                                           tau 0.0382 ± 0.0012  rho 0.0526 ± 0.0018  F1 52.81% ± 0.19%
+raw LD * raw GC | + text LD*GC                                 tau 0.0888 ± 0.0008  rho 0.1298 ± 0.0011  F1 55.81% ± 0.07%
+raw LD * raw GC | + text full                                  tau 0.0872 ± 0.0011  rho 0.1273 ± 0.0014  F1 55.75% ± 0.06%
+raw LD * soft raw GC | + text LD*GC                            tau 0.0741 ± 0.0009  rho 0.1079 ± 0.0013  F1 54.67% ± 0.11%
+raw LD * soft raw GC | + text full                             tau 0.0715 ± 0.0012  rho 0.1038 ± 0.0017  F1 54.56% ± 0.10%
+raw LD * UNQ | + text LD*GC                                    tau 0.0488 ± 0.0008  rho 0.0691 ± 0.0010  F1 52.03% ± 0.03%
+raw LD * UNQ | + text full                                     tau 0.0438 ± 0.0009  rho 0.0617 ± 0.0011  F1 51.57% ± 0.12%
+raw LD * raw GC * UNQ (hybrid) | + text LD*GC                  tau 0.0851 ± 0.0006  rho 0.1237 ± 0.0007  F1 54.35% ± 0.17%
+raw LD * raw GC * UNQ (hybrid) | + text full                   tau 0.0829 ± 0.0004  rho 0.1201 ± 0.0005  F1 53.99% ± 0.12%
+raw LD * soft raw GC * UNQ (hybrid soft) | + text LD*GC        tau 0.0733 ± 0.0008  rho 0.1061 ± 0.0011  F1 53.46% ± 0.18%
+raw LD * soft raw GC * UNQ (hybrid soft) | + text full         tau 0.0698 ± 0.0008  rho 0.1007 ± 0.0010  F1 52.99% ± 0.14%
+trained CTVSUM + soft flip, both models | + text full (earlier chosen) tau 0.0515 ± 0.0003  rho 0.0753 ± 0.0000  F1 52.72% ± 0.14%

@@ -1,0 +1,26 @@
+
+===== tvsum (captions qwen): alignment check, cos matched 0.272, coherence 0.099 (range 0.022..0.141), own-caption rank 0.101 (0.5 = chance)
+mean tau over seeds [0, 1, 2, 3, 4] (± std over seeds); Wilcoxon per video vs the fixed fusion
+   CTVSUM + text  | fixed 0.7 / 0.3                   tau 0.1553 ± 0.0033
+   CTVSUM + text  | video coherence weight            tau 0.1536 ± 0.0033   dtau -0.0018, better on 0.44, p 0.209
+   CTVSUM + text  | frame agreement weight            tau 0.1553 ± 0.0033   dtau +0.0002, better on 0.59, p 0.866
+   CTVSUM + text  | fixed + 0.2 cross-modal rarity    tau 0.1522 ± 0.0032   dtau -0.0030, better on 0.35, p 0.0107
+   CTVSUM + text  | fixed + 0.2 title relevance       tau 0.1784 ± 0.0034   dtau +0.0234, better on 0.91, p 1.02e-08
+   hybrid + text  | fixed 0.7 / 0.3                   tau 0.1592 ± 0.0018
+   hybrid + text  | video coherence weight            tau 0.1580 ± 0.0022   dtau -0.0014, better on 0.50, p 0.326
+   hybrid + text  | frame agreement weight            tau 0.1590 ± 0.0018   dtau -0.0002, better on 0.41, p 0.427
+   hybrid + text  | fixed + 0.2 cross-modal rarity    tau 0.1558 ± 0.0017   dtau -0.0033, better on 0.32, p 0.00265
+   hybrid + text  | fixed + 0.2 title relevance       tau 0.1812 ± 0.0016   dtau +0.0219, better on 0.91, p 1.28e-08
+
+===== summe (captions qwen): alignment check, cos matched 0.257, coherence 0.043 (range 0.012..0.073), own-caption rank 0.244 (0.5 = chance)
+mean tau over seeds [0, 1, 2, 3, 4] (± std over seeds); Wilcoxon per video vs the fixed fusion
+   CTVSUM + text  | fixed 0.7 / 0.3                   tau 0.0524 ± 0.0086
+   CTVSUM + text  | video coherence weight            tau 0.0499 ± 0.0083   dtau -0.0026, better on 0.50, p 0.943
+   CTVSUM + text  | frame agreement weight            tau 0.0524 ± 0.0087   dtau +0.0007, better on 0.67, p 0.304
+   CTVSUM + text  | fixed + 0.2 cross-modal rarity    tau 0.0432 ± 0.0100   dtau -0.0088, better on 0.22, p 0.0182
+   CTVSUM + text  | fixed + 0.2 title relevance       tau 0.0755 ± 0.0079   dtau +0.0187, better on 0.67, p 0.0814
+   hybrid + text  | fixed 0.7 / 0.3                   tau 0.0556 ± 0.0088
+   hybrid + text  | video coherence weight            tau 0.0527 ± 0.0077   dtau -0.0032, better on 0.50, p 0.831
+   hybrid + text  | frame agreement weight            tau 0.0554 ± 0.0086   dtau +0.0004, better on 0.61, p 0.671
+   hybrid + text  | fixed + 0.2 cross-modal rarity    tau 0.0475 ± 0.0096   dtau -0.0076, better on 0.22, p 0.0268
+   hybrid + text  | fixed + 0.2 title relevance       tau 0.0794 ± 0.0079   dtau +0.0192, better on 0.72, p 0.0237

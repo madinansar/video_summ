@@ -9,8 +9,10 @@ data/interim/eccv16_dataset_{name}_{variant}.h5 (use with data.features={variant
   visual+llmvs  [L2(GoogLeNet), L2(max(q, a))] concatenated      6144
   visual+cap-mpnet  [L2(GoogLeNet), L2(mpnet caption)]           1792   needs cap-mpnet h5 (make_caption_features.py)
   visual70+cap-mpnet  same, weighted 70% visual / 30% caption    1792
+  visual-x-cap-mpnet{-qwen,-qwen_short}  [GoogLeNet, mpnet caption] unnormalized, for the cross-attention model
+                             (model.d_vis=1024, model.d_inp=1792)                  needs cap-mpnet{-qwen,-qwen_short} h5
 
-Usage: python make_text_variants.py [--llama_emb PATH_TO/llama_emb]
+Usage: python make_text_variants.py [--llama_emb PATH_TO/llama_emb] [--only VARIANT ...]
 """
 import argparse
 import os
@@ -25,7 +27,12 @@ def l2(x):
     return x / (np.linalg.norm(x, axis=1, keepdims=True) + 1e-8)
 
 
+ONLY = None   # set of variants to write (--only); None = all
+
+
 def write_variant(name, variant, feats):
+    if ONLY is not None and variant not in ONLY:
+        return
     src_path = f'{DATA}/eccv16_dataset_{name}_llmvs_pool5.h5'   # has user_scores rebuilt for TVSum
     dst_path = f'{DATA}/eccv16_dataset_{name}_{variant}.h5'
     with h5py.File(src_path, 'r') as src, h5py.File(dst_path, 'w') as dst:
@@ -43,7 +50,10 @@ def write_variant(name, variant, feats):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--llama_emb', default='data/interim/llama_emb')
+    parser.add_argument('--only', nargs='+', help='write only these variants')
     args = parser.parse_args()
+    global ONLY
+    ONLY = set(args.only) if args.only else None
 
     for name in ['tvsum', 'summe']:
         with h5py.File(f'{DATA}/eccv16_dataset_{name}_llmvs_pool5.h5', 'r') as f:
@@ -69,6 +79,16 @@ def main():
                           {k: np.concatenate([np.sqrt(w) * l2(visual[k]), np.sqrt(1 - w) * l2(cap[k])], 1) for k in text})
         else:
             print(f'skip {name} visual+cap-mpnet: {cap_path} not found')
+
+        # both modalities side by side, unnormalized: the cross-attention model splits them at d_vis=1024
+        for cap_variant in ['cap-mpnet', 'cap-mpnet-qwen', 'cap-mpnet-qwen_short']:
+            cap_path = f'{DATA}/eccv16_dataset_{name}_{cap_variant}.h5'
+            if not os.path.exists(cap_path):
+                print(f'skip {name} visual-x-{cap_variant}: {cap_path} not found')
+                continue
+            with h5py.File(cap_path, 'r') as f:
+                cap = {k: f[k]['features'][()] for k in f}
+            write_variant(name, f'visual-x-{cap_variant}', {k: np.concatenate([visual[k], cap[k]], 1) for k in text})
 
         emb = f'{args.llama_emb}/{name}_sum'
         for variant, sub in [('llmvs-gen', 'gen/gen_pool.h5'), ('llmvs-query', 'user_prompt/user_prompt_pool.h5')]:

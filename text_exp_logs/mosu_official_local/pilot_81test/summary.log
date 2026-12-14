@@ -1,0 +1,10 @@
+== MoSu, TripleSumm protocol: test = official test set (81 videos); train subset 819 videos; seeds [0]
+   row                                                      kTau    sRho   mAP50   mAP15  dτ vs ours better        p
+   ours (unsupervised)                            0.089 ± 0.000   0.130   61.76   25.96      +0.000    nan      nan
+   position: earlier is better                    0.038 ± 0.000   0.033   56.29   25.87      -0.051   0.41    0.078
+   ours + head, PE (N = 819)                      0.125 ± 0.000   0.179   61.82   26.64      +0.036   0.67   0.0073  epochs [55]
+   ours + head, no PE (N = 819)                   0.131 ± 0.000   0.190   63.50   29.47      +0.042   0.63    0.012  epochs [76]
+   head without prior, PE (N = 819)               0.119 ± 0.000   0.173   60.81   26.92      +0.030   0.57     0.04  epochs [24]
+   ours + head, PE (N = 100)                      0.107 ± 0.000   0.156   62.24   25.58      +0.018   0.53     0.48  epochs [100]
+   TripleSumm (their code) released               0.275           0.379   70.55   33.36      +0.186
+   TripleSumm, paper (42k train videos, Table 2)  0.351           0.472   74.72   44.42      +0.262

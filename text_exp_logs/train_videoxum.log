@@ -1,0 +1,121 @@
+Global seed set to 0
+Global seed set to 0
+Global seed set to 0
+Global seed set to 0
+GPU available: False, used: False
+GPU available: False, used: False
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+TPU available: False, using: 0 TPU cores
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+HPU available: False, using: 0 HPUs
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+1000
+Number of training videos: 1000
+seed 0 split 1: 800 test videos, 1036s
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+1000
+Number of training videos: 1000
+seed 0 split 2: 800 test videos, 1041s
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+1000
+Number of training videos: 1000
+seed 0 split 0: 800 test videos, 1042s
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+1000
+Number of training videos: 1000
+seed 0 split 3: 800 test videos, 1051s
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+1000
+Number of training videos: 1000
+seed 1 split 0: 800 test videos, 920s
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+1000
+Number of training videos: 1000
+seed 0 split 4: 800 test videos, 925s
+Global seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+1000
+Number of training videos: 1000
+seed 1 split 2: 800 test videos, 929s
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+1000
+Number of training videos: 1000
+seed 1 split 1: 800 test videos, 941s
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+1000
+Number of training videos: 1000
+seed 1 split 3: 800 test videos, 923s
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+1000
+Number of training videos: 1000
+seed 1 split 4: 800 test videos, 924s
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+1000
+Number of training videos: 1000
+seed 2 split 1: 800 test videos, 911s
+Global seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+1000
+Number of training videos: 1000
+seed 2 split 0: 800 test videos, 920s
+1000
+Number of training videos: 1000
+seed 2 split 3: 800 test videos, 674s
+1000
+Number of training videos: 1000
+seed 2 split 4: 800 test videos, 671s
+1000
+Number of training videos: 1000
+seed 2 split 2: 800 test videos, 685s
+merged into text_exp_logs/adaptive_gc_videoxum.pkl

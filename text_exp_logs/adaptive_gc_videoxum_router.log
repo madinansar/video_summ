@@ -1,0 +1,11 @@
+== VideoXum content router: 4000 videos, 20 recipes, 5-fold CV over the test splits
+   best fixed recipe (chosen on training folds): tau 0.0467  picks {'trained LD * raw GC'}
+   per-video oracle: tau 0.1638  (gap +0.1171)
+   ridge on stats                          tau 0.0449  vs fixed -0.0018 (better on 0.08, worse on 0.12, p 1.1e-05); oracle gap recovered -1.6%; most chosen: trained LD * raw GC 79%, trained LD * raw-soft GC 8%, raw LD * trained GC 3%
+   MLP   on stats                          tau 0.0438  vs fixed -0.0029 (better on 0.22, worse on 0.28, p 0.00011); oracle gap recovered -2.5%; most chosen: trained LD * raw GC 49%, trained LD * raw-soft GC 16%, trained LD * raw GC * UNQ 7%
+   ridge on content                        tau 0.0469  vs fixed +0.0002 (better on 0.28, worse on 0.28, p 0.71); oracle gap recovered +0.2%; most chosen: trained LD * raw GC 43%, trained LD * trained GC * UNQ 9%, trained LD * raw GC * UNQ 9%
+   MLP   on content                        tau 0.0387  vs fixed -0.0080 (better on 0.36, worse on 0.42, p 8.6e-05); oracle gap recovered -6.8%; most chosen: trained LD * raw GC 22%, trained LD * trained GC 10%, trained LD * trained GC * UNQ 9%
+   ridge on content + curves               tau 0.0461  vs fixed -0.0006 (better on 0.29, worse on 0.32, p 0.54); oracle gap recovered -0.5%; most chosen: trained LD * raw GC 39%, trained LD * trained GC * UNQ 9%, trained LD * raw GC * UNQ 9%
+   MLP   on content + curves               tau 0.0395  vs fixed -0.0072 (better on 0.38, worse on 0.46, p 1.4e-05); oracle gap recovered -6.2%; most chosen: trained LD * raw GC 16%, trained LD * trained GC 12%, trained LD * trained GC * UNQ 10%
+   ridge on all (stats + content + curves) tau 0.0469  vs fixed +0.0002 (better on 0.30, worse on 0.32, p 0.85); oracle gap recovered +0.2%; most chosen: trained LD * raw GC 38%, trained LD * raw-soft GC 10%, trained LD * trained GC * UNQ 10%
+   MLP   on all (stats + content + curves) tau 0.0410  vs fixed -0.0058 (better on 0.36, worse on 0.42, p 0.0038); oracle gap recovered -4.9%; most chosen: trained LD * raw GC 22%, trained LD * trained GC 10%, trained LD * trained GC * UNQ 9%

@@ -1,0 +1,22 @@
+  val_tau = [np.nanmean([tau(gt[k], term_score(c, e)) for k, c in val_c[m].items()]) for e in grid]
+seed 0 split 0: 470 val videos -> visual (a,b,c)=(2, 1, 1), text (a,b,c)=(1, 2, 0.5), w=0.7
+seed 0 split 1: 470 val videos -> visual (a,b,c)=(1, 0, 0.5), text (a,b,c)=(0.5, 2, 0.5), w=0.7
+seed 0 split 2: 470 val videos -> visual (a,b,c)=(2, 0.5, 2), text (a,b,c)=(0.5, 2, 0.5), w=0.8
+seed 0 split 3: 470 val videos -> visual (a,b,c)=(1, 0, 0.5), text (a,b,c)=(0.5, 2, 0.5), w=0.6
+seed 0 split 4: 470 val videos -> visual (a,b,c)=(2, 1, 1), text (a,b,c)=(0.5, 2, 1), w=0.7
+seed 1 split 0: 470 val videos -> visual (a,b,c)=(2, 1, 0.5), text (a,b,c)=(0.5, 2, 0.5), w=0.6
+seed 1 split 1: 470 val videos -> visual (a,b,c)=(2, 0.5, 1), text (a,b,c)=(0.5, 2, 0.5), w=0.7
+seed 1 split 2: 470 val videos -> visual (a,b,c)=(2, 1, 1), text (a,b,c)=(0.5, 2, 1), w=0.6
+seed 1 split 3: 470 val videos -> visual (a,b,c)=(2, 1, 0.5), text (a,b,c)=(0.5, 2, 0.5), w=0.6
+seed 1 split 4: 470 val videos -> visual (a,b,c)=(2, 1, 0.5), text (a,b,c)=(0.5, 2, 1), w=0.6
+seed 2 split 0: 470 val videos -> visual (a,b,c)=(1, 0.5, 0.5), text (a,b,c)=(0.5, 2, 0.5), w=0.7
+seed 2 split 1: 470 val videos -> visual (a,b,c)=(1, 0.5, 0.5), text (a,b,c)=(0.5, 2, 0.5), w=0.7
+seed 2 split 2: 470 val videos -> visual (a,b,c)=(2, 1, 2), text (a,b,c)=(0.5, 2, 0.5), w=0.7
+seed 2 split 3: 470 val videos -> visual (a,b,c)=(2, 1, 1), text (a,b,c)=(0.5, 2, 0.5), w=0.6
+seed 2 split 4: 470 val videos -> visual (a,b,c)=(2, 1, 1), text (a,b,c)=(0.5, 2, 1), w=0.7
+
+== MoSu test videos, mean ± std over seeds [0, 1, 2] (exponents / w chosen on held-out videos)
+chosen                                 tau 0.0750 ± 0.0016  rho 0.1090 ± 0.0023  F1 53.02%
+original ld*gc*unq                     tau 0.0634 ± 0.0006  rho 0.0925 ± 0.0007  F1 53.23%
+visual ld*unq only                     tau 0.0657 ± 0.0014  rho 0.0948 ± 0.0020  F1 51.17%
+test-picked: vis ld*unq + text ld*gc   tau 0.0690 ± 0.0010  rho 0.1003 ± 0.0014  F1 53.51%

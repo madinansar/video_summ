@@ -1,0 +1,8 @@
+[03:03] overnight finished; building prior h5
+prior dim 15; 3024 videos; length fixes 0
+[03:03] prior dim 15; free disk 4.6Gi
+[03:03] TripleSumm + prior, seed 0 (baseline seed 0 = triplesumm_subset_seed0.log from the overnight run)
+[04:31] prior_s0: # Early stopping at epoch 22 | [ TEST Results] kTau: 0.183 sRho: 0.262 mAP50: 65.34 mAP15: 30.88
+[06:31] base_s1: # Early stopping at epoch 39 | [ TEST Results] kTau: 0.198 sRho: 0.279 mAP50: 66.69 mAP15: 34.43
+[08:17] prior_s1: # Early stopping at epoch 25 | [ TEST Results] kTau: 0.197 sRho: 0.279 mAP50: 66.37 mAP15: 32.04
+[08:18] stopped by user before seed 2

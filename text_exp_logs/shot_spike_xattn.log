@@ -1,0 +1,74 @@
+
+== tvsum: 34 videos, rarity wins on 29%; typicality +0.1285, rarity +0.0763, default = typicality, oracle +0.1388
+   statistic                 AUC dir   rho(d)    p    | gate q=10%: dtau, p | q=20%: dtau, p
+   wvar_cv (frames)        0.575   +  +0.086   0.63   | -0.0012, nan | -0.0054, 0.3
+   V frame att_min         0.517   +  +0.173   0.33   | +0.0014, nan | -0.0004, 0.94
+   V frame att_cv          0.621   -  -0.110   0.54   | -0.0041, nan | -0.0095, 0.078
+   V frame iso_z           0.683   +  +0.360  0.037   | +0.0025, nan | -0.0003, 0.94
+   V shot att_min          0.504   +  +0.105   0.56   | -0.0058, nan | -0.0081, 0.11
+   V shot att_cv           0.596   -  -0.247   0.16   | -0.0082, nan | -0.0088, 0.47
+   V shot iso_z            0.637   +  +0.396   0.02   | -0.0005, nan | -0.0077, 0.47
+   T frame att_min         0.762   +  +0.428  0.012   | +0.0016, nan | +0.0013, 0.38
+   T frame att_cv          0.617   -  -0.032   0.86   | -0.0049, nan | -0.0048, 0.38
+   T frame iso_z           0.750   +  +0.385  0.025   | +0.0020, nan | +0.0017, 0.38
+   T shot att_min          0.575   +  +0.089   0.62   | -0.0003, nan | -0.0018, 0.69
+   T shot att_cv           0.683   -  -0.325  0.061   | -0.0092, nan | -0.0157, 0.031
+   T shot iso_z            0.729   +  +0.425  0.012   | +0.0005, nan | -0.0061, 0.81
+   X frame x_v2c_min       0.546   +  +0.132   0.46   | +0.0014, nan | -0.0052, 0.47
+   X frame x_c2v_min       0.596   +  -0.051   0.78   | -0.0008, nan | -0.0080, 0.69
+   X frame x_both_min      0.625   +  -0.024   0.89   | -0.0019, nan | -0.0169, 0.11
+   X shot x_v2c_min        0.567   +  +0.132   0.46   | -0.0032, nan | -0.0062, 0.3
+   X shot x_c2v_min        0.688   +  +0.235   0.18   | -0.0088, nan | -0.0126, 0.38
+   X shot x_both_min       0.608   +  +0.145   0.41   | -0.0128, nan | -0.0126, 0.38
+   best AUC 0.762 (T frame att_min), permutation p 0.228 (null 95% 0.812); "+" = higher statistic -> rarity wins (the spike hypothesis)
+
+== summe: 18 videos, rarity wins on 72%; typicality +0.0649, rarity +0.1155, default = rarity, oracle +0.1266
+   statistic                 AUC dir   rho(d)    p    | gate q=10%: dtau, p | q=20%: dtau, p
+   wvar_cv (frames)        0.554   +  +0.170    0.5   | -0.0106, nan | -0.0101, nan
+   V frame att_min         0.554   -  -0.086   0.74   | -0.0009, nan | -0.0122, nan
+   V frame att_cv          0.585   -  -0.362   0.14   | -0.0043, nan | -0.0071, nan
+   V frame iso_z           0.554   -  -0.013   0.96   | +0.0017, nan | -0.0065, nan
+   V shot att_min          0.538   +  +0.015   0.95   | -0.0053, nan | -0.0077, nan
+   V shot att_cv           0.554   -  -0.131    0.6   | -0.0053, nan | -0.0198, nan
+   V shot iso_z            0.538   +  -0.049   0.85   | -0.0014, nan | -0.0269, nan
+   T frame att_min         0.662   -  -0.193   0.44   | -0.0136, nan | -0.0194, nan
+   T frame att_cv          0.646   -  -0.284   0.25   | -0.0102, nan | -0.0189, nan
+   T frame iso_z           0.523   -  -0.015   0.95   | -0.0028, nan | -0.0145, nan
+   T shot att_min          0.723   -  -0.385   0.11   | -0.0120, nan | -0.0178, nan
+   T shot att_cv           0.662   -  -0.218   0.39   | -0.0136, nan | -0.0231, nan
+   T shot iso_z            0.538   -  -0.197   0.43   | -0.0100, nan | -0.0168, nan
+   X frame x_v2c_min       0.554   +  -0.059   0.82   | -0.0043, nan | -0.0154, nan
+   X frame x_c2v_min       0.969   -  -0.659 0.0029   | -0.0117, nan | -0.0189, nan
+   X frame x_both_min      0.908   -  -0.507  0.032   | -0.0077, nan | -0.0189, nan
+   X shot x_v2c_min        0.554   +  +0.222   0.38   | -0.0014, nan | -0.0058, nan
+   X shot x_c2v_min        0.600   -  -0.187   0.46   | -0.0048, nan | -0.0142, nan
+   X shot x_both_min       0.600   -  -0.168    0.5   | -0.0048, nan | -0.0142, nan
+   best AUC 0.969 (X frame x_c2v_min), permutation p 0.021 (null 95% 0.923); "+" = higher statistic -> rarity wins (the spike hypothesis)
+
+== mosu: 670 videos, rarity wins on 30%; typicality +0.0906, rarity +0.0234, default = typicality, oracle +0.1170
+   statistic                 AUC dir   rho(d)    p    | gate q=10%: dtau, p | q=20%: dtau, p
+   wvar_cv (frames)        0.553   -  -0.104 0.0069   | -0.0060, 0.00071 | -0.0160, 7e-09
+   V frame att_min         0.541   -  -0.013   0.75   | -0.0061, 2.6e-06 | -0.0116, 1.7e-09
+   V frame att_cv          0.510   -  +0.011   0.78   | -0.0065, 9.5e-05 | -0.0100, 1.4e-05
+   V frame iso_z           0.538   -  -0.026    0.5   | -0.0051, 8.5e-05 | -0.0125, 2e-08
+   V shot att_min          0.556   -  -0.032   0.41   | -0.0050, 0.00021 | -0.0114, 1.7e-08
+   V shot att_cv           0.528   -  -0.067  0.081   | -0.0069, 0.00068 | -0.0160, 7.8e-09
+   V shot iso_z            0.504   -  +0.064    0.1   | -0.0063, 2.1e-06 | -0.0124, 4.8e-10
+   T frame att_min         0.509   +  +0.083  0.031   | -0.0052, 0.0014 | -0.0114, 7.8e-06
+   T frame att_cv          0.512   +  +0.037   0.34   | -0.0090, 2.5e-06 | -0.0149, 2.7e-10
+   T frame iso_z           0.522   -  -0.005    0.9   | -0.0070, 8.1e-05 | -0.0143, 8e-09
+   T shot att_min          0.521   +  +0.061   0.12   | -0.0071, 1.8e-05 | -0.0120, 1.4e-07
+   T shot att_cv           0.504   +  +0.031   0.43   | -0.0081, 2.6e-06 | -0.0134, 4.6e-08
+   T shot iso_z            0.551   +  +0.113 0.0034   | -0.0025, 0.034 | -0.0082, 9.9e-05
+   best AUC 0.556 (V shot att_min), permutation p 0.182 (null 95% 0.568); "+" = higher statistic -> rarity wins (the spike hypothesis)
+
+== videoxum: 3943 videos, rarity wins on 31%; typicality +0.0337, rarity -0.0440, default = typicality, oracle +0.0668
+   statistic                 AUC dir   rho(d)    p    | gate q=10%: dtau, p | q=20%: dtau, p
+   wvar_cv (frames)        0.505   -  -0.021   0.19   | -0.0099, 2.5e-19 | -0.0184, 5.3e-37
+   V frame att_min         0.599   -  -0.100 3.1e-10   | -0.0080, 1e-29 | -0.0176, 2.3e-56
+   V frame att_cv          0.559   -  -0.090 1.5e-08   | -0.0098, 3.1e-23 | -0.0190, 7e-47
+   V frame iso_z           0.569   -  -0.031  0.054   | -0.0069, 2.1e-28 | -0.0168, 2.8e-56
+   V shot att_min          0.615   -  -0.158 1.9e-23   | -0.0091, 3.6e-31 | -0.0190, 1.2e-56
+   V shot att_cv           0.591   -  -0.184  2e-31   | -0.0120, 4.6e-27 | -0.0249, 7e-60
+   V shot iso_z            0.598   -  -0.101 1.8e-10   | -0.0086, 3.2e-36 | -0.0181, 3.4e-64
+   best AUC 0.615 (V shot att_min), permutation p 0.000 (null 95% 0.525); "+" = higher statistic -> rarity wins (the spike hypothesis)

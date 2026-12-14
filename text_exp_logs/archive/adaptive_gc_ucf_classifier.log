@@ -1,0 +1,14 @@
+train 1610 videos (810 anomaly), test 290 (140 anomaly)
+detector stats l2 0.0001 (val AUC 0.541)  test AUC 0.447  p > 0.5 for 57% of anomaly, 69% of normal
+detector clip  l2 0.1 (val AUC 0.957)  test AUC 0.964  p > 0.5 for 89% of anomaly, 6% of normal
+detector wvar  (rule, no training)       test AUC 0.530
+
+== UCF-Crime anomaly test videos (140), CTVSUM 10 epochs; mean ± std over seeds [0, 1, 2]
+ctvsum     AUC 0.6323 ± 0.0077  rec@15 25.37% ± 0.88%  hit@15 76.43% ± 1.54%
+off        AUC 0.5266 ± 0.0084  rec@15 15.07% ± 1.21%  hit@15 61.43% ± 2.10%
+spike      AUC 0.6717 ± 0.0049  rec@15 28.22% ± 0.88%  hit@15 79.29% ± 2.10%
+wvar@0.4   AUC 0.6449 ± 0.0053  rec@15 25.89% ± 0.51%  hit@15 76.19% ± 2.05%
+stats-soft AUC 0.6353 ± 0.0068  rec@15 25.95% ± 0.52%  hit@15 75.48% ± 2.05%
+stats-hard AUC 0.6193 ± 0.0063  rec@15 22.85% ± 0.80%  hit@15 70.71% ± 1.01%
+clip-soft  AUC 0.6583 ± 0.0059  rec@15 27.19% ± 0.81%  hit@15 77.86% ± 1.75%
+clip-hard  AUC 0.6660 ± 0.0051  rec@15 27.58% ± 0.72%  hit@15 79.76% ± 1.87%

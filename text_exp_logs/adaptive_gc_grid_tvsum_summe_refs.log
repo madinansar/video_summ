@@ -1,0 +1,20 @@
+-- references and honest selection
+   nested picks: 12x raw LD * trained GC * UNQ | text trained LD * raw GC * UNQ; 8x raw LD * trained GC * UNQ | text trained LD * trained GC * UNQ; 4x raw LD * raw GC * UNQ | text trained LD * raw GC * UNQ; 1x raw LD * trained-soft GC * UNQ | text trained LD * trained GC * UNQ
+-- per-video Wilcoxon (two-sided), tau averaged over seeds and splits per video
+   hybrid + text (pre-specified)    vs CTVSUM         n=  34  mean dtau +0.0077  better on 0.56  p 0.138
+   hybrid + text (pre-specified)    vs CTVSUM + text  n=  34  mean dtau +0.0036  better on 0.53  p 0.624
+   hybrid + text (pre-specified)    vs untrained LD   n=  34  mean dtau +0.0563  better on 0.85  p 3.22e-07
+   nested selection (honest)        vs CTVSUM         n=  34  mean dtau +0.0101  better on 0.59  p 0.215
+   nested selection (honest)        vs CTVSUM + text  n=  34  mean dtau +0.0060  better on 0.47  p 0.661
+   nested selection (honest)        vs untrained LD   n=  34  mean dtau +0.0587  better on 0.88  p 3.57e-08
+
+== summe: seeds [0, 1, 2, 3, 4]; mean tau over seeds x splits x test videos
+-- references and honest selection
+   nested picks: 6x raw LD | text trained LD * raw GC; 6x raw LD * trained-soft GC | text trained LD * raw GC; 2x raw LD | text raw LD * raw GC; 2x raw LD * trained-soft GC
+-- per-video Wilcoxon (two-sided), tau averaged over seeds and splits per video
+   hybrid + text (pre-specified)    vs CTVSUM         n=  18  mean dtau +0.0031  better on 0.56  p 0.899
+   hybrid + text (pre-specified)    vs CTVSUM + text  n=  18  mean dtau +0.0025  better on 0.50  p 0.865
+   hybrid + text (pre-specified)    vs untrained LD   n=  18  mean dtau -0.0473  better on 0.17  p 0.00158
+   nested selection (honest)        vs CTVSUM         n=  18  mean dtau +0.0508  better on 0.78  p 0.00281
+   nested selection (honest)        vs CTVSUM + text  n=  18  mean dtau +0.0502  better on 0.94  p 0.00042
+   nested selection (honest)        vs untrained LD   n=  18  mean dtau +0.0004  better on 0.39  p 0.702

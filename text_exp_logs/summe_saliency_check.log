@@ -1,0 +1,9 @@
+per-video Spearman(saliency no title, visual shot LD (distinctive)): mean -0.25
+per-video Spearman(saliency no title, text shot GC (typical)): mean +0.35
+SumMe, 18 distinct videos
+   untrained LD | base                              tau +0.1067
+   untrained LD | + saliency (no title)             tau +0.1095   vs base +0.0028, better on 0.50, p 0.899
+   untrained LD | + saliency (with title)           tau +0.1170   vs base +0.0103, better on 0.67, p 0.196
+   untrained LD + shot LD | base                    tau +0.1188
+   untrained LD + shot LD | + saliency (no title)   tau +0.1252   vs base +0.0064, better on 0.50, p 0.832
+   untrained LD + shot LD | + saliency (with title) tau +0.1259   vs base +0.0071, better on 0.61, p 0.369

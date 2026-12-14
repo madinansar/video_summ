@@ -1,0 +1,48 @@
+
+===== tvsum: 34 tested videos
+-- flip wins over CTVSUM (on 0.44 of videos): visual wvar_cv (current) AUC 0.551, scene constancy AUC 0.572, action burstiness AUC 0.611, semantic spike (const x burst) AUC 0.547
+   best of the 4: permutation p 0.608
+   corr(semantic spike, visual wvar_cv) over all videos: 0.67
+-- untrained LD wins over CTVSUM (on 0.12 of videos): visual wvar_cv (current) AUC 0.617, scene constancy AUC 0.650, action burstiness AUC 0.558, semantic spike (const x burst) AUC 0.567
+   best of the 4: permutation p 0.715
+   corr(semantic spike, visual wvar_cv) over all videos: 0.67
+   videos flipped (w < 0.5): visual 0, semantic 0 of 50
+-- scores: mean tau over seeds [0, 1, 2, 3, 4]; Wilcoxon per video vs the row marked (current) of the block
+   CTVSUM, flip by visual wvar_cv (current)             tau 0.1495 ± 0.0040
+   CTVSUM, flip by semantic spike                       tau 0.1494 ± 0.0038   dtau +0.0002, better on 0.50, p 0.768
+   hybrid + text trained text full (current)            tau 0.1591 ± 0.0018
+   hybrid + text action LD                              tau 0.1304 ± 0.0013   dtau -0.0285, better on 0.09, p 6.24e-08
+   hybrid + text scene GC                               tau 0.1564 ± 0.0014   dtau -0.0019, better on 0.50, p 0.761
+   hybrid + text action LD x scene GC                   tau 0.1396 ± 0.0018   dtau -0.0161, better on 0.26, p 0.000228
+   hybrid + text detailed LD x GC                       tau 0.1502 ± 0.0016   dtau -0.0092, better on 0.21, p 3.85e-05
+   hybrid + text action LD x scene GC x trained UNQ     tau 0.1459 ± 0.0022   dtau -0.0098, better on 0.32, p 0.00487
+   CTVSUM + text trained text full (current)            tau 0.1552 ± 0.0033
+   CTVSUM + text action LD                              tau 0.1271 ± 0.0031   dtau -0.0279, better on 0.09, p 2.41e-08
+   CTVSUM + text scene GC                               tau 0.1497 ± 0.0037   dtau -0.0048, better on 0.47, p 0.84
+   CTVSUM + text action LD x scene GC                   tau 0.1356 ± 0.0030   dtau -0.0168, better on 0.24, p 6.18e-05
+   CTVSUM + text detailed LD x GC                       tau 0.1470 ± 0.0026   dtau -0.0089, better on 0.21, p 0.000164
+   CTVSUM + text action LD x scene GC x trained UNQ     tau 0.1415 ± 0.0028   dtau -0.0107, better on 0.26, p 0.00157
+
+===== summe: 18 tested videos
+-- flip wins over CTVSUM (on 0.67 of videos): visual wvar_cv (current) AUC 0.597, scene constancy AUC 0.667, action burstiness AUC 0.542, semantic spike (const x burst) AUC 0.583
+   best of the 4: permutation p 0.605
+   corr(semantic spike, visual wvar_cv) over all videos: 0.31
+-- untrained LD wins over CTVSUM (on 0.78 of videos): visual wvar_cv (current) AUC 0.643, scene constancy AUC 0.625, action burstiness AUC 0.732, semantic spike (const x burst) AUC 0.696
+   best of the 4: permutation p 0.472
+   corr(semantic spike, visual wvar_cv) over all videos: 0.31
+   videos flipped (w < 0.5): visual 2, semantic 2 of 25
+-- scores: mean tau over seeds [0, 1, 2, 3, 4]; Wilcoxon per video vs the row marked (current) of the block
+   CTVSUM, flip by visual wvar_cv (current)             tau 0.0689 ± 0.0089
+   CTVSUM, flip by semantic spike                       tau 0.0603 ± 0.0086   dtau -0.0097, better on 0.56, p 0.831
+   hybrid + text trained text full (current)            tau 0.0556 ± 0.0088
+   hybrid + text action LD                              tau 0.0613 ± 0.0097   dtau +0.0078, better on 0.39, p 1
+   hybrid + text scene GC                               tau 0.0488 ± 0.0088   dtau -0.0178, better on 0.44, p 0.369
+   hybrid + text action LD x scene GC                   tau 0.0714 ± 0.0100   dtau +0.0137, better on 0.67, p 0.142
+   hybrid + text detailed LD x GC                       tau 0.0661 ± 0.0086   dtau +0.0119, better on 0.83, p 0.00193
+   hybrid + text action LD x scene GC x trained UNQ     tau 0.0638 ± 0.0101   dtau +0.0055, better on 0.61, p 0.265
+   CTVSUM + text trained text full (current)            tau 0.0524 ± 0.0086
+   CTVSUM + text action LD                              tau 0.0578 ± 0.0095   dtau +0.0076, better on 0.44, p 1
+   CTVSUM + text scene GC                               tau 0.0422 ± 0.0107   dtau -0.0224, better on 0.39, p 0.304
+   CTVSUM + text action LD x scene GC                   tau 0.0670 ± 0.0099   dtau +0.0123, better on 0.72, p 0.196
+   CTVSUM + text detailed LD x GC                       tau 0.0634 ± 0.0079   dtau +0.0127, better on 0.89, p 0.00158
+   CTVSUM + text action LD x scene GC x trained UNQ     tau 0.0594 ± 0.0103   dtau +0.0042, better on 0.56, p 0.442

@@ -1,0 +1,19 @@
+1610 train / 290 test videos, 140 anomaly test videos; mean anomaly share 20.2%
+wvar_cv anomaly median 0.57, normal median 0.57, AUC(anomaly vs normal) 0.530
+  thresh 0.4: strength > 0.5 for 74% of anomaly, 75% of normal videos
+  thresh 0.6: strength > 0.5 for 46% of anomaly, 46% of normal videos
+  thresh 0.8: strength > 0.5 for 30% of anomaly, 25% of normal videos
+  thresh 1.0: strength > 0.5 for 23% of anomaly, 15% of normal videos
+  thresh 1.2: strength > 0.5 for 15% of anomaly, 8% of normal videos
+seed 0 done
+seed 1 done
+seed 2 done
+== UCF-Crime anomaly test videos (140), CTVSUM trained 10 epochs on UCF train; mean ± std over seeds [0, 1, 2]  (config thresh 0.8)
+ctvsum    AUC 0.6323 ± 0.0077  rec@15 25.37% ± 0.88%  hit@15 76.43% ± 1.54%
+off       AUC 0.5266 ± 0.0084  rec@15 15.07% ± 1.21%  hit@15 61.43% ± 2.10%
+spike     AUC 0.6717 ± 0.0049  rec@15 28.22% ± 0.88%  hit@15 79.29% ± 2.10%
+soft@0.4  AUC 0.6449 ± 0.0053  rec@15 25.89% ± 0.51%  hit@15 76.19% ± 2.05%
+soft@0.6  AUC 0.6088 ± 0.0069  rec@15 22.83% ± 0.99%  hit@15 74.05% ± 3.21%
+soft@0.8  AUC 0.5753 ± 0.0074  rec@15 19.59% ± 0.54%  hit@15 67.62% ± 1.87%
+soft@1    AUC 0.5534 ± 0.0077  rec@15 18.11% ± 1.14%  hit@15 66.43% ± 1.75%
+soft@1.2  AUC 0.5416 ± 0.0082  rec@15 16.59% ± 1.29%  hit@15 64.05% ± 1.21%

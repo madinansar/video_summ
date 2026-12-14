@@ -1,0 +1,10 @@
+device cpu
+   tvsum seed 0 split 0: λ 0 done (41s)
+   tvsum seed 0 split 0: λ 1 done (77s)
+   tvsum seed 0 split 0: λ 10 done (111s)
+   tvsum seed 0 split 0: λ 100 done (144s)
+tvsum seed 0 split 0: 13 rows, 378s
+   tvsum seed 0 split 1: λ 0 done (38s)
+   tvsum seed 0 split 1: λ 1 done (72s)
+   tvsum seed 0 split 1: λ 10 done (105s)
+   tvsum seed 0 split 1: λ 100 done (137s)

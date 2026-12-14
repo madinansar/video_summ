@@ -1,0 +1,113 @@
+
+===== tvsum: 34 tested videos, 23 statistics
+-- novelty: side A wins on 0.12 of videos; tau A 0.0952, B 0.1438, oracle 0.1478
+     txt dist_var                   AUC 0.783 (low -> A)
+     txt wvar_mean                  AUC 0.733 (low -> A)
+     raw GC std                     AUC 0.717 (low -> A)
+     txt dist_zmax                  AUC 0.708 (high -> A)
+     best-statistic AUC 0.783, permutation p (max over 23 stats) 0.596
+     LOO logistic router (supervised upper estimate): accuracy 0.88 (majority 0.88); tau 0.1438 vs best fixed 0.1438
+-- flip: side A wins on 0.44 of videos; tau A 0.1422, B 0.1438, oracle 0.1442
+     vis-txt self-sim agreement     AUC 0.737 (low -> A)
+     raw LD peak (top5% / mean)     AUC 0.667 (low -> A)
+     log length                     AUC 0.656 (high -> A)
+     vis-txt LD curve agreement     AUC 0.639 (low -> A)
+     best-statistic AUC 0.737, permutation p (max over 23 stats) 0.202
+     LOO logistic router (supervised upper estimate): accuracy 0.47 (majority 0.56); tau 0.1436 vs best fixed 0.1438
+-- text: side A wins on 0.56 of videos; tau A 0.1479, B 0.1438, oracle 0.1553
+     UNQ std                        AUC 0.674 (low -> A)
+     txt dist_zmax                  AUC 0.670 (high -> A)
+     vis wvar_var                   AUC 0.670 (low -> A)
+     txt dist_kurt                  AUC 0.653 (high -> A)
+     best-statistic AUC 0.674, permutation p (max over 23 stats) 0.682
+     LOO logistic router (supervised upper estimate): accuracy 0.44 (majority 0.56); tau 0.1455 vs best fixed 0.1479
+-- unq: side A wins on 0.76 of videos; tau A 0.1478, B 0.1237, oracle 0.1519
+     vis-txt self-sim agreement     AUC 0.784 (low -> A)
+     vis wvar_mean                  AUC 0.707 (high -> A)
+     txt wvar_cv                    AUC 0.697 (low -> A)
+     vis wvar_cv                    AUC 0.683 (low -> A)
+     best-statistic AUC 0.784, permutation p (max over 23 stats) 0.220
+     LOO logistic router (supervised upper estimate): accuracy 0.74 (majority 0.76); tau 0.1464 vs best fixed 0.1478
+-- hybrid: side A wins on 0.53 of videos; tau A 0.1515, B 0.1479, oracle 0.1578
+     UNQ std                        AUC 0.715 (high -> A)
+     txt top10                      AUC 0.608 (high -> A)
+     raw vs trained LD corr         AUC 0.604 (low -> A)
+     vis-txt LD curve agreement     AUC 0.583 (high -> A)
+     best-statistic AUC 0.715, permutation p (max over 23 stats) 0.334
+     LOO logistic router (supervised upper estimate): accuracy 0.32 (majority 0.53); tau 0.1481 vs best fixed 0.1515
+
+===== summe: 18 tested videos, 23 statistics
+-- novelty: side A wins on 0.78 of videos; tau A 0.1067, B 0.0563, oracle 0.1121
+     txt wvar_cv                    AUC 0.821 (high -> A)
+     vis wvar_mean                  AUC 0.768 (low -> A)
+     vis dist_mean                  AUC 0.732 (low -> A)
+     raw LD peak (top5% / mean)     AUC 0.714 (high -> A)
+     best-statistic AUC 0.821, permutation p (max over 23 stats) 0.628
+     LOO logistic router (supervised upper estimate): accuracy 0.78 (majority 0.78); tau 0.1067 vs best fixed 0.1067
+-- flip: side A wins on 0.67 of videos; tau A 0.0713, B 0.0563, oracle 0.0717
+     vis-txt LD curve agreement     AUC 0.819 (low -> A)
+     txt dist_var                   AUC 0.792 (low -> A)
+     vis dist_mean                  AUC 0.736 (low -> A)
+     txt dist_zmax                  AUC 0.722 (high -> A)
+     best-statistic AUC 0.819, permutation p (max over 23 stats) 0.430
+     LOO logistic router (supervised upper estimate): accuracy 0.61 (majority 0.67); tau 0.0713 vs best fixed 0.0713
+-- text: side A wins on 0.44 of videos; tau A 0.0569, B 0.0563, oracle 0.0671
+     raw vs trained LD corr         AUC 0.825 (high -> A)
+     raw LD peak (top5% / mean)     AUC 0.750 (high -> A)
+     vis wvar_mean                  AUC 0.688 (low -> A)
+     txt wvar_cv                    AUC 0.688 (high -> A)
+     best-statistic AUC 0.825, permutation p (max over 23 stats) 0.340
+     LOO logistic router (supervised upper estimate): accuracy 0.39 (majority 0.56); tau 0.0530 vs best fixed 0.0569
+-- unq: side A wins on 0.22 of videos; tau A 0.0601, B 0.0820, oracle 0.0861
+     raw LD peak (top5% / mean)     AUC 0.768 (low -> A)
+     raw vs trained LD corr         AUC 0.750 (low -> A)
+     log length                     AUC 0.750 (low -> A)
+     txt dist_kurt                  AUC 0.732 (high -> A)
+     best-statistic AUC 0.768, permutation p (max over 23 stats) 0.834
+     LOO logistic router (supervised upper estimate): accuracy 0.72 (majority 0.78); tau 0.0815 vs best fixed 0.0820
+-- hybrid: side A wins on 0.50 of videos; tau A 0.0594, B 0.0569, oracle 0.0660
+     raw vs trained LD corr         AUC 0.704 (low -> A)
+     txt dist_var                   AUC 0.704 (low -> A)
+     txt wvar_var                   AUC 0.667 (low -> A)
+     txt dist_zmax                  AUC 0.642 (high -> A)
+     best-statistic AUC 0.704, permutation p (max over 23 stats) 0.922
+     LOO logistic router (supervised upper estimate): accuracy 0.11 (majority 0.50); tau 0.0517 vs best fixed 0.0594
+  'dist_kurt': kurtosis(d),
+  'vis-txt LD curve agreement': spearmanr(ld[:m], n_(ct, 'laln_raw')[:m])[0],
+
+===== mosu: 670 tested videos, 23 statistics
+-- novelty: side A wins on 0.50 of videos; tau A 0.0411, B 0.0567, oracle 0.1281
+     txt wvar_var                   AUC 0.549 (low -> A)
+     vis dist_mean                  AUC 0.540 (low -> A)
+     txt dist_mean                  AUC 0.529 (high -> A)
+     txt wvar_cv                    AUC 0.527 (low -> A)
+     best-statistic AUC 0.549, permutation p (max over 23 stats) 0.370
+     LOO logistic router (supervised upper estimate): accuracy 0.50 (majority 0.50); tau 0.0543 vs best fixed 0.0567
+-- flip: side A wins on 0.55 of videos; tau A 0.0540, B 0.0567, oracle 0.0696
+     raw LD peak (top5% / mean)     AUC 0.586 (low -> A)
+     vis wvar_mean                  AUC 0.586 (high -> A)
+     vis dist_mean                  AUC 0.568 (high -> A)
+     vis wvar_cv                    AUC 0.564 (low -> A)
+     best-statistic AUC 0.586, permutation p (max over 23 stats) 0.000
+     LOO logistic router (supervised upper estimate): accuracy 0.57 (majority 0.55); tau 0.0587 vs best fixed 0.0567
+-- text: side A wins on 0.51 of videos; tau A 0.0634, B 0.0567, oracle 0.0860
+     raw GC std                     AUC 0.570 (high -> A)
+     txt wvar_var                   AUC 0.566 (high -> A)
+     vis dist_zmax                  AUC 0.566 (low -> A)
+     log length                     AUC 0.556 (low -> A)
+     best-statistic AUC 0.570, permutation p (max over 23 stats) 0.032
+     LOO logistic router (supervised upper estimate): accuracy 0.54 (majority 0.51); tau 0.0636 vs best fixed 0.0634
+-- unq: side A wins on 0.50 of videos; tau A 0.0763, B 0.0782, oracle 0.1033
+     raw LD peak (top5% / mean)     AUC 0.544 (high -> A)
+     txt dist_mean                  AUC 0.531 (high -> A)
+     txt top10                      AUC 0.531 (low -> A)
+     vis top10                      AUC 0.530 (high -> A)
+     best-statistic AUC 0.544, permutation p (max over 23 stats) 0.506
+     LOO logistic router (supervised upper estimate): accuracy 0.50 (majority 0.50); tau 0.0770 vs best fixed 0.0782
+-- hybrid: side A wins on 0.59 of videos; tau A 0.0809, B 0.0634, oracle 0.1220
+     vis wvar_var                   AUC 0.564 (high -> A)
+     vis wvar_mean                  AUC 0.559 (high -> A)
+     vis dist_var                   AUC 0.554 (high -> A)
+     raw GC std                     AUC 0.549 (high -> A)
+     best-statistic AUC 0.564, permutation p (max over 23 stats) 0.096
+     LOO logistic router (supervised upper estimate): accuracy 0.59 (majority 0.59); tau 0.0857 vs best fixed 0.0809

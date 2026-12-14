@@ -1,0 +1,35 @@
+summe: 14208 candidates, 25 (seed, split) entries
+batch tau/rho vs CTVSUM evaluator: max |diff| 1.68e-08 over 625 evaluations
+
+== summe: tau / F1 = mean over 5 seeds of the mean over the 5 splits' test videos
+   trained CTVSUM (visual)        tau 0.0546 ± 0.0089  rho 0.0667 ± 0.0108  F1 44.32%   per seed 0.0376 0.0637 0.0566 0.0567 0.0585
+   hybrid + text (pre-specified)  tau 0.0556 ± 0.0088  rho 0.0680 ± 0.0107  F1 46.97%   per seed 0.0393 0.0613 0.0552 0.0578 0.0646
+   nested: frame grid, w 0.7      tau 0.0940 ± 0.0062  rho 0.1149 ± 0.0075  F1 46.72%   per seed 0.0994 0.0880 0.0865 0.1023 0.0938
+   nested: frame grid, w nested   tau 0.0953 ± 0.0046  rho 0.1165 ± 0.0056  F1 46.45%   per seed 0.0984 0.0887 0.0943 0.1021 0.0932
+   nested: full grid (main)       tau 0.1067 ± 0.0022  rho 0.1304 ± 0.0027  F1 45.51%   per seed 0.1051 0.1044 0.1107 0.1072 0.1059
+-- per-video Wilcoxon on 18 distinct videos (tau averaged over seeds and splits per video)
+   nested: frame grid, w 0.7      vs trained CTVSUM (visual)        dtau +0.0497 (better on 0.83, p 0.00193)  drho +0.0608 (p 0.00193)
+   nested: frame grid, w 0.7      vs hybrid + text (pre-specified)  dtau +0.0466 (better on 0.94, p 0.00129)  drho +0.0570 (p 0.00129)
+   nested: frame grid, w nested   vs trained CTVSUM (visual)        dtau +0.0509 (better on 0.89, p 0.00129)  drho +0.0623 (p 0.00129)
+   nested: frame grid, w nested   vs hybrid + text (pre-specified)  dtau +0.0478 (better on 0.94, p 0.00129)  drho +0.0585 (p 0.00129)
+   nested: full grid (main)       vs trained CTVSUM (visual)        dtau +0.0567 (better on 0.89, p 0.00475)  drho +0.0694 (p 0.00475)
+   nested: full grid (main)       vs hybrid + text (pre-specified)  dtau +0.0536 (better on 0.83, p 0.00193)  drho +0.0656 (p 0.00193)
+-- picks of the main nested selection (seed x split)
+    4x  0.8 [raw LD * trained GC] + 0.2 text [trained LD * raw GC] + 0.2 visual shot LD + 0.2 text shot LD + 0.2 saliency
+    3x  raw LD + 0.2 visual shot LD + 0.2 saliency
+    3x  0.8 [raw LD] + 0.2 text [trained LD * raw GC] + 0.2 visual shot LD + 0.2 text shot LD + 0.2 saliency
+    2x  0.8 [raw LD] + 0.2 text [trained LD * raw GC] + 0.2 visual shot LD + 0.2 saliency
+    1x  0.8 [raw LD] + 0.2 text [raw LD * trained GC] + 0.2 visual shot LD
+    1x  0.8 [raw LD] + 0.2 text [raw LD * trained GC] + 0.2 visual shot LD + 0.2 text shot LD + 0.2 saliency
+    1x  0.7 [raw LD] + 0.3 text [trained LD * raw GC] + 0.2 visual shot LD
+    1x  0.8 [raw LD] + 0.2 text [trained LD * raw GC] + 0.2 visual shot LD
+    1x  0.8 [raw LD] + 0.2 text [trained LD * raw GC] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 text shot LD
+    1x  0.7 [raw LD] + 0.3 text [trained LD * raw GC * UNQ] + 0.2 visual shot LD
+    1x  0.8 [raw LD] + 0.2 text [trained LD * trained GC] + 0.2 visual shot LD + 0.2 text shot LD + 0.2 saliency
+    1x  0.6 [raw LD * raw GC] + 0.4 text [raw LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot LD
+    1x  0.8 [raw LD * trained GC] + 0.2 text [trained LD * raw GC] + 0.2 visual shot LD + 0.2 saliency
+    1x  0.8 [raw LD * trained GC] + 0.2 text [trained LD * raw GC] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 text shot LD + 0.2 saliency
+    1x  0.7 [trained LD] + 0.3 text [trained LD * raw GC] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 text shot LD + 0.2 saliency
+    1x  0.8 [trained LD] + 0.2 text [trained LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 saliency
+    1x  0.7 [trained LD * trained GC] + 0.3 text [trained LD * raw GC] + 0.2 visual shot LD + 0.2 saliency
+-- descriptive only (chosen on test, optimistic): best candidate tau 0.1216 rho 0.1486  0.8 [raw LD] + 0.2 text [trained LD * raw GC] + 0.2 visual shot LD + 0.2 saliency

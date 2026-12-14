@@ -1,0 +1,98 @@
+
+== tvsum: 34 distinct held-out videos; mean tau (per video = mean over the models that held it out)
+   typicality [V+T] x UNQ                         +0.1520
+   ref: hybrid + text (0.7 / 0.3)                 +0.1515
+   ref: hybrid visual (raw LD x raw GC x UNQ)     +0.1478
+   typicality [V] x UNQ                           +0.1460   vs typicality [V]: +0.0215 (p 0.00192)
+   ref: CTVSUM trained, visual                    +0.1438
+   typicality [V+T+A] x UNQ                       +0.1410
+   typicality [T] x UNQ                           +0.1271
+   typicality [V]                                 +0.1245
+   rarity [V] x UNQ                               +0.1209   vs rarity [V]: +0.0299 (p 2.91e-09)
+   typicality [V+A] x UNQ                         +0.1209
+   typicality [T+A] x UNQ                         +0.1027
+   rarity [V+T] x UNQ                             +0.0973
+   rarity [V+A] x UNQ                             +0.0953
+   rarity [V]                                     +0.0910
+   rarity [V+T+A] x UNQ                           +0.0858
+   rarity [T] x UNQ                               +0.0533
+   rarity [T+A] x UNQ                             +0.0403
+   typicality [A] x UNQ                           +0.0132
+   rarity [A] x UNQ                               +0.0071
+   calibration: mean tau on the held-out videos (share of draws picking the best option typicality [V+T] x UNQ)
+   family only, visual, no UNQ (old router)     k=1: 0.1102 (0%) | k=2: 0.1134 (0%) | k=3: 0.1159 (0%) | k=5: 0.1178 (0%) | k=10: 0.1214 (0%) | k=20: 0.1257 (0%)
+   family only, visual x UNQ (new router)       k=1: 0.1369 (0%) | k=2: 0.1373 (0%) | k=3: 0.1375 (0%) | k=5: 0.1393 (0%) | k=10: 0.1421 (0%) | k=20: 0.1456 (0%)
+   family x UNQ on/off, visual (4)              k=1: 0.1306 (0%) | k=2: 0.1345 (0%) | k=3: 0.1357 (0%) | k=5: 0.1368 (0%) | k=10: 0.1418 (0%) | k=20: 0.1456 (0%)
+   family + modalities x UNQ (14)               k=1: 0.1136 (9%) | k=2: 0.1254 (25%) | k=3: 0.1310 (35%) | k=5: 0.1370 (45%) | k=10: 0.1442 (60%) | k=20: 0.1496 (91%)
+   best option on all videos (oracle): typicality [V+T] x UNQ 0.1520
+   typicality [V] x UNQ vs ref: CTVSUM trained, visual: +0.0022 (better on 0.56, p 0.673)
+
+== summe: 18 distinct held-out videos; mean tau (per video = mean over the models that held it out)
+   rarity [V]                                     +0.1188
+   rarity [V+A] x UNQ                             +0.1154
+   rarity [V+T+A] x UNQ                           +0.1118
+   rarity [A] x UNQ                               +0.1002
+   rarity [V] x UNQ                               +0.0992   vs rarity [V]: -0.0195 (p 0.00193)
+   rarity [T+A] x UNQ                             +0.0983
+   rarity [V+T] x UNQ                             +0.0968
+   typicality [T+A] x UNQ                         +0.0700
+   typicality [V+T+A] x UNQ                       +0.0698
+   typicality [V+A] x UNQ                         +0.0640
+   typicality [A] x UNQ                           +0.0633
+   typicality [V]                                 +0.0615
+   ref: hybrid visual (raw LD x raw GC x UNQ)     +0.0601
+   ref: hybrid + text (0.7 / 0.3)                 +0.0594
+   rarity [T] x UNQ                               +0.0586
+   ref: CTVSUM trained, visual                    +0.0563
+   typicality [V+T] x UNQ                         +0.0461
+   typicality [V] x UNQ                           +0.0392   vs typicality [V]: -0.0223 (p 0.00896)
+   typicality [T] x UNQ                           +0.0306
+   calibration: mean tau on the held-out videos (share of draws picking the best option rarity [V])
+   family only, visual, no UNQ (old router)     k=1: 0.1007 (72%) | k=2: 0.1080 (84%) | k=3: 0.1108 (89%) | k=5: 0.1155 (95%) | k=10: 0.1190 (100%)
+   family only, visual x UNQ (new router)       k=1: 0.0846 (0%) | k=2: 0.0901 (0%) | k=3: 0.0937 (0%) | k=5: 0.0978 (0%) | k=10: 0.0989 (0%)
+   family x UNQ on/off, visual (4)              k=1: 0.0990 (61%) | k=2: 0.1061 (78%) | k=3: 0.1097 (86%) | k=5: 0.1155 (96%) | k=10: 0.1181 (100%)
+   family + modalities x UNQ (14)               k=1: 0.0858 (0%) | k=2: 0.0915 (0%) | k=3: 0.0953 (0%) | k=5: 0.1000 (0%) | k=10: 0.1049 (0%)
+   best option on all videos (oracle): rarity [V] 0.1188
+   rarity [V] x UNQ vs ref: CTVSUM trained, visual: +0.0429 (better on 0.78, p 0.012)
+
+== mosu: 670 distinct held-out videos; mean tau (per video = mean over the models that held it out)
+   typicality [V] x UNQ                           +0.0899   vs typicality [V]: +0.0011 (p 0.502)
+   typicality [V]                                 +0.0888
+   ref: hybrid + text (0.7 / 0.3)                 +0.0809
+   ref: hybrid visual (raw LD x raw GC x UNQ)     +0.0763
+   typicality [V+A] x UNQ                         +0.0703
+   typicality [V+T] x UNQ                         +0.0644
+   typicality [V+T+A] x UNQ                       +0.0606
+   ref: CTVSUM trained, visual                    +0.0567
+   rarity [V] x UNQ                               +0.0367   vs rarity [V]: +0.0018 (p 0.221)
+   rarity [V]                                     +0.0348
+   typicality [A] x UNQ                           +0.0300
+   typicality [T+A] x UNQ                         +0.0279
+   rarity [T] x UNQ                               +0.0246
+   rarity [V+T] x UNQ                             +0.0231
+   typicality [T] x UNQ                           +0.0150
+   rarity [V+A] x UNQ                             -0.0013
+   rarity [V+T+A] x UNQ                           -0.0039
+   rarity [T+A] x UNQ                             -0.0210
+   rarity [A] x UNQ                               -0.0294
+   calibration: mean tau on the held-out videos (share of draws picking the best option typicality [V] x UNQ)
+   family only, visual, no UNQ (old router)     k=1: 0.0709 (0%) | k=2: 0.0742 (0%) | k=3: 0.0758 (0%) | k=5: 0.0791 (0%) | k=10: 0.0839 (0%) | k=20: 0.0875 (0%) | k=50: 0.0888 (0%)
+   family only, visual x UNQ (new router)       k=1: 0.0719 (66%) | k=2: 0.0758 (74%) | k=3: 0.0767 (75%) | k=5: 0.0801 (82%) | k=10: 0.0842 (89%) | k=20: 0.0878 (96%) | k=50: 0.0899 (100%)
+   family x UNQ on/off, visual (4)              k=1: 0.0729 (37%) | k=2: 0.0750 (39%) | k=3: 0.0781 (44%) | k=5: 0.0799 (45%) | k=10: 0.0847 (48%) | k=20: 0.0876 (51%) | k=50: 0.0890 (54%)
+   family + modalities x UNQ (14)               k=1: 0.0426 (24%) | k=2: 0.0455 (25%) | k=3: 0.0510 (30%) | k=5: 0.0563 (35%) | k=10: 0.0660 (46%) | k=20: 0.0754 (58%) | k=50: 0.0837 (78%)
+   best option on all videos (oracle): typicality [V] x UNQ 0.0899
+   typicality [V] x UNQ vs ref: CTVSUM trained, visual: +0.0332 (better on 0.62, p 2.01e-12)
+
+== videoxum: 4000 distinct held-out videos; mean tau (per video = mean over the models that held it out)
+   typicality [V] x UNQ                           +0.0383   vs typicality [V]: +0.0046 (p 1.33e-05)
+   typicality [V]                                 +0.0337
+   ref: CTVSUM trained, visual                    +0.0337
+   ref: hybrid visual (raw LD x raw GC x UNQ)     +0.0234
+   rarity [V] x UNQ                               -0.0278   vs rarity [V]: +0.0151 (p 2.11e-45)
+   rarity [V]                                     -0.0429
+   calibration: mean tau on the held-out videos (share of draws picking the best option typicality [V] x UNQ)
+   family only, visual, no UNQ (old router)     k=1: 0.0096 (0%) | k=2: 0.0142 (0%) | k=3: 0.0180 (0%) | k=5: 0.0223 (0%) | k=10: 0.0274 (0%) | k=20: 0.0325 (0%) | k=50: 0.0337 (0%)
+   family only, visual x UNQ (new router)       k=1: 0.0185 (70%) | k=2: 0.0226 (76%) | k=3: 0.0237 (78%) | k=5: 0.0264 (82%) | k=10: 0.0317 (90%) | k=20: 0.0363 (97%) | k=50: 0.0383 (100%)
+   family x UNQ on/off, visual (4)              k=1: 0.0142 (40%) | k=2: 0.0192 (43%) | k=3: 0.0208 (44%) | k=5: 0.0256 (48%) | k=10: 0.0315 (57%) | k=20: 0.0342 (56%) | k=50: 0.0365 (63%)
+   best option on all videos (oracle): typicality [V] x UNQ 0.0383
+   typicality [V] x UNQ vs ref: CTVSUM trained, visual: +0.0046 (better on 0.52, p 0.00607)

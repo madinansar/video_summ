@@ -1,0 +1,24 @@
+== summe: mean tau over seeds [0, 1, 2, 3, 4]; Wilcoxon vs fixed on 18 distinct videos
+   hybrid + text | + 0.2 PCTRIM c             tau +0.0528   dtau -0.0009, better on 0.50, p 0.899
+   hybrid + text | + 0.2 PTRIM r              tau +0.0535   dtau -0.0012, better on 0.44, p 0.468
+   hybrid + text | + 0.2 entropy H            tau +0.0414   dtau -0.0129, better on 0.28, p 0.0182
+   hybrid + text | + 0.2 neg entropy -H       tau +0.0717   dtau +0.0132, better on 0.67, p 0.0385
+   hybrid + text | + 0.2 position earlier     tau +0.0782   dtau +0.0123, better on 0.61, p 0.369
+   hybrid + text | fixed 0.7 / 0.3            tau +0.0556
+   alone         | PCTRIM c                   tau -0.0047   dtau -0.0479, better on 0.17, p 0.00896
+   alone         | PTRIM r                    tau +0.0229   dtau -0.0292, better on 0.28, p 0.108
+   alone         | entropy H                  tau -0.0564   dtau -0.1060, better on 0.28, p 0.00336
+   alone         | neg entropy -H             tau +0.0564   dtau -0.0128, better on 0.50, p 0.799
+   alone         | position earlier           tau +0.0462   dtau -0.0362, better on 0.44, p 0.495
+== tvsum: mean tau over seeds [0, 1, 2, 3, 4]; Wilcoxon vs fixed on 34 distinct videos
+   hybrid + text | + 0.2 PCTRIM c             tau +0.1565   dtau -0.0017, better on 0.41, p 0.379
+   hybrid + text | + 0.2 PTRIM r              tau +0.1576   dtau -0.0014, better on 0.38, p 0.0343
+   hybrid + text | + 0.2 entropy H            tau +0.1534   dtau -0.0077, better on 0.35, p 0.0125
+   hybrid + text | + 0.2 neg entropy -H       tau +0.1596   dtau +0.0029, better on 0.53, p 0.417
+   hybrid + text | + 0.2 position earlier     tau +0.1467   dtau -0.0146, better on 0.29, p 0.00233
+   hybrid + text | fixed 0.7 / 0.3            tau +0.1591
+   alone         | PCTRIM c                   tau +0.0084   dtau -0.1409, better on 0.12, p 1.15e-06
+   alone         | PTRIM r                    tau +0.0643   dtau -0.0879, better on 0.12, p 6.67e-07
+   alone         | entropy H                  tau +0.0201   dtau -0.1479, better on 0.15, p 8.1e-06
+   alone         | neg entropy -H             tau -0.0181   dtau -0.1532, better on 0.12, p 5.14e-06
+   alone         | position earlier           tau +0.0195   dtau -0.1486, better on 0.15, p 1.15e-06

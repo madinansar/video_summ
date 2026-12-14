@@ -1,0 +1,230 @@
+[Configuration]
+    - exp_name: released
+    - mode: test
+    - dataset: mosu
+    - data_dir: /private/tmp/claude-502/-Users-madinaalzhanova-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad/mosu_local
+    - batch_size: 64
+    - num_workers: 0
+    - model: triplesumm
+    - visual_dim: 768
+    - text_dim: 768
+    - audio_dim: 768
+    - input_dim: 128
+    - hidden_dim: 192
+    - num_model_layers: 2
+    - num_mst_layers: 2
+    - num_cmf_layers: 2
+    - num_heads: 4
+    - dropout: 0.1
+    - window_size: [5, 15, 45, 0]
+    - max_seq_len: 10000
+    - get_attn_weights: False
+    - num_epochs: 100
+    - learning_rate: 0.0001
+    - weight_decay: 1e-05
+    - optimizer: adamw
+    - scheduler: cosine
+    - warmup_ratio: 0.1
+    - patience: 10
+    - model_ckpt: /private/tmp/claude-502/-Users-madinaalzhanova-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad/hf/best_model_ckpt_mosu.pth
+    - seed: 42
+    - wandb: False
+    - output_dir: ./outputs/mosu/triplesumm/released
+    - wandb_url: None
+    - device: mps
+
+[Dataset]
+    -  Test samples: 81
+
+[Model Parameters]
+	- Params: 1,373,569
+	- GFLOPs: 0.97 G
+
+[Model Structure]
+TripleSumm(
+  (visual_proj): Linear(in_features=768, out_features=128, bias=True)
+  (text_proj): Linear(in_features=768, out_features=128, bias=True)
+  (audio_proj): Linear(in_features=768, out_features=128, bias=True)
+  (visual_ln): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+  (text_ln): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+  (audio_ln): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+  (temporal_pe): SinusoidalTemporalPE(
+    (dropout): Dropout(p=0.1, inplace=False)
+  )
+  (modality_embedding): ModalityEmbedding(
+    (embedding): Embedding(4, 128)
+  )
+  (temporal_block): ModuleList(
+    (0): MultiScaleTemporalBlock(
+      (wsa_layer): WindowedSelfAttentionLayer(
+        (wsa): WindowedSelfAttention(
+          (qkv_proj): Linear(in_features=128, out_features=384, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (1): MultiScaleTemporalBlock(
+      (wsa_layer): WindowedSelfAttentionLayer(
+        (wsa): WindowedSelfAttention(
+          (qkv_proj): Linear(in_features=128, out_features=384, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (2): MultiScaleTemporalBlock(
+      (wsa_layer): WindowedSelfAttentionLayer(
+        (wsa): WindowedSelfAttention(
+          (qkv_proj): Linear(in_features=128, out_features=384, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (3): MultiScaleTemporalBlock(
+      (wsa_layer): WindowedSelfAttentionLayer(
+        (wsa): WindowedSelfAttention(
+          (qkv_proj): Linear(in_features=128, out_features=384, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+  )
+  (modality_block): ModuleList(
+    (0): CrossModalFusionBlock(
+      (cma_layer): CrossModalAttentionLayer(
+        (cma): CrossModalAttention(
+          (q_proj): Linear(in_features=128, out_features=128, bias=False)
+          (k_proj): Linear(in_features=128, out_features=128, bias=False)
+          (v_proj): Linear(in_features=128, out_features=128, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm_q): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm_c): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (1): CrossModalFusionBlock(
+      (cma_layer): CrossModalAttentionLayer(
+        (cma): CrossModalAttention(
+          (q_proj): Linear(in_features=128, out_features=128, bias=False)
+          (k_proj): Linear(in_features=128, out_features=128, bias=False)
+          (v_proj): Linear(in_features=128, out_features=128, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm_q): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm_c): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (2): CrossModalFusionBlock(
+      (cma_layer): CrossModalAttentionLayer(
+        (cma): CrossModalAttention(
+          (q_proj): Linear(in_features=128, out_features=128, bias=False)
+          (k_proj): Linear(in_features=128, out_features=128, bias=False)
+          (v_proj): Linear(in_features=128, out_features=128, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm_q): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm_c): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (3): CrossModalFusionBlock(
+      (cma_layer): CrossModalAttentionLayer(
+        (cma): CrossModalAttention(
+          (q_proj): Linear(in_features=128, out_features=128, bias=False)
+          (k_proj): Linear(in_features=128, out_features=128, bias=False)
+          (v_proj): Linear(in_features=128, out_features=128, bias=False)
+          (out_proj): Linear(in_features=128, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (ffn): SwiGLU(
+          (w1): Linear(in_features=128, out_features=170, bias=False)
+          (w2): Linear(in_features=128, out_features=170, bias=False)
+          (w3): Linear(in_features=170, out_features=128, bias=False)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (norm_q): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm_c): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+    )
+  )
+  (head): Sequential(
+    (0): Linear(in_features=128, out_features=192, bias=True)
+    (1): GELU(approximate='none')
+    (2): Dropout(p=0.1, inplace=False)
+    (3): LayerNorm((192,), eps=1e-05, elementwise_affine=True)
+    (4): Linear(in_features=192, out_features=1, bias=True)
+    (5): Sigmoid()
+  )
+)
+
+Loaded model checkpoint from /private/tmp/claude-502/-Users-madinaalzhanova-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad/hf/best_model_ckpt_mosu.pth
+
+[ TEST Results] kTau: 0.275 sRho: 0.379 mAP50: 70.55 mAP15: 33.36
+

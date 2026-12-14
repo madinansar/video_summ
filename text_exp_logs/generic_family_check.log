@@ -1,0 +1,44 @@
+== tvsum: 50 videos; modalities per video {0: 0, 1: 0, 2: 0, 3: 50}; mean tau
+   generic typicality               tau +0.1029   vs visual-only typicality: -0.0027 (p 0.688)
+   generic rarity                   tau +0.0297   vs visual-only rarity: -0.0621 (p 2e-07)
+   generic typicality, frame only   tau +0.0920   vs visual-only typicality: -0.0136 (p 0.253)
+   generic rarity, frame only       tau +0.0644   vs visual-only rarity: -0.0275 (p 0.000194)
+   generic typicality, shot only    tau +0.1084   vs visual-only typicality: +0.0028 (p 0.901)
+   generic rarity, shot only        tau +0.0050   vs visual-only rarity: -0.0868 (p 5.57e-07)
+   visual-only typicality           tau +0.1056
+   visual-only rarity               tau +0.0919
+   calibration (generic families; right family = typicality, tau 0.1029): k=1: 78% right, tau 0.0867 | k=2: 86% right, tau 0.0918 | k=3: 90% right, tau 0.0951 | k=5: 96% right, tau 0.0999 | k=10: 100% right, tau 0.1028 | k=20: 100% right, tau 0.1025
+   calibration (visual-only families; right family = typicality, tau 0.1056): k=1: 61% right, tau 0.0992 | k=2: 57% right, tau 0.0983 | k=3: 58% right, tau 0.0982 | k=5: 59% right, tau 0.0977 | k=10: 64% right, tau 0.0973 | k=20: 76% right, tau 0.0983
+== summe: 25 videos; modalities per video {0: 0, 1: 0, 2: 2, 3: 23}; mean tau
+   generic typicality               tau +0.0666   vs visual-only typicality: +0.0492 (p 0.0136)
+   generic rarity                   tau +0.0992   vs visual-only rarity: +0.0051 (p 0.791)
+   generic typicality, frame only   tau +0.0859   vs visual-only typicality: +0.0685 (p 0.00418)
+   generic rarity, frame only       tau +0.0797   vs visual-only rarity: -0.0144 (p 0.156)
+   generic typicality, shot only    tau +0.0491   vs visual-only typicality: +0.0317 (p 0.071)
+   generic rarity, shot only        tau +0.0972   vs visual-only rarity: +0.0031 (p 0.937)
+   visual-only typicality           tau +0.0174
+   visual-only rarity               tau +0.0941
+   calibration (generic families; right family = rarity, tau 0.0992): k=1: 64% right, tau 0.0863 | k=2: 70% right, tau 0.0881 | k=3: 74% right, tau 0.0889 | k=5: 83% right, tau 0.0916 | k=10: 96% right, tau 0.0971 | k=20: 100% right, tau 0.0998
+   calibration (visual-only families; right family = rarity, tau 0.0941): k=1: 73% right, tau 0.0716 | k=2: 82% right, tau 0.0785 | k=3: 87% right, tau 0.0820 | k=5: 94% right, tau 0.0885 | k=10: 100% right, tau 0.0933 | k=20: 100% right, tau 0.0934
+== mosu: 670 videos; modalities per video {0: 0, 1: 0, 2: 0, 3: 670}; mean tau
+   generic typicality               tau +0.0247   vs visual-only typicality: -0.0769 (p 3.71e-23)
+   generic rarity                   tau -0.0034   vs visual-only rarity: -0.0382 (p 1.92e-09)
+   generic typicality, frame only   tau +0.0230   vs visual-only typicality: -0.0785 (p 4.06e-23)
+   generic rarity, frame only       tau +0.0033   vs visual-only rarity: -0.0315 (p 8.81e-08)
+   generic typicality, shot only    tau +0.0269   vs visual-only typicality: -0.0746 (p 1.8e-22)
+   generic rarity, shot only        tau -0.0062   vs visual-only rarity: -0.0410 (p 9.98e-09)
+   visual-only typicality           tau +0.1016
+   visual-only rarity               tau +0.0348
+   calibration (generic families; right family = typicality, tau 0.0247): k=1: 61% right, tau 0.0138 | k=2: 66% right, tau 0.0151 | k=3: 68% right, tau 0.0157 | k=5: 74% right, tau 0.0171 | k=10: 81% right, tau 0.0193 | k=20: 88% right, tau 0.0213
+   calibration (visual-only families; right family = typicality, tau 0.1016): k=1: 65% right, tau 0.0781 | k=2: 70% right, tau 0.0815 | k=3: 76% right, tau 0.0852 | k=5: 80% right, tau 0.0882 | k=10: 87% right, tau 0.0930 | k=20: 95% right, tau 0.0978
+== videoxum: 3943 videos; modalities per video {0: 0, 1: 4000}; mean tau
+   generic typicality               tau +0.0229   vs visual-only typicality: -0.0307 (p 2.24e-93)
+   generic rarity                   tau -0.0575   vs visual-only rarity: -0.0135 (p 4.02e-19)
+   generic typicality, frame only   tau +0.0196   vs visual-only typicality: -0.0340 (p 5.83e-95)
+   generic rarity, frame only       tau -0.0375   vs visual-only rarity: +0.0065 (p 3.05e-27)
+   generic typicality, shot only    tau +0.0266   vs visual-only typicality: -0.0270 (p 2.22e-79)
+   generic rarity, shot only        tau -0.0641   vs visual-only rarity: -0.0200 (p 7.01e-15)
+   visual-only typicality           tau +0.0536
+   visual-only rarity               tau -0.0440
+   calibration (generic families; right family = typicality, tau 0.0229): k=1: 68% right, tau -0.0026 | k=2: 75% right, tau 0.0031 | k=3: 78% right, tau 0.0056 | k=5: 83% right, tau 0.0092 | k=10: 92% right, tau 0.0162 | k=20: 98% right, tau 0.0214
+   calibration (visual-only families; right family = typicality, tau 0.0536): k=1: 67% right, tau 0.0215 | k=2: 76% right, tau 0.0300 | k=3: 79% right, tau 0.0332 | k=5: 84% right, tau 0.0376 | k=10: 92% right, tau 0.0463 | k=20: 97% right, tau 0.0509

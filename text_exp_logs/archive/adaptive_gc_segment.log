@@ -1,0 +1,63 @@
+== tvsum: GC / UNQ pooled over KTS segments; mean ± std over seeds [0, 1, 2] (segments/video median 38)
+original   visual frame     tau 0.1503 ± 0.0027  rho 0.1975 ± 0.0035  F1 60.82% ± 0.07%
+original   visual seg GC    tau 0.1422 ± 0.0022  rho 0.1870 ± 0.0030  F1 60.73% ± 0.17%
+original   visual seg UNQ   tau 0.1511 ± 0.0043  rho 0.1987 ± 0.0056  F1 61.03% ± 0.11%
+original   visual seg both  tau 0.1451 ± 0.0035  rho 0.1908 ± 0.0047  F1 61.38% ± 0.09%
+original   visual seg all   tau 0.1515 ± 0.0053  rho 0.1979 ± 0.0070  F1 60.61% ± 0.22%
+original   fused  frame     tau 0.1542 ± 0.0027  rho 0.2026 ± 0.0038  F1 61.17% ± 0.18%
+original   fused  seg GC    tau 0.1436 ± 0.0017  rho 0.1886 ± 0.0024  F1 60.96% ± 0.19%
+original   fused  seg UNQ   tau 0.1540 ± 0.0033  rho 0.2024 ± 0.0046  F1 61.03% ± 0.24%
+original   fused  seg both  tau 0.1466 ± 0.0033  rho 0.1929 ± 0.0047  F1 61.27% ± 0.30%
+original   fused  seg all   tau 0.1563 ± 0.0030  rho 0.2042 ± 0.0041  F1 60.97% ± 0.17%
+soft spike visual frame     tau 0.1480 ± 0.0032  rho 0.1944 ± 0.0042  F1 60.84% ± 0.14%
+soft spike visual seg GC    tau 0.1409 ± 0.0025  rho 0.1851 ± 0.0034  F1 60.99% ± 0.23%
+soft spike visual seg UNQ   tau 0.1486 ± 0.0047  rho 0.1952 ± 0.0061  F1 61.19% ± 0.13%
+soft spike visual seg both  tau 0.1434 ± 0.0040  rho 0.1885 ± 0.0054  F1 61.35% ± 0.08%
+soft spike visual seg all   tau 0.1496 ± 0.0054  rho 0.1952 ± 0.0069  F1 60.75% ± 0.10%
+soft spike fused  frame     tau 0.1520 ± 0.0028  rho 0.1995 ± 0.0040  F1 61.07% ± 0.10%
+soft spike fused  seg GC    tau 0.1425 ± 0.0016  rho 0.1870 ± 0.0023  F1 61.06% ± 0.08%
+soft spike fused  seg UNQ   tau 0.1516 ± 0.0033  rho 0.1991 ± 0.0046  F1 61.08% ± 0.27%
+soft spike fused  seg both  tau 0.1454 ± 0.0035  rho 0.1911 ± 0.0048  F1 61.17% ± 0.27%
+soft spike fused  seg all   tau 0.1544 ± 0.0031  rho 0.2016 ± 0.0042  F1 60.97% ± 0.18%
+== summe: GC / UNQ pooled over KTS segments; mean ± std over seeds [0, 1, 2] (segments/video median 30)
+original   visual frame     tau 0.0527 ± 0.0110  rho 0.0643 ± 0.0134  F1 42.88% ± 1.16%
+original   visual seg GC    tau 0.0536 ± 0.0106  rho 0.0654 ± 0.0130  F1 42.92% ± 0.82%
+original   visual seg UNQ   tau 0.0542 ± 0.0094  rho 0.0662 ± 0.0115  F1 42.93% ± 0.48%
+original   visual seg both  tau 0.0546 ± 0.0089  rho 0.0667 ± 0.0109  F1 43.38% ± 0.53%
+original   visual seg all   tau 0.0412 ± 0.0080  rho 0.0495 ± 0.0099  F1 43.20% ± 0.58%
+original   fused  frame     tau 0.0484 ± 0.0090  rho 0.0591 ± 0.0110  F1 46.59% ± 0.59%
+original   fused  seg GC    tau 0.0520 ± 0.0095  rho 0.0635 ± 0.0116  F1 46.22% ± 0.99%
+original   fused  seg UNQ   tau 0.0489 ± 0.0069  rho 0.0598 ± 0.0084  F1 45.87% ± 1.12%
+original   fused  seg both  tau 0.0499 ± 0.0055  rho 0.0610 ± 0.0067  F1 45.68% ± 0.43%
+original   fused  seg all   tau 0.0394 ± 0.0078  rho 0.0472 ± 0.0096  F1 44.35% ± 1.14%
+soft spike visual frame     tau 0.0671 ± 0.0112  rho 0.0820 ± 0.0137  F1 45.14% ± 1.19%
+soft spike visual seg GC    tau 0.0664 ± 0.0109  rho 0.0811 ± 0.0133  F1 44.81% ± 0.96%
+soft spike visual seg UNQ   tau 0.0701 ± 0.0099  rho 0.0857 ± 0.0122  F1 44.96% ± 0.57%
+soft spike visual seg both  tau 0.0684 ± 0.0089  rho 0.0835 ± 0.0109  F1 45.02% ± 0.52%
+soft spike visual seg all   tau 0.0559 ± 0.0091  rho 0.0669 ± 0.0111  F1 44.60% ± 0.75%
+soft spike fused  frame     tau 0.0674 ± 0.0078  rho 0.0823 ± 0.0096  F1 48.18% ± 0.67%
+soft spike fused  seg GC    tau 0.0661 ± 0.0076  rho 0.0808 ± 0.0092  F1 47.20% ± 0.26%
+soft spike fused  seg UNQ   tau 0.0684 ± 0.0061  rho 0.0835 ± 0.0075  F1 48.61% ± 1.15%
+soft spike fused  seg both  tau 0.0639 ± 0.0041  rho 0.0781 ± 0.0051  F1 47.58% ± 0.50%
+soft spike fused  seg all   tau 0.0561 ± 0.0057  rho 0.0670 ± 0.0071  F1 46.91% ± 0.52%
+== mosu: GC / UNQ pooled over KTS segments; mean ± std over seeds [0, 1, 2] (segments/video median 52)
+original   visual frame     tau 0.0579 ± 0.0013  rho 0.0841 ± 0.0017  F1 51.56% ± 0.13%
+original   visual seg GC    tau 0.0581 ± 0.0013  rho 0.0845 ± 0.0017  F1 51.70% ± 0.35%
+original   visual seg UNQ   tau 0.0594 ± 0.0012  rho 0.0863 ± 0.0012  F1 51.63% ± 0.21%
+original   visual seg both  tau 0.0591 ± 0.0012  rho 0.0858 ± 0.0013  F1 51.72% ± 0.29%
+original   visual seg all   tau 0.0627 ± 0.0008  rho 0.0897 ± 0.0010  F1 51.36% ± 0.32%
+original   fused  frame     tau 0.0635 ± 0.0005  rho 0.0925 ± 0.0005  F1 53.27% ± 0.27%
+original   fused  seg GC    tau 0.0586 ± 0.0012  rho 0.0858 ± 0.0016  F1 53.01% ± 0.11%
+original   fused  seg UNQ   tau 0.0645 ± 0.0007  rho 0.0940 ± 0.0004  F1 53.35% ± 0.30%
+original   fused  seg both  tau 0.0614 ± 0.0006  rho 0.0901 ± 0.0006  F1 53.37% ± 0.11%
+original   fused  seg all   tau 0.0660 ± 0.0007  rho 0.0952 ± 0.0006  F1 53.15% ± 0.25%
+soft spike visual frame     tau 0.0548 ± 0.0009  rho 0.0794 ± 0.0008  F1 51.42% ± 0.10%
+soft spike visual seg GC    tau 0.0550 ± 0.0007  rho 0.0795 ± 0.0006  F1 51.51% ± 0.17%
+soft spike visual seg UNQ   tau 0.0563 ± 0.0009  rho 0.0815 ± 0.0009  F1 51.50% ± 0.18%
+soft spike visual seg both  tau 0.0559 ± 0.0007  rho 0.0808 ± 0.0007  F1 51.60% ± 0.21%
+soft spike visual seg all   tau 0.0597 ± 0.0007  rho 0.0848 ± 0.0008  F1 51.16% ± 0.28%
+soft spike fused  frame     tau 0.0515 ± 0.0003  rho 0.0753 ± 0.0000  F1 52.72% ± 0.14%
+soft spike fused  seg GC    tau 0.0485 ± 0.0005  rho 0.0710 ± 0.0008  F1 52.75% ± 0.10%
+soft spike fused  seg UNQ   tau 0.0521 ± 0.0004  rho 0.0761 ± 0.0005  F1 52.88% ± 0.12%
+soft spike fused  seg both  tau 0.0496 ± 0.0000  rho 0.0727 ± 0.0003  F1 52.86% ± 0.17%
+soft spike fused  seg all   tau 0.0538 ± 0.0001  rho 0.0773 ± 0.0006  F1 52.61% ± 0.29%

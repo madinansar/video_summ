@@ -1,0 +1,6 @@
+per-video Spearman(saliency, text shot GC): median 0.24, mean 0.24
+TVSum, 34 distinct videos (tau per video averaged over seeds and overlapping splits)
+   base                         tau 0.1515
+   + saliency                   tau 0.1618   vs base +0.0104 (p 0.00339)
+   + text shot GC               tau 0.1634   vs base +0.0119 (p 0.0065)
+   + saliency + text shot GC    tau 0.1699   vs base +0.0184 (p 0.003) | vs + saliency +0.0080 (p 0.00813) | vs + text shot GC +0.0065 (p 0.0313)

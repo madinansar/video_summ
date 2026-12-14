@@ -1,0 +1,16 @@
+compatibility, titles: own-text rank 0.009 (0.5 = chance), top-1 56.1%
+compatibility, labels: own-text rank 0.010 (0.5 = chance), top-1 32.8%
+981 of 1000 videos have a YouTube title
+
+== MoSu: mean tau over seeds [0, 1, 2, 3, 4] (± std); per-video Wilcoxon vs the base (all tested videos | only videos with a YouTube title)
+   title alone                        tau 0.0148 ± 0.0000 | all: d -0.0387 p 4.8e-05 (n 670) | titled: d -0.0367 p 0.00012 (n 658)  [vs trained CTVSUM]
+   labels alone                       tau 0.0068 ± 0.0000 | all: d -0.0461 p 1e-05 (n 670) | titled: d -0.0442 p 2.6e-05 (n 658)  [vs trained CTVSUM]
+   trained CTVSUM                     tau 0.0589 ± 0.0021
+   trained CTVSUM + 0.2 title         tau 0.0602 ± 0.0017 | all: d +0.0018 p 0.41 (n 670) | titled: d +0.0021 p 0.32 (n 658)  [vs trained CTVSUM]
+   trained CTVSUM + 0.2 labels        tau 0.0585 ± 0.0021 | all: d +0.0010 p 0.75 (n 670) | titled: d +0.0013 p 0.63 (n 658)  [vs trained CTVSUM]
+   hybrid + text                      tau 0.0833 ± 0.0012
+   hybrid + text + 0.2 title          tau 0.0860 ± 0.0010 | all: d +0.0033 p 0.24 (n 670) | titled: d +0.0036 p 0.17 (n 658)  [vs hybrid + text]
+   hybrid + text + 0.2 labels         tau 0.0844 ± 0.0012 | all: d +0.0024 p 0.51 (n 670) | titled: d +0.0027 p 0.41 (n 658)  [vs hybrid + text]
+   nested pick                        tau 0.0932 ± 0.0013
+   nested pick + 0.2 title            tau 0.0933 ± 0.0012 | all: d +0.0006 p 0.72 (n 670) | titled: d +0.0009 p 0.88 (n 658)  [vs nested pick]
+   nested pick + 0.2 labels           tau 0.0900 ± 0.0014 | all: d -0.0018 p 0.22 (n 670) | titled: d -0.0016 p 0.29 (n 658)  [vs nested pick]

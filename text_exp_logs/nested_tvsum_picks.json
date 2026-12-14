@@ -1,0 +1,500 @@
+{
+ "0_0": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "trained",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * trained GC * UNQ] + 0.2 text shot GC + 0.2 saliency",
+  "index": 7205
+ },
+ "0_1": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7021
+ },
+ "0_2": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.8,
+  "addons": [
+   "visual shot GC",
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.8 [raw LD * trained GC * UNQ] + 0.2 text [trained LD * raw GC * UNQ] + 0.2 visual shot GC + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7101
+ },
+ "0_3": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "raw",
+   "raw",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * trained GC * UNQ] + 0.4 text [raw LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 6445
+ },
+ "0_4": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "trained",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * trained GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7213
+ },
+ "1_0": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 text shot GC + 0.2 saliency",
+  "index": 7013
+ },
+ "1_1": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7021
+ },
+ "1_2": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.7,
+  "addons": [
+   "visual shot GC",
+   "visual shot LD",
+   "text shot GC"
+  ],
+  "label": "0.7 [raw LD * trained GC * UNQ] + 0.3 text [trained LD * raw GC * UNQ] + 0.2 visual shot GC + 0.2 visual shot LD + 0.2 text shot GC",
+  "index": 7068
+ },
+ "1_3": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "raw",
+   "raw",
+   1
+  ],
+  "w": 0.7,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.7 [raw LD * trained GC * UNQ] + 0.3 text [raw LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 6477
+ },
+ "1_4": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "trained",
+   1
+  ],
+  "w": 0.8,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.8 [raw LD * trained GC * UNQ] + 0.2 text [trained LD * trained GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7277
+ },
+ "2_0": {
+  "visual": [
+   "raw",
+   "raw",
+   1
+  ],
+  "text": [
+   "trained",
+   "trained",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * raw GC * UNQ] + 0.4 text [trained LD * trained GC * UNQ] + 0.2 text shot GC + 0.2 saliency",
+  "index": 4901
+ },
+ "2_1": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.7,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.7 [raw LD * trained GC * UNQ] + 0.3 text [trained LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7053
+ },
+ "2_2": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "visual shot GC",
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 visual shot GC + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7037
+ },
+ "2_3": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7021
+ },
+ "2_4": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "trained",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * trained GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7213
+ },
+ "3_0": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 text shot GC + 0.2 saliency",
+  "index": 7013
+ },
+ "3_1": {
+  "visual": [
+   "raw",
+   "raw",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * raw GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 4717
+ },
+ "3_2": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "visual shot GC",
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 visual shot GC + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7037
+ },
+ "3_3": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7021
+ },
+ "3_4": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "trained",
+   1
+  ],
+  "w": 0.7,
+  "addons": [
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.7 [raw LD * trained GC * UNQ] + 0.3 text [trained LD * trained GC * UNQ] + 0.2 text shot GC + 0.2 saliency",
+  "index": 7237
+ },
+ "4_0": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "trained",
+   1
+  ],
+  "w": 0.6,
+  "addons": [
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * trained GC * UNQ] + 0.2 text shot GC + 0.2 saliency",
+  "index": 7205
+ },
+ "4_1": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.7,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.7 [raw LD * trained GC * UNQ] + 0.3 text [trained LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7053
+ },
+ "4_2": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "raw",
+   1
+  ],
+  "w": 0.7,
+  "addons": [
+   "visual shot GC",
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.7 [raw LD * trained GC * UNQ] + 0.3 text [trained LD * raw GC * UNQ] + 0.2 visual shot GC + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7069
+ },
+ "4_3": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "trained",
+   1
+  ],
+  "w": 0.7,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.7 [raw LD * trained GC * UNQ] + 0.3 text [trained LD * trained GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7245
+ },
+ "4_4": {
+  "visual": [
+   "raw",
+   "trained",
+   1
+  ],
+  "text": [
+   "trained",
+   "trained",
+   1
+  ],
+  "w": 0.7,
+  "addons": [
+   "visual shot LD",
+   "text shot GC",
+   "saliency"
+  ],
+  "label": "0.7 [raw LD * trained GC * UNQ] + 0.3 text [trained LD * trained GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency",
+  "index": 7245
+ }
+}

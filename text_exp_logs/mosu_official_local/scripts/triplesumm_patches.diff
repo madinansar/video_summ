@@ -1,0 +1,122 @@
+diff --git a/dataset.py b/dataset.py
+index 288c17c..6f91119 100644
+--- a/dataset.py
++++ b/dataset.py
+@@ -25,6 +25,7 @@ class Dataset(torch.utils.data.Dataset):
+         self.visual_data = h5py.File(visual_path, 'r')
+         self.text_data = h5py.File(text_path, 'r')
+         self.audio_data = h5py.File(audio_path, 'r')
++        self.prior_data = h5py.File(os.path.join(cfg.data_dir, cfg.dataset, 'mosu_prior.h5'), 'r') if getattr(cfg, 'prior_dim', 0) > 0 else None   # [prior patch]
+     
+     def __len__(self):
+         return len(self.video_ids)
+@@ -35,6 +36,8 @@ class Dataset(torch.utils.data.Dataset):
+         data['video_id'] = video_id
+         
+         data['visual_feat'] = torch.Tensor(self.visual_data[video_id][...])
++        if self.prior_data is not None:   # [prior patch] prior columns appended to the visual features
++            data['visual_feat'] = torch.cat([data['visual_feat'], torch.Tensor(self.prior_data[video_id][...])], 1)
+         data['text_feat'] = torch.Tensor(self.text_data[video_id][...])
+         data['audio_feat'] = torch.Tensor(self.audio_data[video_id][...])
+         
+diff --git a/main.py b/main.py
+index 575cc53..840c6b2 100644
+--- a/main.py
++++ b/main.py
+@@ -15,7 +15,7 @@ class Main():
+         self.cfg.wandb_url = setup_wandb(self.cfg)
+         os.makedirs(self.cfg.output_dir, exist_ok=True)
+         self.logger = setup_logger('main', self.cfg.output_dir, overwrite=True)
+-        self.cfg.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
++        self.cfg.device = torch.device('cuda' if torch.cuda.is_available() else (os.environ.get('TS_DEVICE', 'mps') if torch.backends.mps.is_available() else 'cpu'))
+         log_config(self.logger, self.cfg)
+         
+         g = torch.Generator()
+diff --git a/models/build_model.py b/models/build_model.py
+index 955553b..db5a3a4 100644
+--- a/models/build_model.py
++++ b/models/build_model.py
+@@ -3,7 +3,15 @@ from models import TripleSumm
+ 
+ # Build model based on configuration
+ def build_model(cfg):
+-    if cfg.model == 'triplesumm':
++    if cfg.model == 'triplesumm' and getattr(cfg, 'prior_dim', 0) > 0:   # [prior patch]
++        from models.model_prior import TripleSummPrior
++        model = TripleSummPrior(
++            prior_dim=cfg.prior_dim,
++            visual_dim=cfg.visual_dim, text_dim=cfg.text_dim, audio_dim=cfg.audio_dim, input_dim=cfg.input_dim,
++            hidden_dim=cfg.hidden_dim, num_model_layers=cfg.num_model_layers, num_mst_layers=cfg.num_mst_layers,
++            num_cmf_layers=cfg.num_cmf_layers, num_heads=cfg.num_heads, dropout=cfg.dropout,
++            window_size=cfg.window_size, max_seq_len=cfg.max_seq_len, get_attn_weights=cfg.get_attn_weights)
++    elif cfg.model == 'triplesumm':
+         model = TripleSumm(
+             visual_dim=cfg.visual_dim,
+             text_dim=cfg.text_dim,
+diff --git a/solver.py b/solver.py
+index 479789f..58358dd 100644
+--- a/solver.py
++++ b/solver.py
+@@ -47,11 +47,14 @@ class Solver:
+                 gt_score = batch['gt_score'].to(self.cfg.device, non_blocking=True)
+                 mask = batch['mask'].to(self.cfg.device, non_blocking=True)
+ 
+-                output, _ = self.model(visual, text, audio, mask=mask)
+-                loss = self.criterion(output[mask], gt_score[mask])
+-
++                # [micro-batch patch] batch of 64 as micro-batches of 8; summed loss / all valid steps = same gradient
+                 self.optimizer.zero_grad()
+-                loss.backward()
++                n_valid = mask.sum()
++                for i in range(0, visual.size(0), 8):
++                    m = mask[i:i + 8]
++                    out_i, _ = self.model(visual[i:i + 8], text[i:i + 8], audio[i:i + 8], mask=m)
++                    loss = torch.nn.functional.mse_loss(out_i[m], gt_score[i:i + 8][m], reduction='sum') / n_valid
++                    loss.backward()
+                 self.optimizer.step()
+ 
+             if self.scheduler is not None:
+@@ -82,7 +85,7 @@ class Solver:
+         self.model.eval()
+         
+         if split == 'train':
+-            loader = list(itertools.islice(self.train_loader, len(self.val_loader)))
++            loader = itertools.islice(self.train_loader, len(self.val_loader))  # [RAM patch]
+         elif split == 'val':
+             loader = self.val_loader
+         elif split == 'test':
+@@ -108,7 +111,8 @@ class Solver:
+                 gt_score = batch['gt_score'].to(self.cfg.device, non_blocking=True)
+                 mask = batch['mask'].to(self.cfg.device, non_blocking=True)
+ 
+-                output, attn_weights = self.model(visual, text, audio, mask=mask)
++                outs = [self.model(visual[i:i + 8], text[i:i + 8], audio[i:i + 8], mask=mask[i:i + 8]) for i in range(0, visual.size(0), 8)]  # [micro-batch patch]
++                output, attn_weights = torch.cat([o[0] for o in outs]), outs[0][1]
+                 loss = self.criterion(output[mask], gt_score[mask])
+                 
+                 if output.dim() == 3:
+diff --git a/utils/config.py b/utils/config.py
+index f0b40ea..66dca3f 100644
+--- a/utils/config.py
++++ b/utils/config.py
+@@ -30,6 +30,7 @@ def get_config():
+     parser.add_argument('--dropout', type=float, default=0.1, help='Dropout rate')
+     parser.add_argument('--window_size', type=int, nargs='+', default=[5,15,45,0], help='Window sizes for multi-scale temporal blocks')
+     parser.add_argument('--max_seq_len', type=int, default=10000, help='Maximum sequence length')
++    parser.add_argument('--prior_dim', type=int, default=0, help='[prior patch] >0: TripleSumm + our prior as a 4th stream')
+     parser.add_argument('--get_attn_weights', action='store_true', help='Whether to return attention weights from the model')
+     
+     # Training settings
+diff --git a/utils/logger.py b/utils/logger.py
+index 505608f..2a50d68 100644
+--- a/utils/logger.py
++++ b/utils/logger.py
+@@ -42,7 +42,7 @@ def log_dataset(logger, train_dataset, val_dataset, test_dataset):
+ # Log model architecture and complexity
+ def log_model(logger, cfg, model):
+     # Create dummy inputs for FLOPs calculation
+-    dummy_visual = torch.randn(1, 300, cfg.visual_dim).to(cfg.device)
++    dummy_visual = torch.randn(1, 300, cfg.visual_dim + getattr(cfg, 'prior_dim', 0)).to(cfg.device)  # [prior patch]
+     dummy_text = torch.randn(1, 300, cfg.text_dim).to(cfg.device)
+     dummy_audio = torch.randn(1, 300, cfg.audio_dim).to(cfg.device)
+     dummy_mask = torch.ones(1, 300).bool().to(cfg.device)

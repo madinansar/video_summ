@@ -1,0 +1,61 @@
+device cpu
+   summe seed 0 split 0: λ 0 done (26s)
+   summe seed 0 split 0: λ 1 done (49s)
+   summe seed 0 split 0: λ 10 done (69s)
+   summe seed 0 split 0: λ 100 done (88s)
+summe seed 0 split 0: 12 rows, 89s
+   summe seed 0 split 1: λ 0 done (21s)
+   summe seed 0 split 1: λ 1 done (41s)
+   summe seed 0 split 1: λ 10 done (61s)
+   summe seed 0 split 1: λ 100 done (81s)
+summe seed 0 split 1: 12 rows, 82s
+   summe seed 0 split 2: λ 0 done (21s)
+   summe seed 0 split 2: λ 1 done (41s)
+   summe seed 0 split 2: λ 10 done (60s)
+   summe seed 0 split 2: λ 100 done (79s)
+summe seed 0 split 2: 12 rows, 79s
+   summe seed 0 split 3: λ 0 done (21s)
+   summe seed 0 split 3: λ 1 done (40s)
+   summe seed 0 split 3: λ 10 done (60s)
+   summe seed 0 split 3: λ 100 done (79s)
+summe seed 0 split 3: 12 rows, 80s
+   summe seed 0 split 4: λ 0 done (21s)
+   summe seed 0 split 4: λ 1 done (41s)
+   summe seed 0 split 4: λ 10 done (63s)
+   summe seed 0 split 4: λ 100 done (85s)
+summe seed 0 split 4: 12 rows, 85s
+
+== summe: baseline = ours (λ = 0, retrained here); 5 models (seeds [0]); 18 distinct test videos
+   λ nested picks per (seed, split): (0, 0): 1, (0, 1): 100, (0, 2): 10, (0, 3): 100, (0, 4): 100
+   row                                                      F1              tau     rho  mAP@5 shotAP     dtau better        p
+   ours (λ = 0, retrained here)                         46.07% 0.0396 ± 0.0000 0.0483  0.637  0.338  +0.0000    nan      nan
+   ours: full method (nested pick, λ = 0, retrained here) 44.87% 0.1051 ± 0.0000 0.1285  0.630  0.378  +0.0656   0.78   0.0019
+   CTVSUM visual, λ = 0                                 43.83% 0.0345 ± 0.0000 0.0422  0.595  0.342  -0.0050   0.44     0.61
+   ours + joint BCE keyframes, λ = 1                    43.99% 0.0552 ± 0.0000 0.0674  0.646  0.336  +0.0156   0.67     0.09
+   ours (full) + joint BCE keyframes, λ = 1             44.76% 0.1070 ± 0.0000 0.1308  0.633  0.383  +0.0675   0.83   0.0013
+   CTVSUM visual, λ = 1                                 44.87% 0.0476 ± 0.0000 0.0582  0.630  0.361  +0.0081   0.61     0.58
+   ours + joint BCE keyframes, λ = 10                   44.69% 0.0557 ± 0.0000 0.0681  0.644  0.349  +0.0162   0.72     0.06
+   ours (full) + joint BCE keyframes, λ = 10            45.89% 0.1144 ± 0.0000 0.1398  0.658  0.404  +0.0748   0.89  0.00019
+   CTVSUM visual, λ = 10                                44.37% 0.0645 ± 0.0000 0.0788  0.670  0.376  +0.0249   0.72    0.043
+   ours + joint BCE keyframes, λ = 100                  47.88% 0.0570 ± 0.0000 0.0696  0.692  0.364  +0.0174   0.67    0.048
+   ours + joint BCE keyframes, λ nested (validation)    45.30% 0.0458 ± 0.0000 0.0560  0.649  0.341  +0.0062   0.61     0.26
+   ours (full) + joint BCE keyframes, λ = 100           45.27% 0.1133 ± 0.0000 0.1385  0.632  0.402  +0.0738   0.89  0.00033
+   ours (full) + joint BCE keyframes, λ nested (validation) 45.49% 0.1131 ± 0.0000 0.1382  0.636  0.403  +0.0735   0.89  0.00019
+   CTVSUM visual, λ = 100                               47.14% 0.0627 ± 0.0000 0.0767  0.733  0.388  +0.0232   0.61    0.043
+
+== summe: baseline = ours: full method (nested pick, λ = 0, retrained here); 5 models (seeds [0]); 18 distinct test videos
+   row                                                      F1              tau     rho  mAP@5 shotAP     dtau better        p
+   ours (λ = 0, retrained here)                         46.07% 0.0396 ± 0.0000 0.0483  0.637  0.338  -0.0656   0.22   0.0019
+   ours: full method (nested pick, λ = 0, retrained here) 44.87% 0.1051 ± 0.0000 0.1285  0.630  0.378  +0.0000    nan      nan
+   CTVSUM visual, λ = 0                                 43.83% 0.0345 ± 0.0000 0.0422  0.595  0.342  -0.0706   0.22   0.0023
+   ours + joint BCE keyframes, λ = 1                    43.99% 0.0552 ± 0.0000 0.0674  0.646  0.336  -0.0500   0.22    0.004
+   ours (full) + joint BCE keyframes, λ = 1             44.76% 0.1070 ± 0.0000 0.1308  0.633  0.383  +0.0019   0.61     0.77
+   CTVSUM visual, λ = 1                                 44.87% 0.0476 ± 0.0000 0.0582  0.630  0.361  -0.0575   0.22   0.0066
+   ours + joint BCE keyframes, λ = 10                   44.69% 0.0557 ± 0.0000 0.0681  0.644  0.349  -0.0494   0.22    0.014
+   ours (full) + joint BCE keyframes, λ = 10            45.89% 0.1144 ± 0.0000 0.1398  0.658  0.404  +0.0092   0.72     0.21
+   CTVSUM visual, λ = 10                                44.37% 0.0645 ± 0.0000 0.0788  0.670  0.376  -0.0407   0.33    0.099
+   ours + joint BCE keyframes, λ = 100                  47.88% 0.0570 ± 0.0000 0.0696  0.692  0.364  -0.0482   0.28    0.038
+   ours + joint BCE keyframes, λ nested (validation)    45.30% 0.0458 ± 0.0000 0.0560  0.649  0.341  -0.0593   0.22    0.014
+   ours (full) + joint BCE keyframes, λ = 100           45.27% 0.1133 ± 0.0000 0.1385  0.632  0.402  +0.0082   0.67     0.18
+   ours (full) + joint BCE keyframes, λ nested (validation) 45.49% 0.1131 ± 0.0000 0.1382  0.636  0.403  +0.0079   0.67     0.39
+   CTVSUM visual, λ = 100                               47.14% 0.0627 ± 0.0000 0.0767  0.733  0.388  -0.0424   0.33    0.067

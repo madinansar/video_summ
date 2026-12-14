@@ -1,0 +1,34 @@
+tvsum: 14208 candidates, 25 (seed, split) entries
+batch tau/rho vs CTVSUM evaluator: max |diff| 3.04e-08 over 1250 evaluations
+
+== tvsum: tau / F1 = mean over 5 seeds of the mean over the 5 splits' test videos
+   trained CTVSUM (visual)        tau 0.1516 ± 0.0038  rho 0.1991 ± 0.0046  F1 60.63%   per seed 0.1532 0.1511 0.1468 0.1490 0.1578
+   hybrid + text (pre-specified)  tau 0.1591 ± 0.0018  rho 0.2089 ± 0.0024  F1 60.88%   per seed 0.1609 0.1561 0.1586 0.1590 0.1609
+   nested: frame grid, w 0.7      tau 0.1617 ± 0.0042  rho 0.2121 ± 0.0054  F1 60.92%   per seed 0.1655 0.1657 0.1549 0.1587 0.1635
+   nested: frame grid, w nested   tau 0.1601 ± 0.0042  rho 0.2101 ± 0.0055  F1 60.82%   per seed 0.1637 0.1655 0.1537 0.1582 0.1595
+   nested: full grid (main)       tau 0.1741 ± 0.0024  rho 0.2288 ± 0.0030  F1 61.19%   per seed 0.1756 0.1731 0.1705 0.1736 0.1776
+-- per-video Wilcoxon on 34 distinct videos (tau averaged over seeds and splits per video)
+   nested: frame grid, w 0.7      vs trained CTVSUM (visual)        dtau +0.0103 (better on 0.59, p 0.196)  drho +0.0133 (p 0.179)
+   nested: frame grid, w 0.7      vs hybrid + text (pre-specified)  dtau +0.0027 (better on 0.59, p 0.447)  drho +0.0033 (p 0.521)
+   nested: frame grid, w nested   vs trained CTVSUM (visual)        dtau +0.0093 (better on 0.59, p 0.209)  drho +0.0120 (p 0.215)
+   nested: frame grid, w nested   vs hybrid + text (pre-specified)  dtau +0.0016 (better on 0.56, p 0.478)  drho +0.0019 (p 0.521)
+   nested: full grid (main)       vs trained CTVSUM (visual)        dtau +0.0225 (better on 0.71, p 0.00157)  drho +0.0292 (p 0.00112)
+   nested: full grid (main)       vs hybrid + text (pre-specified)  dtau +0.0148 (better on 0.65, p 0.0618)  drho +0.0191 (p 0.0669)
+-- picks of the main nested selection (seed x split)
+    4x  0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency
+    2x  0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 text shot GC + 0.2 saliency
+    2x  0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 visual shot GC + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency
+    2x  0.7 [raw LD * trained GC * UNQ] + 0.3 text [trained LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency
+    2x  0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * trained GC * UNQ] + 0.2 text shot GC + 0.2 saliency
+    2x  0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * trained GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency
+    2x  0.7 [raw LD * trained GC * UNQ] + 0.3 text [trained LD * trained GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency
+    1x  0.6 [raw LD * raw GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency
+    1x  0.6 [raw LD * raw GC * UNQ] + 0.4 text [trained LD * trained GC * UNQ] + 0.2 text shot GC + 0.2 saliency
+    1x  0.6 [raw LD * trained GC * UNQ] + 0.4 text [raw LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency
+    1x  0.7 [raw LD * trained GC * UNQ] + 0.3 text [raw LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency
+    1x  0.7 [raw LD * trained GC * UNQ] + 0.3 text [trained LD * raw GC * UNQ] + 0.2 visual shot GC + 0.2 visual shot LD + 0.2 text shot GC
+    1x  0.7 [raw LD * trained GC * UNQ] + 0.3 text [trained LD * raw GC * UNQ] + 0.2 visual shot GC + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency
+    1x  0.8 [raw LD * trained GC * UNQ] + 0.2 text [trained LD * raw GC * UNQ] + 0.2 visual shot GC + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency
+    1x  0.7 [raw LD * trained GC * UNQ] + 0.3 text [trained LD * trained GC * UNQ] + 0.2 text shot GC + 0.2 saliency
+    1x  0.8 [raw LD * trained GC * UNQ] + 0.2 text [trained LD * trained GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency
+-- descriptive only (chosen on test, optimistic): best candidate tau 0.1814 rho 0.2384  0.6 [raw LD * trained GC * UNQ] + 0.4 text [trained LD * raw GC * UNQ] + 0.2 visual shot LD + 0.2 text shot GC + 0.2 saliency

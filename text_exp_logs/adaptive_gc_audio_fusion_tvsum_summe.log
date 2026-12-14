@@ -1,0 +1,40 @@
+tvsum: audio for 50 of 50 videos
+
+== tvsum: mean tau over seeds [0, 1, 2, 3, 4] (± std); per-video Wilcoxon vs the base
+   audio LD alone                     tau 0.0081 ± 0.0000   d -0.1422, better on 0.12, p 3.2e-06 (n 34) [vs trained CTVSUM]
+   audio GC alone                     tau -0.0001 ± 0.0000   d -0.1395, better on 0.21, p 1.6e-05 (n 34) [vs trained CTVSUM]
+   audio LD*GC alone                  tau 0.0125 ± 0.0000   d -0.1378, better on 0.18, p 4.6e-06 (n 34) [vs trained CTVSUM]
+   trained CTVSUM                     tau 0.1516 ± 0.0038
+   trained CTVSUM + audio LD          tau 0.1476 ± 0.0032   d -0.0047, better on 0.47, p 0.18 (n 34) [vs trained CTVSUM]
+   trained CTVSUM + audio GC          tau 0.1461 ± 0.0048   d -0.0045, better on 0.38, p 0.39 (n 34) [vs trained CTVSUM]
+   trained CTVSUM + audio LD*GC       tau 0.1454 ± 0.0030   d -0.0075, better on 0.44, p 0.094 (n 34) [vs trained CTVSUM]
+   CTVSUM + text                      tau 0.1553 ± 0.0033
+   CTVSUM + text + audio LD           tau 0.1533 ± 0.0028   d -0.0027, better on 0.44, p 0.34 (n 34) [vs CTVSUM + text]
+   CTVSUM + text + audio GC           tau 0.1535 ± 0.0042   d -0.0015, better on 0.47, p 0.55 (n 34) [vs CTVSUM + text]
+   CTVSUM + text + audio LD*GC        tau 0.1530 ± 0.0027   d -0.0035, better on 0.47, p 0.41 (n 34) [vs CTVSUM + text]
+   hybrid + text                      tau 0.1592 ± 0.0018
+   hybrid + text + audio LD           tau 0.1566 ± 0.0016   d -0.0031, better on 0.47, p 0.33 (n 34) [vs hybrid + text]
+   hybrid + text + audio GC           tau 0.1577 ± 0.0021   d -0.0013, better on 0.50, p 0.69 (n 34) [vs hybrid + text]
+   hybrid + text + audio LD*GC        tau 0.1565 ± 0.0018   d -0.0038, better on 0.44, p 0.31 (n 34) [vs hybrid + text]
+summe: audio for 23 of 25 videos
+
+== summe: mean tau over seeds [0, 1, 2, 3, 4] (± std); per-video Wilcoxon vs the base
+   audio LD alone                     tau 0.0759 ± 0.0000   d +0.0285, better on 0.62, p 0.43 (n 16) [vs trained CTVSUM]
+   audio GC alone                     tau -0.0568 ± 0.0000   d -0.1132, better on 0.19, p 0.0021 (n 16) [vs trained CTVSUM]
+   audio LD*GC alone                  tau 0.0763 ± 0.0000   d +0.0241, better on 0.62, p 0.4 (n 16) [vs trained CTVSUM]
+   trained CTVSUM                     tau 0.0546 ± 0.0089
+   trained CTVSUM + audio LD          tau 0.0685 ± 0.0109   d +0.0137, better on 0.61, p 0.023 (n 18) [vs trained CTVSUM]
+   trained CTVSUM + audio GC          tau 0.0345 ± 0.0085   d -0.0212, better on 0.17, p 0.0032 (n 18) [vs trained CTVSUM]
+   trained CTVSUM + audio LD*GC       tau 0.0721 ± 0.0106   d +0.0156, better on 0.61, p 0.088 (n 18) [vs trained CTVSUM]
+   CTVSUM + text                      tau 0.0524 ± 0.0086
+   CTVSUM + text + audio LD           tau 0.0655 ± 0.0089   d +0.0127, better on 0.56, p 0.02 (n 18) [vs CTVSUM + text]
+   CTVSUM + text + audio GC           tau 0.0402 ± 0.0084   d -0.0134, better on 0.11, p 0.0045 (n 18) [vs CTVSUM + text]
+   CTVSUM + text + audio LD*GC        tau 0.0691 ± 0.0089   d +0.0152, better on 0.61, p 0.044 (n 18) [vs CTVSUM + text]
+   hybrid + text                      tau 0.0556 ± 0.0088
+   hybrid + text + audio LD           tau 0.0691 ± 0.0090   d +0.0129, better on 0.61, p 0.015 (n 18) [vs hybrid + text]
+   hybrid + text + audio GC           tau 0.0438 ± 0.0085   d -0.0132, better on 0.11, p 0.0061 (n 18) [vs hybrid + text]
+   hybrid + text + audio LD*GC        tau 0.0720 ± 0.0091   d +0.0146, better on 0.61, p 0.056 (n 18) [vs hybrid + text]
+   untrained visual LD                tau 0.0960 ± 0.0000
+   untrained visual LD + audio LD     tau 0.1083 ± 0.0000   d +0.0117, better on 0.56, p 0.15 (n 18) [vs untrained visual LD]
+   untrained visual LD + audio GC     tau 0.0766 ± 0.0000   d -0.0220, better on 0.22, p 0.0027 (n 18) [vs untrained visual LD]
+   untrained visual LD + audio LD*GC  tau 0.1126 ± 0.0000   d +0.0137, better on 0.61, p 0.12 (n 18) [vs untrained visual LD]

@@ -1,0 +1,20 @@
+[22:35] start: TripleSumm train (819) + fetch up to 2400 extra (2.5 h cap) test videos in parallel
+[22:37] TripleSumm train relaunched (micro-batches of 8, same gradient)
+[01:06] fetch done: fetched 1960, failed 0, length mismatches fixed 0; test set now 2105
+[01:30] TripleSumm train finished: 	# Early stopping at epoch 55 [ TEST Results] kTau: 0.129 sRho: 0.183 mAP50: 61.26 mAP15: 30.37 
+[01:32] TripleSumm released on extended test: [ TEST Results] kTau: 0.347 sRho: 0.466 mAP50: 74.29 mAP15: 43.86
+[01:34] TripleSumm subset_seed0 on extended test: [ TEST Results] kTau: 0.193 sRho: 0.270 mAP50: 66.36 mAP15: 34.00
+[01:34] ours: prior + heads on extended test
+[03:02] ours exit 0
+== MoSu, TripleSumm protocol: test = official test set (2105 videos); train subset 819 videos; seeds [0]
+   row                                                      kTau    sRho   mAP50   mAP15  dτ vs ours better        p
+   ours (unsupervised)                            0.076 ± 0.000   0.112   60.12   27.28      +0.000    nan      nan
+   position: earlier is better                    0.094 ± 0.000   0.107   58.55   29.27      +0.017   0.53   0.0077
+   ours + head, PE (N = 819)                      0.194 ± 0.000   0.278   66.58   32.71      +0.118   0.74 5.1e-127  epochs [55]
+   ours + head, no PE (N = 819)                   0.161 ± 0.000   0.233   64.16   30.07      +0.085   0.71  2.4e-98  epochs [76]
+   head without prior, PE (N = 819)               0.192 ± 0.000   0.273   66.17   32.40      +0.116   0.69  7.6e-88  epochs [24]
+   ours + head, PE (N = 100)                      0.110 ± 0.000   0.160   61.64   27.27      +0.034   0.61  1.6e-33  epochs [100]
+   TripleSumm (their code) released               0.347           0.466   74.29   43.86      +0.271
+   TripleSumm (their code) subset_seed0           0.193           0.270   66.36   34.00      +0.117
+   TripleSumm, paper (42k train videos, Table 2)  0.351           0.472   74.72   44.42      +0.275
+[03:02] all done

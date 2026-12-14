@@ -1,0 +1,36 @@
+
+== tvsum: visual and late fusion (cap-mpnet-qwen, 70% visual); mean ± std over seeds [0, 1, 2]
+visual off         F1 61.11% ± 0.27%  tau 0.1510 ± 0.0029  rho 0.1984 ± 0.0038   strength mean 0.00, >0.5: 0/50
+visual wvar        F1 61.19% ± 0.40%  tau 0.1487 ± 0.0033  rho 0.1952 ± 0.0044   strength mean 0.05, >0.5: 0/50
+visual spike       F1 59.37% ± 0.16%  tau 0.1126 ± 0.0010  rho 0.1477 ± 0.0012   strength mean 1.00, >0.5: 50/50
+visual static@2.5  F1 61.19% ± 0.21%  tau 0.1503 ± 0.0030  rho 0.1975 ± 0.0038   strength mean 0.10, >0.5: 4/50
+visual static@3    F1 61.10% ± 0.22%  tau 0.1464 ± 0.0029  rho 0.1923 ± 0.0037   strength mean 0.16, >0.5: 7/50
+visual static@3.5  F1 60.94% ± 0.15%  tau 0.1435 ± 0.0027  rho 0.1886 ± 0.0035   strength mean 0.23, >0.5: 11/50
+fused  off         F1 61.17% ± 0.18%  tau 0.1542 ± 0.0027  rho 0.2026 ± 0.0038   strength mean 0.00, >0.5: 0/50
+fused  wvar        F1 61.07% ± 0.10%  tau 0.1520 ± 0.0028  rho 0.1995 ± 0.0040   strength mean 0.05, >0.5: 0/50
+fused  spike       F1 58.29% ± 0.21%  tau 0.1029 ± 0.0008  rho 0.1353 ± 0.0011   strength mean 1.00, >0.5: 50/50
+fused  static@2.5  F1 61.11% ± 0.15%  tau 0.1516 ± 0.0028  rho 0.1992 ± 0.0038   strength mean 0.10, >0.5: 4/50
+fused  static@3    F1 60.88% ± 0.13%  tau 0.1472 ± 0.0029  rho 0.1934 ± 0.0039   strength mean 0.16, >0.5: 7/50
+fused  static@3.5  F1 60.73% ± 0.02%  tau 0.1430 ± 0.0027  rho 0.1880 ± 0.0036   strength mean 0.23, >0.5: 11/50
+
+== summe: visual and late fusion (cap-mpnet-qwen, 70% visual); mean ± std over seeds [0, 1, 2]
+visual off         F1 44.11% ± 0.66%  tau 0.0527 ± 0.0110  rho 0.0643 ± 0.0134   strength mean 0.00, >0.5: 0/25
+visual wvar        F1 46.41% ± 0.35%  tau 0.0671 ± 0.0112  rho 0.0820 ± 0.0137   strength mean 0.17, >0.5: 3/25
+visual spike       F1 41.13% ± 0.20%  tau 0.0756 ± 0.0040  rho 0.0924 ± 0.0049   strength mean 1.00, >0.5: 25/25
+visual static@2.5  F1 42.85% ± 0.48%  tau 0.0525 ± 0.0114  rho 0.0642 ± 0.0139   strength mean 0.21, >0.5: 2/25
+visual static@3    F1 40.85% ± 0.81%  tau 0.0499 ± 0.0093  rho 0.0610 ± 0.0113   strength mean 0.39, >0.5: 10/25
+visual static@3.5  F1 40.73% ± 0.84%  tau 0.0499 ± 0.0072  rho 0.0610 ± 0.0088   strength mean 0.49, >0.5: 13/25
+fused  off         F1 46.59% ± 0.59%  tau 0.0484 ± 0.0090  rho 0.0591 ± 0.0110   strength mean 0.00, >0.5: 0/25
+fused  wvar        F1 48.18% ± 0.67%  tau 0.0674 ± 0.0078  rho 0.0823 ± 0.0096   strength mean 0.17, >0.5: 3/25
+fused  spike       F1 44.21% ± 0.43%  tau 0.0743 ± 0.0018  rho 0.0908 ± 0.0022   strength mean 1.00, >0.5: 25/25
+fused  static@2.5  F1 44.77% ± 0.58%  tau 0.0486 ± 0.0093  rho 0.0593 ± 0.0114   strength mean 0.21, >0.5: 2/25
+fused  static@3    F1 43.14% ± 0.39%  tau 0.0461 ± 0.0075  rho 0.0563 ± 0.0092   strength mean 0.39, >0.5: 10/25
+fused  static@3.5  F1 42.79% ± 0.67%  tau 0.0459 ± 0.0047  rho 0.0561 ± 0.0057   strength mean 0.49, >0.5: 13/25
+
+== UCF-Crime anomaly test videos (140); mean ± std over seeds [0, 1, 2]
+off         AUC 0.5266 ± 0.0084  rec@15 15.07% ± 1.21%  hit@15 61.43% ± 2.10%
+wvar        AUC 0.5753 ± 0.0074  rec@15 19.59% ± 0.54%  hit@15 67.62% ± 1.87%
+spike       AUC 0.6717 ± 0.0049  rec@15 28.22% ± 0.88%  hit@15 79.29% ± 2.10%
+static@2.5  AUC 0.6191 ± 0.0076  rec@15 23.57% ± 0.78%  hit@15 71.90% ± 1.87%   strength >0.5 for 48% of all 290 test videos
+static@3    AUC 0.6429 ± 0.0063  rec@15 25.84% ± 0.92%  hit@15 74.52% ± 1.47%   strength >0.5 for 65% of all 290 test videos
+static@3.5  AUC 0.6538 ± 0.0057  rec@15 26.85% ± 0.99%  hit@15 75.95% ± 1.21%   strength >0.5 for 78% of all 290 test videos

@@ -1,0 +1,26 @@
+
+== tvsum: tau / F1 = mean over 5 seeds of the 5-split mean; Wilcoxon on 34 distinct videos vs base
+   CTVSUM visual (trained)                tau 0.1516 ± 0.0038  F1 60.63%   dtau -0.0076, better on 0.44, p 0.143
+   CTVSUM + text (trained, 0.7/0.3)       tau 0.1552 ± 0.0033  F1 60.92%   dtau -0.0037, better on 0.47, p 0.624
+   untrained frame LD (Pang et al.)       tau 0.1036 ± 0.0000  F1 58.08%   dtau -0.0562, better on 0.15, p 2.76e-07
+   hybrid + text (base)                   tau 0.1591 ± 0.0018  F1 60.88%
+   + text shot GC                         tau 0.1706 ± 0.0020  F1 61.23%   dtau +0.0119, better on 0.74, p 0.0065
+   + LLM saliency (no title)              tau 0.1691 ± 0.0019  F1 61.38%   dtau +0.0104, better on 0.74, p 0.00339
+   + text shot GC + LLM saliency          tau 0.1764 ± 0.0019  F1 61.27%   dtau +0.0184, better on 0.79, p 0.003
+   + visual shot LD                       tau 0.1527 ± 0.0013  F1 60.59%   dtau -0.0070, better on 0.35, p 0.0227
+   untrained frame LD + visual shot LD    tau 0.1000 ± 0.0000  F1 58.09%   dtau -0.0604, better on 0.15, p 3.74e-07
+   baseline: earlier is better            tau 0.0195 ± 0.0000  F1 54.43%   dtau -0.1486, better on 0.15, p 1.15e-06
+   baseline: shorter shot is better       tau 0.1049 ± 0.0000  F1 60.74%   dtau -0.0633, better on 0.26, p 0.000583
+
+== summe: tau / F1 = mean over 5 seeds of the 5-split mean; Wilcoxon on 18 distinct videos vs base
+   CTVSUM visual (trained)                tau 0.0546 ± 0.0089  F1 44.32%   dtau -0.0031, better on 0.44, p 0.899
+   CTVSUM + text (trained, 0.7/0.3)       tau 0.0524 ± 0.0086  F1 46.46%   dtau -0.0025, better on 0.50, p 0.865
+   untrained frame LD (Pang et al.)       tau 0.0960 ± 0.0000  F1 43.47%   dtau +0.0473, better on 0.83, p 0.00158
+   hybrid + text (base)                   tau 0.0556 ± 0.0088  F1 46.97%
+   + text shot GC                         tau 0.0487 ± 0.0082  F1 46.00%   dtau -0.0123, better on 0.28, p 0.108
+   + LLM saliency (no title)              tau 0.0584 ± 0.0082  F1 47.76%   dtau +0.0011, better on 0.44, p 0.865
+   + text shot GC + LLM saliency          tau 0.0506 ± 0.0081  F1 46.62%   dtau -0.0106, better on 0.39, p 0.393
+   + visual shot LD                       tau 0.0870 ± 0.0072  F1 49.05%   dtau +0.0280, better on 0.83, p 0.00193
+   untrained frame LD + visual shot LD    tau 0.1140 ± 0.0000  F1 43.56%   dtau +0.0594, better on 0.89, p 0.00105
+   baseline: earlier is better            tau 0.0462 ± 0.0000  F1 45.53%   dtau -0.0362, better on 0.44, p 0.495
+   baseline: shorter shot is better       tau 0.0796 ± 0.0000  F1 47.47%   dtau +0.0267, better on 0.78, p 0.00896

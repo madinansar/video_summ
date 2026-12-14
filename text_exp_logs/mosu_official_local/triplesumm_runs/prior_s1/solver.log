@@ -1,0 +1,39 @@
+[Epoch 000] Train kTau: 0.006 Train sRho: 0.009 Train mAP50: 53.85 Train mAP15: 19.85 Train Loss: 0.100544 Val kTau: -0.018 Val sRho: -0.025 Val mAP50: 52.40 Val mAP15: 21.72 Val Loss: 0.098162
+[Epoch 001] Train kTau: 0.105 Train sRho: 0.154 Train mAP50: 61.01 Train mAP15: 26.51 Train Loss: 0.075672 Val kTau: 0.116 Val sRho: 0.170 Val mAP50: 62.19 Val mAP15: 27.59 Val Loss: 0.076154
+	# New best model at epoch 1
+[Epoch 002] Train kTau: 0.133 Train sRho: 0.195 Train mAP50: 61.82 Train mAP15: 27.05 Train Loss: 0.063567 Val kTau: 0.128 Val sRho: 0.188 Val mAP50: 61.71 Val mAP15: 26.11 Val Loss: 0.064065
+	# New best model at epoch 2
+[Epoch 003] Train kTau: 0.153 Train sRho: 0.221 Train mAP50: 63.77 Train mAP15: 29.58 Train Loss: 0.059965 Val kTau: 0.171 Val sRho: 0.249 Val mAP50: 64.61 Val mAP15: 28.79 Val Loss: 0.060070
+	# New best model at epoch 3
+[Epoch 004] Train kTau: 0.156 Train sRho: 0.227 Train mAP50: 62.95 Train mAP15: 28.18 Train Loss: 0.058370 Val kTau: 0.170 Val sRho: 0.247 Val mAP50: 64.36 Val mAP15: 28.06 Val Loss: 0.060604
+[Epoch 005] Train kTau: 0.166 Train sRho: 0.239 Train mAP50: 64.48 Train mAP15: 29.93 Train Loss: 0.062449 Val kTau: 0.182 Val sRho: 0.263 Val mAP50: 65.11 Val mAP15: 28.46 Val Loss: 0.061993
+	# New best model at epoch 5
+[Epoch 006] Train kTau: 0.187 Train sRho: 0.270 Train mAP50: 65.66 Train mAP15: 29.31 Train Loss: 0.061710 Val kTau: 0.187 Val sRho: 0.269 Val mAP50: 65.49 Val mAP15: 28.80 Val Loss: 0.060084
+	# New best model at epoch 6
+[Epoch 007] Train kTau: 0.170 Train sRho: 0.244 Train mAP50: 64.77 Train mAP15: 29.97 Train Loss: 0.061060 Val kTau: 0.192 Val sRho: 0.276 Val mAP50: 66.04 Val mAP15: 29.99 Val Loss: 0.059467
+	# New best model at epoch 7
+[Epoch 008] Train kTau: 0.159 Train sRho: 0.226 Train mAP50: 63.11 Train mAP15: 30.20 Train Loss: 0.058422 Val kTau: 0.194 Val sRho: 0.279 Val mAP50: 65.64 Val mAP15: 29.40 Val Loss: 0.059704
+	# New best model at epoch 8
+[Epoch 009] Train kTau: 0.205 Train sRho: 0.292 Train mAP50: 66.82 Train mAP15: 33.59 Train Loss: 0.058313 Val kTau: 0.199 Val sRho: 0.284 Val mAP50: 65.77 Val mAP15: 30.18 Val Loss: 0.058869
+	# New best model at epoch 9
+[Epoch 010] Train kTau: 0.220 Train sRho: 0.315 Train mAP50: 68.37 Train mAP15: 33.25 Train Loss: 0.052245 Val kTau: 0.199 Val sRho: 0.285 Val mAP50: 65.57 Val mAP15: 29.65 Val Loss: 0.058930
+	# New best model at epoch 10
+[Epoch 011] Train kTau: 0.222 Train sRho: 0.314 Train mAP50: 67.66 Train mAP15: 35.17 Train Loss: 0.058209 Val kTau: 0.204 Val sRho: 0.290 Val mAP50: 66.19 Val mAP15: 30.54 Val Loss: 0.058976
+	# New best model at epoch 11
+[Epoch 012] Train kTau: 0.224 Train sRho: 0.320 Train mAP50: 69.00 Train mAP15: 33.57 Train Loss: 0.054078 Val kTau: 0.206 Val sRho: 0.292 Val mAP50: 66.21 Val mAP15: 31.14 Val Loss: 0.059362
+	# New best model at epoch 12
+[Epoch 013] Train kTau: 0.254 Train sRho: 0.363 Train mAP50: 70.45 Train mAP15: 37.31 Train Loss: 0.057999 Val kTau: 0.205 Val sRho: 0.290 Val mAP50: 66.18 Val mAP15: 30.66 Val Loss: 0.060543
+[Epoch 014] Train kTau: 0.259 Train sRho: 0.366 Train mAP50: 70.52 Train mAP15: 35.33 Train Loss: 0.053328 Val kTau: 0.205 Val sRho: 0.290 Val mAP50: 66.19 Val mAP15: 31.44 Val Loss: 0.059869
+[Epoch 015] Train kTau: 0.217 Train sRho: 0.308 Train mAP50: 67.82 Train mAP15: 35.07 Train Loss: 0.054961 Val kTau: 0.207 Val sRho: 0.293 Val mAP50: 66.45 Val mAP15: 31.22 Val Loss: 0.060986
+	# New best model at epoch 15
+[Epoch 016] Train kTau: 0.250 Train sRho: 0.352 Train mAP50: 69.60 Train mAP15: 36.07 Train Loss: 0.052515 Val kTau: 0.207 Val sRho: 0.291 Val mAP50: 66.41 Val mAP15: 32.42 Val Loss: 0.060928
+[Epoch 017] Train kTau: 0.271 Train sRho: 0.383 Train mAP50: 70.65 Train mAP15: 36.45 Train Loss: 0.049501 Val kTau: 0.202 Val sRho: 0.286 Val mAP50: 66.04 Val mAP15: 31.57 Val Loss: 0.061890
+[Epoch 018] Train kTau: 0.277 Train sRho: 0.386 Train mAP50: 71.25 Train mAP15: 37.81 Train Loss: 0.049770 Val kTau: 0.203 Val sRho: 0.287 Val mAP50: 66.34 Val mAP15: 31.50 Val Loss: 0.062502
+[Epoch 019] Train kTau: 0.240 Train sRho: 0.340 Train mAP50: 69.27 Train mAP15: 36.98 Train Loss: 0.049727 Val kTau: 0.203 Val sRho: 0.286 Val mAP50: 66.18 Val mAP15: 31.76 Val Loss: 0.062924
+[Epoch 020] Train kTau: 0.263 Train sRho: 0.371 Train mAP50: 71.48 Train mAP15: 39.82 Train Loss: 0.045761 Val kTau: 0.203 Val sRho: 0.286 Val mAP50: 66.43 Val mAP15: 32.47 Val Loss: 0.062883
+[Epoch 021] Train kTau: 0.300 Train sRho: 0.421 Train mAP50: 72.98 Train mAP15: 39.80 Train Loss: 0.050262 Val kTau: 0.199 Val sRho: 0.282 Val mAP50: 66.01 Val mAP15: 31.56 Val Loss: 0.063510
+[Epoch 022] Train kTau: 0.282 Train sRho: 0.393 Train mAP50: 72.81 Train mAP15: 39.15 Train Loss: 0.047642 Val kTau: 0.200 Val sRho: 0.282 Val mAP50: 66.19 Val mAP15: 32.22 Val Loss: 0.064376
+[Epoch 023] Train kTau: 0.304 Train sRho: 0.426 Train mAP50: 73.58 Train mAP15: 41.78 Train Loss: 0.045351 Val kTau: 0.204 Val sRho: 0.288 Val mAP50: 66.27 Val mAP15: 32.30 Val Loss: 0.064776
+[Epoch 024] Train kTau: 0.332 Train sRho: 0.463 Train mAP50: 75.61 Train mAP15: 44.26 Train Loss: 0.045049 Val kTau: 0.198 Val sRho: 0.280 Val mAP50: 65.94 Val mAP15: 31.84 Val Loss: 0.064770
+[Epoch 025] Train kTau: 0.308 Train sRho: 0.436 Train mAP50: 74.22 Train mAP15: 40.57 Train Loss: 0.045418 Val kTau: 0.202 Val sRho: 0.286 Val mAP50: 66.25 Val mAP15: 32.45 Val Loss: 0.063967
+	# Early stopping at epoch 25

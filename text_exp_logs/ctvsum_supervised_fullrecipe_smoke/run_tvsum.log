@@ -1,0 +1,46 @@
+device cpu
+   tvsum seed 0 split 0: λ 0 done (38s)
+   tvsum seed 0 split 0: λ 1 done (77s)
+   tvsum seed 0 split 0: λ 10 done (115s)
+   tvsum seed 0 split 0: λ 100 done (152s)
+tvsum seed 0 split 0: 12 rows, 153s
+   tvsum seed 0 split 1: λ 0 done (37s)
+   tvsum seed 0 split 1: λ 1 done (74s)
+   tvsum seed 0 split 1: λ 10 done (111s)
+   tvsum seed 0 split 1: λ 100 done (148s)
+tvsum seed 0 split 1: 12 rows, 150s
+
+== tvsum: baseline = ours (λ = 0, retrained here); 2 models (seeds [0]); 19 distinct test videos
+   λ nested picks per (seed, split): (0, 0): 100, (0, 1): 0
+   row                                                      F1              tau     rho  mAP@5 shotAP     dtau better        p
+   ours (λ = 0, retrained here)                         59.47% 0.1392 ± 0.0000 0.1826  0.829  0.393  +0.0000    nan      nan
+   ours: full method (nested pick, λ = 0, retrained here) 60.09% 0.1499 ± 0.0000 0.1976  0.890  0.413  +0.0107   0.53     0.35
+   CTVSUM visual, λ = 0                                 60.25% 0.1418 ± 0.0000 0.1860  0.821  0.416  +0.0026   0.47        1
+   ours + joint MSE on full recipe, λ = 1               60.15% 0.1495 ± 0.0000 0.1962  0.898  0.424  +0.0104   0.63     0.44
+   ours (full) + joint MSE on full recipe, λ = 1        60.68% 0.1596 ± 0.0000 0.2101  0.894  0.427  +0.0204   0.68     0.16
+   CTVSUM visual, λ = 1                                 60.15% 0.1299 ± 0.0000 0.1693  0.848  0.409  -0.0093   0.37     0.59
+   ours + joint MSE on full recipe, λ = 10              60.54% 0.1492 ± 0.0000 0.1957  0.876  0.412  +0.0100   0.63     0.57
+   ours (full) + joint MSE on full recipe, λ = 10       61.78% 0.1602 ± 0.0000 0.2106  0.887  0.442  +0.0210   0.63     0.17
+   CTVSUM visual, λ = 10                                59.92% 0.1230 ± 0.0000 0.1602  0.814  0.410  -0.0161   0.47     0.52
+   ours + joint MSE on full recipe, λ = 100             59.46% 0.1501 ± 0.0000 0.1971  0.888  0.411  +0.0109   0.63      0.8
+   ours + joint MSE on full recipe, λ nested (validation) 59.54% 0.1345 ± 0.0000 0.1770  0.916  0.389  -0.0046   0.32      0.8
+   ours (full) + joint MSE on full recipe, λ = 100      61.57% 0.1624 ± 0.0000 0.2133  0.912  0.463  +0.0232   0.63     0.23
+   ours (full) + joint MSE on full recipe, λ nested (validation) 60.69% 0.1533 ± 0.0000 0.2020  0.944  0.421  +0.0141   0.68     0.24
+   CTVSUM visual, λ = 100                               58.56% 0.1127 ± 0.0000 0.1475  0.830  0.395  -0.0264   0.32      0.2
+
+== tvsum: baseline = ours: full method (nested pick, λ = 0, retrained here); 2 models (seeds [0]); 19 distinct test videos
+   row                                                      F1              tau     rho  mAP@5 shotAP     dtau better        p
+   ours (λ = 0, retrained here)                         59.47% 0.1392 ± 0.0000 0.1826  0.829  0.393  -0.0107   0.47     0.35
+   ours: full method (nested pick, λ = 0, retrained here) 60.09% 0.1499 ± 0.0000 0.1976  0.890  0.413  +0.0000    nan      nan
+   CTVSUM visual, λ = 0                                 60.25% 0.1418 ± 0.0000 0.1860  0.821  0.416  -0.0081   0.42     0.54
+   ours + joint MSE on full recipe, λ = 1               60.15% 0.1495 ± 0.0000 0.1962  0.898  0.424  -0.0004   0.32     0.47
+   ours (full) + joint MSE on full recipe, λ = 1        60.68% 0.1596 ± 0.0000 0.2101  0.894  0.427  +0.0097   0.58     0.31
+   CTVSUM visual, λ = 1                                 60.15% 0.1299 ± 0.0000 0.1693  0.848  0.409  -0.0200   0.42     0.31
+   ours + joint MSE on full recipe, λ = 10              60.54% 0.1492 ± 0.0000 0.1957  0.876  0.412  -0.0007   0.32     0.42
+   ours (full) + joint MSE on full recipe, λ = 10       61.78% 0.1602 ± 0.0000 0.2106  0.887  0.442  +0.0103   0.63     0.24
+   CTVSUM visual, λ = 10                                59.92% 0.1230 ± 0.0000 0.1602  0.814  0.410  -0.0269   0.37     0.23
+   ours + joint MSE on full recipe, λ = 100             59.46% 0.1501 ± 0.0000 0.1971  0.888  0.411  +0.0002   0.21     0.18
+   ours + joint MSE on full recipe, λ nested (validation) 59.54% 0.1345 ± 0.0000 0.1770  0.916  0.389  -0.0154   0.26    0.055
+   ours (full) + joint MSE on full recipe, λ = 100      61.57% 0.1624 ± 0.0000 0.2133  0.912  0.463  +0.0125   0.68     0.23
+   ours (full) + joint MSE on full recipe, λ nested (validation) 60.69% 0.1533 ± 0.0000 0.2020  0.944  0.421  +0.0034   0.58     0.47
+   CTVSUM visual, λ = 100                               58.56% 0.1127 ± 0.0000 0.1475  0.830  0.395  -0.0372   0.32    0.087

@@ -1,0 +1,12 @@
+
+== videoxum: 4000 distinct test videos, untrained GC variants alone (tau)
+   a frame GC                   tau +0.0629
+   b frame GC pooled in shots   tau +0.0620   vs a: dtau -0.0011, better on 0.50, p 0.52
+   c shot mean vs frames GC     tau +0.0663   vs b: dtau +0.0043, better on 0.51, p 3.68e-06
+   d shot mean vs shots GC      tau +0.0751   vs c: dtau +0.0087, better on 0.52, p 1.11e-06
+
+== mosu: 670 distinct test videos, untrained GC variants alone (tau)
+   a frame GC                   tau +0.0001
+   b frame GC pooled in shots   tau -0.0017   vs a: dtau -0.0018, better on 0.46, p 0.0184
+   c shot mean vs frames GC     tau +0.0104   vs b: dtau +0.0121, better on 0.59, p 1.35e-06
+   d shot mean vs shots GC      tau +0.0407   vs c: dtau +0.0303, better on 0.57, p 3.08e-08

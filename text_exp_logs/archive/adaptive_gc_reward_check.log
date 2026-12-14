@@ -1,0 +1,39 @@
+== tvsum: DR-DSN reward of the finished summary vs its quality; 10 candidates per video, 150 seed-split-video entries
+  R vis    within-video rho with F1 -0.111, with tau -0.292
+  R mm     within-video rho with F1 -0.177, with tau -0.265
+  div vis  within-video rho with F1 -0.172, with tau -0.338
+  rep vis  within-video rho with F1 -0.111, with tau -0.043
+  -- selection among the 10 candidates
+  fixed best tau fused LD*GC*UNQ F1 61.17% ± 0.18%  tau 0.1542 ± 0.0027
+  fixed best F1 fused LD*GC*UNQ F1 61.17% ± 0.18%  tau 0.1542 ± 0.0027
+  random                     F1 59.09% ± 0.64%  tau 0.1174 ± 0.0046
+  max R vis                  F1 57.87% ± 0.15%  tau 0.1103 ± 0.0007
+  max R mm                   F1 57.64% ± 0.09%  tau 0.1094 ± 0.0028
+  oracle tau (same seed)     F1 61.39% ± 0.35%  tau 0.1753 ± 0.0031
+  oracle F1 (same seed)      F1 63.57% ± 0.14%  tau 0.1423 ± 0.0019
+== summe: DR-DSN reward of the finished summary vs its quality; 10 candidates per video, 75 seed-split-video entries
+  R vis    within-video rho with F1 -0.096, with tau +0.013
+  R mm     within-video rho with F1 +0.011, with tau -0.005
+  div vis  within-video rho with F1 -0.126, with tau +0.029
+  rep vis  within-video rho with F1 +0.101, with tau -0.037
+  -- selection among the 10 candidates
+  fixed best tau visual LD   F1 45.01% ± 1.05%  tau 0.0867 ± 0.0013
+  fixed best F1 visual LD*GC F1 47.64% ± 1.12%  tau 0.0782 ± 0.0021
+  random                     F1 43.96% ± 1.80%  tau 0.0596 ± 0.0101
+  max R vis                  F1 43.47% ± 0.90%  tau 0.0702 ± 0.0050
+  max R mm                   F1 44.65% ± 0.42%  tau 0.0696 ± 0.0143
+  oracle tau (same seed)     F1 49.29% ± 1.10%  tau 0.1280 ± 0.0011
+  oracle F1 (same seed)      F1 54.50% ± 1.32%  tau 0.0888 ± 0.0069
+== mosu: DR-DSN reward of the finished summary vs its quality; 10 candidates per video, 3000 seed-split-video entries
+  R vis    within-video rho with F1 -0.055, with tau -0.057
+  R mm     within-video rho with F1 -0.051, with tau -0.057
+  div vis  within-video rho with F1 -0.105, with tau -0.025
+  rep vis  within-video rho with F1 +0.052, with tau -0.061
+  -- selection among the 10 candidates
+  fixed best tau fused LD*GC F1 55.41% ± 0.08%  tau 0.0683 ± 0.0008
+  fixed best F1 fused LD*GC  F1 55.41% ± 0.08%  tau 0.0683 ± 0.0008
+  random                     F1 52.34% ± 0.33%  tau 0.0582 ± 0.0008
+  max R vis                  F1 51.09% ± 0.30%  tau 0.0513 ± 0.0017
+  max R mm                   F1 51.06% ± 0.31%  tau 0.0515 ± 0.0018
+  oracle tau (same seed)     F1 56.41% ± 0.62%  tau 0.1774 ± 0.0007
+  oracle F1 (same seed)      F1 63.80% ± 0.19%  tau 0.1028 ± 0.0028

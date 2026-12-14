@@ -1,0 +1,75 @@
+  ev.evaluate_scores(v, torch.tensor(score_fn(v)))
+  scores = np.exp(scores - 1)
+  ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+  f = lambda x, y: spearmanr(x, y)
+  return np.array([np.mean(ev.fms), np.nanmean(ev.tau_list), np.nanmean(ev.r_list)])
+tvsum seed 0 split 0 (24 val) on tau: visual (0.5, 0.5, 1), text (1, 2, 1), w 0.5
+tvsum seed 0 split 0 (24 val) on F1: visual (0.5, 0.5, 0.5), text (0.5, 2, 0.5), w 0.4
+tvsum seed 0 split 1 (24 val) on tau: visual (0.5, 0.5, 1), text (0.5, 0.5, 0.5), w 0.8
+tvsum seed 0 split 1 (24 val) on F1: visual (0.5, 0.5, 0.5), text (0.5, 2, 0.5), w 0.5
+tvsum seed 0 split 2 (24 val) on tau: visual (0.5, 0.5, 0.5), text (1, 1, 0.5), w 0.9
+tvsum seed 0 split 2 (24 val) on F1: visual (0.5, 0.5, 0.5), text (0.5, 2, 0.5), w 0.8
+tvsum seed 0 split 3 (24 val) on tau: visual (0.5, 0.5, 1), text (0.5, 0.5, 0.5), w 0.8
+tvsum seed 0 split 3 (24 val) on F1: visual (0.5, 0.5, 0.5), text (0.5, 2, 0.5), w 0.8
+tvsum seed 0 split 4 (24 val) on tau: visual (0.5, 0.5, 0.5), text (1, 1, 0.5), w 0.7
+tvsum seed 0 split 4 (24 val) on F1: visual (0, 0.5, 1), text (0.5, 2, 0.5), w 0.9
+tvsum seed 1 split 0 (24 val) on tau: visual (0.5, 0.5, 1), text (1, 2, 1), w 0.6
+tvsum seed 1 split 0 (24 val) on F1: visual (0, 0.5, 1), text (0.5, 2, 2), w 0.6
+tvsum seed 1 split 1 (24 val) on tau: visual (0.5, 0.5, 1), text (0.5, 0.5, 1), w 0.7
+tvsum seed 1 split 1 (24 val) on F1: visual (0, 0.5, 1), text (0.5, 2, 2), w 0.9
+tvsum seed 1 split 2 (24 val) on tau: visual (0.5, 0.5, 0.5), text (0.5, 0.5, 0.5), w 0.9
+tvsum seed 1 split 2 (24 val) on F1: visual (0, 0.5, 1), text (0.5, 2, 2), w 0.9
+tvsum seed 1 split 3 (24 val) on tau: visual (0.5, 0.5, 1), text (0.5, 0.5, 1), w 0.7
+tvsum seed 1 split 3 (24 val) on F1: visual (0, 0.5, 1), text (0.5, 2, 2), w 1.0
+tvsum seed 1 split 4 (24 val) on tau: visual (0.5, 0.5, 1), text (1, 2, 1), w 0.6
+tvsum seed 1 split 4 (24 val) on F1: visual (0, 0.5, 1), text (0.5, 2, 1), w 1.0
+tvsum seed 2 split 0 (24 val) on tau: visual (0.5, 0.5, 1), text (1, 2, 2), w 0.5
+tvsum seed 2 split 0 (24 val) on F1: visual (0, 0, 0.5), text (0, 0.5, 0.5), w 0.5
+tvsum seed 2 split 1 (24 val) on tau: visual (0.5, 0.5, 1), text (0.5, 0.5, 1), w 0.8
+tvsum seed 2 split 1 (24 val) on F1: visual (0.5, 0.5, 0.5), text (0.5, 2, 1), w 0.7
+tvsum seed 2 split 2 (24 val) on tau: visual (0.5, 0.5, 0.5), text (0.5, 0.5, 1), w 0.6
+tvsum seed 2 split 2 (24 val) on F1: visual (2, 2, 0.5), text (0.5, 2, 1), w 0.3
+tvsum seed 2 split 3 (24 val) on tau: visual (0.5, 0.5, 1), text (0.5, 0.5, 1), w 0.5
+tvsum seed 2 split 3 (24 val) on F1: visual (0, 0.5, 2), text (0, 0.5, 0.5), w 0.3
+tvsum seed 2 split 4 (24 val) on tau: visual (0.5, 0.5, 0.5), text (0.5, 1, 1), w 0.5
+tvsum seed 2 split 4 (24 val) on F1: visual (2, 2, 0.5), text (0.5, 2, 1), w 0.3
+
+== tvsum: exponents / w tuned on held-out videos; mean ± std over seeds [0, 1, 2]
+original fused 0.7   F1 61.17% ± 0.18%  tau 0.1542 ± 0.0027  rho 0.2026 ± 0.0038
+tuned on tau         F1 61.10% ± 0.12%  tau 0.1499 ± 0.0036  rho 0.1970 ± 0.0046
+tuned on F1          F1 61.29% ± 0.61%  tau 0.0968 ± 0.0300  rho 0.1276 ± 0.0397
+summe seed 0 split 0 (13 val) on tau: visual (2, 0.5, 0), text (2, 1, 0.5), w 0.8
+summe seed 0 split 0 (13 val) on F1: visual (1, 0.5, 0.5), text (0.5, 0, 0), w 0.7
+summe seed 0 split 1 (13 val) on tau: visual (2, 0.5, 0), text (2, 2, 0), w 0.8
+summe seed 0 split 1 (13 val) on F1: visual (0.5, -0.5, 1), text (0.5, 0, 0), w 1.0
+summe seed 0 split 2 (13 val) on tau: visual (1, 0.5, 0), text (1, 2, 0), w 0.7
+summe seed 0 split 2 (13 val) on F1: visual (2, 2, 0.5), text (0.5, 0, 0), w 0.8
+summe seed 0 split 3 (13 val) on tau: visual (0, -0.5, 0), text (2, 2, 0), w 1.0
+summe seed 0 split 3 (13 val) on F1: visual (0.5, -0.5, 1), text (2, -1, 0), w 0.7
+summe seed 0 split 4 (13 val) on tau: visual (0.5, 0, 0), text (2, 2, 0), w 0.9
+summe seed 0 split 4 (13 val) on F1: visual (2, 1, 0.5), text (0, -0.5, 0), w 0.4
+summe seed 1 split 0 (13 val) on tau: visual (2, 0.5, 0), text (2, 2, 0), w 0.9
+summe seed 1 split 0 (13 val) on F1: visual (2, 0, 0), text (0.5, 0, 0.5), w 1.0
+summe seed 1 split 1 (13 val) on tau: visual (2, 0.5, 0), text (2, 2, 0), w 0.8
+summe seed 1 split 1 (13 val) on F1: visual (0, -0.5, 0.5), text (0.5, 0, 0), w 0.3
+summe seed 1 split 2 (13 val) on tau: visual (2, 0.5, 0), text (2, 2, 0), w 0.8
+summe seed 1 split 2 (13 val) on F1: visual (2, 2, 0.5), text (0.5, 0, 0), w 0.7
+summe seed 1 split 3 (13 val) on tau: visual (0, -0.5, 0), text (2, 2, 0), w 1.0
+summe seed 1 split 3 (13 val) on F1: visual (2, 1, 0), text (0.5, 0, 0), w 0.7
+summe seed 1 split 4 (13 val) on tau: visual (0.5, 0, 0), text (1, 0.5, 0.5), w 1.0
+summe seed 1 split 4 (13 val) on F1: visual (2, 0, 0), text (0.5, 0, 0.5), w 0.3
+summe seed 2 split 0 (13 val) on tau: visual (2, 0.5, 0), text (2, 0.5, 0), w 0.9
+summe seed 2 split 0 (13 val) on F1: visual (2, 0, 0.5), text (2, 0, 0), w 0.8
+summe seed 2 split 1 (13 val) on tau: visual (2, 0.5, 0), text (2, 2, 0), w 0.8
+summe seed 2 split 1 (13 val) on F1: visual (1, -0.5, 0.5), text (0.5, 0, 0), w 0.3
+summe seed 2 split 2 (13 val) on tau: visual (2, 0.5, 0.5), text (2, 2, 0), w 0.8
+summe seed 2 split 2 (13 val) on F1: visual (2, 2, 1), text (0.5, 0, 0), w 0.3
+summe seed 2 split 3 (13 val) on tau: visual (0, -0.5, 0), text (2, 1, 0), w 1.0
+summe seed 2 split 3 (13 val) on F1: visual (1, 2, 2), text (0.5, 0, 0), w 0.5
+summe seed 2 split 4 (13 val) on tau: visual (0.5, 0, 0), text (1, 1, 0), w 0.8
+summe seed 2 split 4 (13 val) on F1: visual (2, 0, 0.5), text (2, 0, 0), w 0.3
+
+== summe: exponents / w tuned on held-out videos; mean ± std over seeds [0, 1, 2]
+original fused 0.7   F1 46.59% ± 0.59%  tau 0.0482 ± 0.0090  rho 0.0589 ± 0.0110
+tuned on tau         F1 45.76% ± 0.38%  tau 0.0801 ± 0.0013  rho 0.0979 ± 0.0017
+tuned on F1          F1 46.30% ± 1.02%  tau 0.0498 ± 0.0021  rho 0.0609 ± 0.0026

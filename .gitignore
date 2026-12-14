@@ -11,3 +11,12 @@ lightning_logs
 .ipynb_checkpoints
 .venv
 .DS_Store
+
+# GPU upload bundles (regenerable, GBs)
+gpu_bundle/
+gpu_bundle_tvsum_summe/
+# score caches (regenerable, up to ~90 MB each); keep the small ones the reports read
+text_exp_logs/**/*.pkl
+!text_exp_logs/ctvsum_supervised/*.pkl
+!text_exp_logs/nested_*_addons.pkl
+*.npz

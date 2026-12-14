@@ -1,0 +1,44 @@
+== VideoXum: 4000 test videos, seeds [0, 1, 2]; mean tau (± std over seeds), F1
+   position: earlier is better          tau 0.1063 ± 0.0000  F1 17.26%
+   position: centre                     tau 0.0480 ± 0.0000  F1 3.70%
+   trained LD * raw GC                  tau 0.0467 ± 0.0005  F1 15.82%
+   trained LD * raw GC * UNQ            tau 0.0394 ± 0.0001  F1 15.54%
+   trained LD * raw-soft GC             tau 0.0345 ± 0.0003  F1 15.54%
+   trained LD * trained GC * UNQ        tau 0.0337 ± 0.0005  F1 15.29%
+   trained LD * raw-soft GC * UNQ       tau 0.0324 ± 0.0001  F1 15.47%
+   trained LD * trained GC              tau 0.0321 ± 0.0004  F1 15.39%
+   trained LD * trained-soft GC * UNQ   tau 0.0285 ± 0.0007  F1 15.29%
+   raw LD * raw GC * UNQ                tau 0.0234 ± 0.0003  F1 15.48%
+   trained LD * trained-soft GC         tau 0.0229 ± 0.0001  F1 15.30%
+   raw LD * raw GC                      tau 0.0191 ± 0.0000  F1 15.78%
+   trained LD * UNQ                     tau 0.0167 ± 0.0003  F1 15.24%
+   raw LD * raw-soft GC * UNQ           tau 0.0122 ± 0.0002  F1 15.23%
+   trained LD                           tau 0.0039 ± 0.0002  F1 15.06%
+   raw LD * raw-soft GC                 tau 0.0004 ± 0.0000  F1 15.12%
+   raw LD * trained GC * UNQ            tau -0.0040 ± 0.0007  F1 14.86%
+   raw LD * trained-soft GC * UNQ       tau -0.0076 ± 0.0008  F1 14.82%
+   raw LD * UNQ                         tau -0.0112 ± 0.0004  F1 14.78%
+   raw LD * trained GC                  tau -0.0299 ± 0.0006  F1 14.03%
+   raw LD * trained-soft GC             tau -0.0345 ± 0.0008  F1 13.95%
+   raw LD                               tau -0.0374 ± 0.0000  F1 13.91%
+   nested selection: tau 0.0467; picks {0: 'trained LD * raw GC', 1: 'trained LD * raw GC', 2: 'trained LD * raw GC', 3: 'trained LD * raw GC', 4: 'trained LD * raw GC'}
+-- 1. untrained vs trained (per-video Wilcoxon)
+   untrained LD vs trained LD                     dtau -0.0413  better on 0.39  p 7.3e-67  (n 4000)
+   untrained LD vs trained CTVSUM                 dtau -0.0711  better on 0.37  p 3.1e-82  (n 4000)
+   untrained LD*GC vs trained CTVSUM              dtau -0.0146  better on 0.46  p 9.9e-08  (n 4000)
+   nested selection vs trained CTVSUM             dtau +0.0131  better on 0.54  p 1.2e-08  (n 4000)
+   soft flip vs CTVSUM                            dtau -0.0051  better on 0.44  p 1.5e-12  (n 4000)
+   position (earlier better) vs CTVSUM            dtau +0.0726  better on 0.64  p 2.9e-86  (n 4000)
+   videos flipped by the soft rule (w < 0.5): 436 of 4000
+-- 2. routing power: label-free video statistics -> which side wins (per video)
+   untrained LD vs CTVSUM             A wins 0.37; best stat dist_var AUC 0.612 (perm p 0.000); CV router acc 0.63 (majority 0.63), tau 0.0340 vs best fixed 0.0337 (p 0.7), oracle 0.0901
+   untrained LD vs trained LD         A wins 0.39; best stat wvar_mean AUC 0.608 (perm p 0.000); CV router acc 0.61 (majority 0.61), tau 0.0040 vs best fixed 0.0039 (p 0.94), oracle 0.0372
+   soft flip vs CTVSUM                A wins 0.44; best stat dist_var AUC 0.522 (perm p 0.143); CV router acc 0.55 (majority 0.56), tau 0.0333 vs best fixed 0.0337 (p 0.6), oracle 0.0458
+   UNQ vs no UNQ (untrained LD*GC)    A wins 0.53; best stat log length AUC 0.544 (perm p 0.000); CV router acc 0.55 (majority 0.53), tau 0.0259 vs best fixed 0.0234 (p 0.017), oracle 0.0554
+   untrained LD*GC vs CTVSUM          A wins 0.46; best stat dist_var AUC 0.549 (perm p 0.000); CV router acc 0.56 (majority 0.54), tau 0.0370 vs best fixed 0.0337 (p 0.0067), oracle 0.0939
+-- 3. split-half annotators (5 vs 5, 20 random halvings): is the per-video winner stable?
+   untrained LD vs CTVSUM             winner agreement between halves 0.76 (0.5 = chance); corr of per-video differences 0.70; per-video oracle from half A scored on half B +0.0641 vs fixed side +0.0268 (tau relative to the mean of the two sides)
+   untrained LD vs trained LD         winner agreement between halves 0.75 (0.5 = chance); corr of per-video differences 0.72; per-video oracle from half A scored on half B +0.0370 vs fixed side +0.0163 (tau relative to the mean of the two sides)
+   soft flip vs CTVSUM                winner agreement between halves 0.68 (0.5 = chance); corr of per-video differences 0.64; per-video oracle from half A scored on half B +0.0097 vs fixed side +0.0016 (tau relative to the mean of the two sides)
+   UNQ vs no UNQ (untrained LD*GC)    winner agreement between halves 0.73 (0.5 = chance); corr of per-video differences 0.65; per-video oracle from half A scored on half B +0.0216 vs fixed side +0.0010 (tau relative to the mean of the two sides)
+   untrained LD*GC vs CTVSUM          winner agreement between halves 0.73 (0.5 = chance); corr of per-video differences 0.64; per-video oracle from half A scored on half B +0.0434 vs fixed side +0.0040 (tau relative to the mean of the two sides)

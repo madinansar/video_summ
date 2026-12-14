@@ -1,0 +1,42 @@
+tvsum: shots per video 17-130 (median 38)
+== tvsum: mean tau over seeds [0, 1, 2, 3, 4]; Wilcoxon vs fixed on 34 distinct videos
+   hybrid + text | fixed 0.7 / 0.3                      tau +0.1591
+   hybrid + text | + 0.2 pooled frame score (control)   tau +0.1611   dtau +0.0020, better on 0.79, p 3.49e-05
+   alone         | shot length (control)                tau -0.1048   dtau -0.2393, better on 0.15, p 7.67e-07
+   hybrid + text | + 0.2 visual shot LD k2              tau +0.1527   dtau -0.0070, better on 0.35, p 0.0227
+   alone         | visual shot LD k2                    tau +0.0417   dtau -0.1100, better on 0.24, p 2.34e-05
+   hybrid + text | + 0.2 visual shot GC                 tau +0.1599   dtau -0.0016, better on 0.53, p 0.973
+   alone         | visual shot GC                       tau +0.0339   dtau -0.1381, better on 0.26, p 0.000398
+   hybrid + text | + 0.2 visual shot LD*GC              tau +0.1581   dtau -0.0026, better on 0.44, p 0.417
+   alone         | visual shot LD*GC                    tau +0.1065   dtau -0.0554, better on 0.24, p 0.00015
+   hybrid + text | + 0.2 visual shot LD k1              tau +0.1550   dtau -0.0053, better on 0.38, p 0.0696
+   hybrid + text | + 0.2 visual shot LD k3              tau +0.1510   dtau -0.0082, better on 0.32, p 0.0196
+   hybrid + text | + 0.2 text shot LD k2                tau +0.1399   dtau -0.0200, better on 0.24, p 6.18e-05
+   alone         | text shot LD k2                      tau -0.0139   dtau -0.1707, better on 0.12, p 3.74e-07
+   hybrid + text | + 0.2 text shot GC                   tau +0.1706   dtau +0.0119, better on 0.74, p 0.0065
+   alone         | text shot GC                         tau +0.0781   dtau -0.0755, better on 0.41, p 0.0781
+   hybrid + text | + 0.2 text shot LD*GC                tau +0.1516   dtau -0.0088, better on 0.35, p 0.00487
+   alone         | text shot LD*GC                      tau +0.0620   dtau -0.0994, better on 0.15, p 4.57e-06
+   hybrid + text | + 0.2 text shot LD k1                tau +0.1444   dtau -0.0163, better on 0.29, p 0.000106
+   hybrid + text | + 0.2 text shot LD k3                tau +0.1378   dtau -0.0217, better on 0.24, p 6.77e-05
+summe: shots per video 7-65 (median 29)
+== summe: mean tau over seeds [0, 1, 2, 3, 4]; Wilcoxon vs fixed on 18 distinct videos
+   hybrid + text | fixed 0.7 / 0.3                      tau +0.0556
+   hybrid + text | + 0.2 pooled frame score (control)   tau +0.0536   dtau -0.0016, better on 0.39, p 0.393
+   alone         | shot length (control)                tau -0.0796   dtau -0.1455, better on 0.22, p 0.00193
+   hybrid + text | + 0.2 visual shot LD k2              tau +0.0870   dtau +0.0280, better on 0.83, p 0.00193
+   alone         | visual shot LD k2                    tau +0.0806   dtau +0.0241, better on 0.67, p 0.212
+   hybrid + text | + 0.2 visual shot GC                 tau +0.0297   dtau -0.0247, better on 0.17, p 0.000534
+   alone         | visual shot GC                       tau -0.0819   dtau -0.1370, better on 0.11, p 0.000252
+   hybrid + text | + 0.2 visual shot LD*GC              tau +0.0603   dtau +0.0057, better on 0.61, p 0.347
+   alone         | visual shot LD*GC                    tau +0.0444   dtau -0.0101, better on 0.56, p 0.865
+   hybrid + text | + 0.2 visual shot LD k1              tau +0.0700   dtau +0.0146, better on 0.78, p 0.00658
+   hybrid + text | + 0.2 visual shot LD k3              tau +0.0879   dtau +0.0289, better on 0.83, p 0.00233
+   hybrid + text | + 0.2 text shot LD k2                tau +0.0690   dtau +0.0178, better on 0.61, p 0.0987
+   alone         | text shot LD k2                      tau +0.0366   dtau -0.0066, better on 0.44, p 0.702
+   hybrid + text | + 0.2 text shot GC                   tau +0.0487   dtau -0.0123, better on 0.28, p 0.108
+   alone         | text shot GC                         tau -0.0161   dtau -0.0831, better on 0.33, p 0.00896
+   hybrid + text | + 0.2 text shot LD*GC                tau +0.0745   dtau +0.0204, better on 0.61, p 0.142
+   alone         | text shot LD*GC                      tau +0.0619   dtau +0.0133, better on 0.39, p 0.766
+   hybrid + text | + 0.2 text shot LD k1                tau +0.0641   dtau +0.0138, better on 0.72, p 0.0987
+   hybrid + text | + 0.2 text shot LD k3                tau +0.0702   dtau +0.0183, better on 0.61, p 0.119

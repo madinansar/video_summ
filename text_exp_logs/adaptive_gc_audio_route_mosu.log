@@ -1,0 +1,14 @@
+mosu: audio for 1000 of 1000 videos
+
+== MoSu, 670 test videos: audio LD beats audio GC on 0.40 of them (tau GC 0.0930, LD 0.0602, oracle 0.1301)
+   audio top10        AUC 0.596 (low -> LD wins)
+   audio wvar_cv      AUC 0.575 (low -> LD wins)
+   audio dist_kurt    AUC 0.571 (low -> LD wins)
+   audio dist_zmax    AUC 0.555 (low -> LD wins)
+   audio log length   AUC 0.532 (high -> LD wins)
+   audio dist_var     AUC 0.518 (high -> LD wins)
+   best of 6: permutation p 0.000
+   LOO logistic router (supervised upper estimate): accuracy 0.60 (majority 0.60); tau 0.0926 vs always GC 0.0930, p 0.91
+-- unsupervised soft switch (fixed beforehand) vs always audio GC, per-video Wilcoxon
+   switch by wvar_cv      tau 0.0691   d -0.0239, better on 0.39, p 3e-11
+   switch by dist_kurt    tau 0.0735   d -0.0195, better on 0.40, p 8.4e-10

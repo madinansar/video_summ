@@ -1,0 +1,7 @@
+== MoSu ablation, CLIP visual, 5 splits, mean ± std over seeds [0, 1, 2]; 13% of videos spike (wvar_cv > 0.8)
+ld*gc*unq   tau 0.0579 ± 0.0013  rho 0.0841 ± 0.0017  F1 51.46% ± 0.11%
+ld*gc       tau 0.0568 ± 0.0003  rho 0.0836 ± 0.0005  F1 54.21% ± 0.11%
+ld*unq      tau 0.0656 ± 0.0014  rho 0.0946 ± 0.0020  F1 51.14% ± 0.32%
+ld*gc±*unq  tau 0.0545 ± 0.0007  rho 0.0791 ± 0.0005  F1 51.11% ± 0.06%
+ld*gc~*unq  tau 0.0548 ± 0.0009  rho 0.0794 ± 0.0008  F1 51.40% ± 0.06%
+random      tau -0.0014 ± 0.0031  rho -0.0018 ± 0.0046  F1 54.30% ± 0.22%
