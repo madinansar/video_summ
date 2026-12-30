@@ -1,8 +1,8 @@
 #!/bin/bash
 # Overnight: TripleSumm on the 819 train videos (parallel with fetching 2000 extra test videos), then every row
 # re-evaluated on the extended test set. Progress: $SP/overnight.log
-SP=/private/tmp/claude-502/-Users-madinaalzhanova-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad
-REPO="/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/unsup_videosumm"
+SP=/private/tmp/claude-502/-Users-user-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad
+REPO="$HOME/Desktop/ITU/7th semester/vlm_grad/implementations/unsup_videosumm"
 PY="$REPO/.venv/bin/python"
 LOG=$SP/overnight.log
 OUT=$SP/out_ext

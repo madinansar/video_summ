@@ -2,7 +2,7 @@ device cpu; train_keys 819, val_keys 100, test_keys 2105
    seed 0: CTVSUM V trained + scored (300s)
    seed 0: CTVSUM T trained + scored (574s)
    seed 0: prior for 3024 videos (587s)
-/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/pytorch-CTVSUM/.venv/lib/python3.10/site-packages/torch/nn/modules/transformer.py:276: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/NestedTensorImpl.cpp:177.)
+~/Desktop/ITU/7th semester/vlm_grad/implementations/pytorch-CTVSUM/.venv/lib/python3.10/site-packages/torch/nn/modules/transformer.py:276: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/NestedTensorImpl.cpp:177.)
   output = torch._nested_tensor_from_mask(output, src_key_padding_mask.logical_not(), mask_check=False)
    seed 0 ours + head, PE (N = 819): τ 0.194 ρ 0.278 mAP50 66.58 mAP15 32.71 (55 epochs, 1542s)
    seed 0 ours + head, no PE (N = 819): τ 0.161 ρ 0.233 mAP50 64.16 mAP15 30.07 (76 epochs, 2107s)

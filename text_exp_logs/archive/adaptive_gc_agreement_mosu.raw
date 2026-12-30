@@ -1,6 +1,6 @@
 
 == mosu: agreement diagnostics (mean over splits): aligned-vs-shuffled AUC 0.523, tau(agreement, gtscore) 0.0114, top-5 canonical corr 0.384
-/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/pytorch-CTVSUM/adaptive_gc_mosu_exp.py:61: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+~/Desktop/ITU/7th semester/vlm_grad/implementations/pytorch-CTVSUM/adaptive_gc_mosu_exp.py:61: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   return fm, kendalltau(gt, scores)[0], spearmanr(gt, scores)[0]
 mosu seed 0 done
 mosu seed 1 done

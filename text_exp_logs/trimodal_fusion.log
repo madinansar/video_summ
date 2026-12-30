@@ -31,7 +31,7 @@ summe VTA-gate seed 0 done
 summe VTA-xattn seed 0 done
 summe VTA-xattn seed 2 done
 summe VTA-xattn seed 1 done
-/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/pytorch-CTVSUM/lit_models/lit_aln_uni.py:26: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+~/Desktop/ITU/7th semester/vlm_grad/implementations/pytorch-CTVSUM/lit_models/lit_aln_uni.py:26: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   f = lambda x, y: spearmanr(x, y)
 
 == summe: CTVSUM score, mean ± std over seeds [0, 1, 2] (per-video Wilcoxon on seed-mean tau)

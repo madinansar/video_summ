@@ -2,7 +2,7 @@
     - exp_name: ext_released
     - mode: test
     - dataset: mosu
-    - data_dir: /private/tmp/claude-502/-Users-madinaalzhanova-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad/mosu_ext
+    - data_dir: /private/tmp/claude-502/-Users-user-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad/mosu_ext
     - batch_size: 64
     - num_workers: 0
     - model: triplesumm
@@ -27,7 +27,7 @@
     - scheduler: cosine
     - warmup_ratio: 0.1
     - patience: 10
-    - model_ckpt: /private/tmp/claude-502/-Users-madinaalzhanova-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad/hf/best_model_ckpt_mosu.pth
+    - model_ckpt: /private/tmp/claude-502/-Users-user-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad/hf/best_model_ckpt_mosu.pth
     - seed: 42
     - wandb: False
     - output_dir: ./outputs/mosu/triplesumm/ext_released
@@ -225,7 +225,7 @@ TripleSumm(
   )
 )
 
-Loaded model checkpoint from /private/tmp/claude-502/-Users-madinaalzhanova-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad/hf/best_model_ckpt_mosu.pth
+Loaded model checkpoint from /private/tmp/claude-502/-Users-user-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad/hf/best_model_ckpt_mosu.pth
 
 [ TEST Results] kTau: 0.347 sRho: 0.466 mAP50: 74.29 mAP15: 43.86
 

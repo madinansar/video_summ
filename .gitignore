@@ -25,3 +25,21 @@ app/runs/
 app/.env
 app/weights/live/
 app/weights/check_*.pkl
+# never push: keys, raw datasets, media, feature files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.h5
+*.hdf5
+*.mat
+*.mp4
+*.avi
+*.mkv
+*.webm
+*.mov
+*.wav
+*.mp3
+*.npy
+*.zip

@@ -1,6 +1,6 @@
 #!/bin/bash
-SP=/private/tmp/claude-502/-Users-madinaalzhanova-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad
-PY="/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/unsup_videosumm/.venv/bin/python"
+SP=/private/tmp/claude-502/-Users-user-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad
+PY="$HOME/Desktop/ITU/7th semester/vlm_grad/implementations/unsup_videosumm/.venv/bin/python"
 say() { echo "[$(date +%H:%M)] $*" >> $SP/overnight.log; }
 export OMP_NUM_THREADS=4 TS_DEVICE=cpu PYTHONUNBUFFERED=1
 rm -rf $SP/ts/outputs/mosu/triplesumm/subset_s0

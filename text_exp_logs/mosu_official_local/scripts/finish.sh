@@ -1,7 +1,7 @@
 #!/bin/bash
 # Strictly sequential after the fetch (pid FETCH) and TripleSumm training (pid TRAIN) have both exited.
-SP=/private/tmp/claude-502/-Users-madinaalzhanova-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad
-REPO="/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/unsup_videosumm"
+SP=/private/tmp/claude-502/-Users-user-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad
+REPO="$HOME/Desktop/ITU/7th semester/vlm_grad/implementations/unsup_videosumm"
 PY="$REPO/.venv/bin/python"; OUT=$SP/out_ext; mkdir -p $OUT
 say() { echo "[$(date +%H:%M)] $*" >> $SP/overnight.log; }
 export OMP_NUM_THREADS=4 TS_DEVICE=cpu PYTHONUNBUFFERED=1
