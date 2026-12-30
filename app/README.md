@@ -1,7 +1,7 @@
 # CTVSUM bench: upload a video, watch the method work, get the summary
 
 ```bash
-cd implementations/pytorch-CTVSUM
+cd implementations/unsup_videosumm
 cp app/.env.example app/.env        # paste the OpenRouter key (or paste it in the page instead)
 .venv/bin/python -m app.server      # http://127.0.0.1:7860
 ```

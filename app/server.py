@@ -1,5 +1,5 @@
 """Local web app: upload a video, watch the CTVSUM components being computed, get the summary video.
-Run from pytorch-CTVSUM/:  .venv/bin/python -m app.server      then open http://127.0.0.1:7860"""
+Run from unsup_videosumm/:  .venv/bin/python -m app.server      then open http://127.0.0.1:7860"""
 import os
 import re
 import shutil

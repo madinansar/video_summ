@@ -1,7 +1,7 @@
 #!/bin/bash
 # Strictly sequential after the fetch (pid FETCH) and TripleSumm training (pid TRAIN) have both exited.
 SP=/private/tmp/claude-502/-Users-madinaalzhanova-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad
-REPO="/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/pytorch-CTVSUM"
+REPO="/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/unsup_videosumm"
 PY="$REPO/.venv/bin/python"; OUT=$SP/out_ext; mkdir -p $OUT
 say() { echo "[$(date +%H:%M)] $*" >> $SP/overnight.log; }
 export OMP_NUM_THREADS=4 TS_DEVICE=cpu PYTHONUNBUFFERED=1
@@ -17,7 +17,7 @@ for run in released subset_seed0; do
   say "TripleSumm $run on extended test: $(grep -a 'TEST Results' $OUT/triplesumm_$run.log | tail -1)"
 done
 say "ours: prior + heads on extended test"
-cd "$REPO" && "$PY" mosu_official.py --data $SP/mosu_ext --out $OUT --seeds 0 --device cpu --workers 0 > $OUT/ours.log 2>&1
+cd "$REPO" && PYTHONPATH=. "$PY" experiments/mosu_official.py --data $SP/mosu_ext --out $OUT --seeds 0 --device cpu --workers 0 > $OUT/ours.log 2>&1
 say "ours exit $?"
 grep -a -A 20 "== MoSu" $OUT/ours.log >> $SP/overnight.log
 say "all done"

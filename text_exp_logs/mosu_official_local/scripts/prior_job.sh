@@ -2,7 +2,7 @@
 # TripleSumm + our prior vs TripleSumm, equal labels (819 train videos), extended official test set.
 # Starts only after the overnight pipeline (pid $1) has exited; one training at a time. Log: $SP/prior.log
 SP=/private/tmp/claude-502/-Users-madinaalzhanova-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad
-PY="/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/pytorch-CTVSUM/.venv/bin/python"
+PY="/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/unsup_videosumm/.venv/bin/python"
 LOG=$SP/prior.log
 say() { echo "[$(date +%H:%M)] $*" >> $LOG; }
 export OMP_NUM_THREADS=4 TS_DEVICE=cpu PYTHONUNBUFFERED=1

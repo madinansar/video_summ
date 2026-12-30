@@ -2,7 +2,7 @@
 # Overnight: TripleSumm on the 819 train videos (parallel with fetching 2000 extra test videos), then every row
 # re-evaluated on the extended test set. Progress: $SP/overnight.log
 SP=/private/tmp/claude-502/-Users-madinaalzhanova-Desktop-ITU-7th-semester-vlm-grad/50969f3f-f5a9-4f10-8070-a774d3eea1b1/scratchpad
-REPO="/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/pytorch-CTVSUM"
+REPO="/Users/madinaalzhanova/Desktop/ITU/7th semester/vlm_grad/implementations/unsup_videosumm"
 PY="$REPO/.venv/bin/python"
 LOG=$SP/overnight.log
 OUT=$SP/out_ext
@@ -30,7 +30,7 @@ for run in released subset_seed0; do
 done
 
 say "ours: prior + heads on extended test"
-cd "$REPO" && "$PY" mosu_official.py --data $SP/mosu_ext --out $OUT --seeds 0 --device cpu --workers 0 > $OUT/ours.log 2>&1
+cd "$REPO" && PYTHONPATH=. "$PY" experiments/mosu_official.py --data $SP/mosu_ext --out $OUT --seeds 0 --device cpu --workers 0 > $OUT/ours.log 2>&1
 say "ours exit $?"
 grep -a -A 20 "== MoSu" $OUT/ours.log >> $LOG
 say "all done"
