@@ -1,0 +1,8 @@
+videoxum 7866 {'change_points': (31, 2), 'features': (92, 512), 'gtscore': (92,), 'gtsummary': (92,), 'n_frame_per_seg': (31,), 'n_frames': (), 'n_steps': (), 'picks': (92,), 'user_summary': (10, 92), 'video_name': ()}
+videoxum  graded (gtscore)   n 600 typicality +0.053 rarity -0.030 typ-rar +0.083 better 0.66 p 6.3e-21
+videoxum  top 50%            n 600 typicality +0.046 rarity -0.028 typ-rar +0.074 better 0.65 p 6e-18
+videoxum  top 30%            n 600 typicality +0.027 rarity -0.005 typ-rar +0.032 better 0.60 p 6.5e-07
+videoxum  top 15%            n 600 typicality +0.012 rarity +0.015 typ-rar -0.003 better 0.57 p 0.13
+videoxum  top 5%             n 567 typicality +0.000 rarity +0.025 typ-rar -0.025 better 0.54 p 0.13
+videoxum  annotators 0/1     n 600 typicality +0.020 rarity -0.001 typ-rar +0.021 better 0.62 p 2.3e-08
+{'0.5': 0.4, '0.3': 0.245, '0.15': 0.113, '0.05': 0.039, 'ann': 0.17}

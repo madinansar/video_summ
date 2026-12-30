@@ -1,0 +1,40 @@
+summe: no-title saliency file vs the one used in the paper: max |diff| 0.0e+00
+rescoring no-title reproduces the old cache: max |diff| 0.0e+00
+1/25
+2/25
+3/25
+4/25
+5/25
+6/25
+7/25
+8/25
+9/25
+10/25
+11/25
+12/25
+13/25
+14/25
+15/25
+16/25
+17/25
+18/25
+19/25
+20/25
+21/25
+22/25
+23/25
+24/25
+25/25
+
+== summe: nested selection, 18 distinct test videos, p = per-video Wilcoxon on tau
+no saliency                tau 0.1052 ± 0.0010  rho 0.1286  in picks  0/25
+saliency, no title         tau 0.1067 ± 0.0022  rho 0.1304  in picks 19/25 | vs no saliency: +0.0014 (better 0.50, p 0.865)
+saliency, title            tau 0.1114 ± 0.0038  rho 0.1362  in picks 24/25 | vs no saliency: +0.0062 (better 0.56, p 0.393) | vs saliency, no title: +0.0048 (better 0.67, p 0.495)
+-- picks, saliency, title
+    4x 0.8 [raw LD] + 0.2 text [trained LD * raw GC] + 0.2 text shot LD + 0.2 saliency
+    4x 0.8 [raw LD] + 0.2 text [trained LD * raw GC] + 0.2 visual shot LD + 0.2 saliency
+    2x 0.8 [raw LD] + 0.2 text [raw LD * raw GC] + 0.2 visual shot LD + 0.2 saliency
+    1x raw LD * trained GC + 0.2 visual shot LD + 0.2 saliency
+    1x 0.8 [raw LD] + 0.2 text [raw LD * trained GC] + 0.2 text shot LD + 0.2 saliency
+    1x 0.8 [raw LD] + 0.2 text [raw LD * trained GC] + 0.2 visual shot LD + 0.2 saliency
+-- fixed recipe (hybrid + 0.2 saliency), title vs no title: +0.0089 per video, p 0.284

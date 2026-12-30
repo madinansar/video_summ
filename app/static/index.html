@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTVSUM bench</title>
+<link rel="stylesheet" href="/static/style.css?v=6">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">CTVSUM bench</a>
+  <span id="runTitle"></span>
+  <button id="again" class="quiet" hidden>New video</button>
+</header>
+
+<main id="setup">
+  <form id="form">
+    <h1>Shorten a video and see why each shot was kept</h1>
+    <div class="seg" id="source" hidden><button type="button" data-s="file" aria-pressed="true">Your video</button><button type="button" data-s="sample" aria-pressed="false">Benchmark video</button></div>
+    <div id="sampleBox" class="field" hidden>
+      <label for="sample">Benchmark video</label>
+      <select id="sample"></select>
+      <p class="note">Uses the Qwen captions and ratings already stored for TVSum and SumMe. Nothing is sent online. The app's models were trained, without labels, on these videos too.</p>
+    </div>
+    <label id="drop" for="file">
+      <input type="file" id="file" accept="video/*,.mkv">
+      <video id="peek" muted playsinline hidden></video>
+      <span id="dropText"><b>Choose a video</b> or drop it here</span>
+    </label>
+
+    <fieldset>
+      <legend>How should it be summarised?</legend>
+      <div class="choices" id="setupMode">
+        <label><input type="radio" name="mode" value="overview" checked><span><b>Overview</b>Typical moments that represent the whole video</span></label>
+        <label><input type="radio" name="mode" value="highlights"><span><b>Highlights</b>Rare moments that stand out from the rest</span></label>
+        <label><input type="radio" name="mode" value="ctvsum"><span><b>Original CTVSUM</b>The 2023 method: frames only, no descriptions</span></label>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="pct">Length to keep <output id="pctOut">15%</output></label>
+      <input type="range" id="pct" min="5" max="50" value="15">
+    </div>
+
+    <div class="field own">
+      <label for="title">Title <small>optional</small></label>
+      <input type="text" id="title" maxlength="200" autocomplete="off">
+    </div>
+
+    <div class="field own">
+      <label class="check"><input type="checkbox" id="useVlm" checked> Describe shots with a vision-language model</label>
+      <p class="note" id="vlmOff" hidden>Original CTVSUM does not use descriptions. Turn this on to compare it with Overview and Highlights on the same video.</p>
+      <div id="vlm">
+        <label for="model">Model</label>
+        <select id="model"></select>
+        <div id="keyRow">
+        <label for="key">OpenRouter API key</label>
+        <input type="password" id="key" autocomplete="off" spellcheck="false">
+        </div>
+        <p class="note" id="vlmNote">One frame per shot is sent to OpenRouter and the model's provider. Everything else stays on this computer.</p>
+      </div>
+    </div>
+    <p class="error" id="formError" role="alert" hidden></p>
+    <button class="primary" id="go">Analyse video</button>
+  </form>
+</main>
+
+<main id="bench" hidden>
+  <ol id="stages" aria-label="Progress"></ol>
+  <p class="error" id="runError" role="alert" hidden></p>
+
+  <section id="stage">
+    <div id="screens">
+      <div id="playerBox">
+        <video id="player" controls playsinline></video>
+        <div class="seg" id="which" hidden>
+          <button data-w="summary" aria-pressed="true">Summary</button><button data-w="original" aria-pressed="false">Original</button>
+        </div>
+      </div>
+      <aside id="side">
+        <div id="controls" hidden>
+          <div class="seg" id="mode"><button data-m="overview">Overview</button><button data-m="highlights">Highlights</button><button data-m="ctvsum" title="Original CTVSUM, frames only">CTVSUM</button></div>
+          <label for="pct2">Length to keep <output id="pct2Out"></output></label>
+          <input type="range" id="pct2" min="5" max="50">
+          <p id="result"></p>
+          <a id="download" class="primary" hidden>Download summary</a>
+        </div>
+        <div id="inspect"><p class="note">Point at the timeline to inspect a moment.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="lanes" aria-label="Timeline of components"></section>
+
+  <section id="more">
+    <div id="metricBox" hidden>
+      <h2>Agreement with human scores</h2>
+      <table><thead><tr><th>Method</th><th>Kendall's τ</th><th>Spearman's ρ</th><th>F1</th></tr></thead><tbody id="metricRows"></tbody></table>
+      <p class="note">For this video only. Higher is better. τ and ρ compare the score curve with each person's scores. F1 compares a 15% summary with people's summaries (TVSum: average over people, SumMe: best match), on the benchmark's own shots, so it does not change with the length slider.</p>
+    </div>
+    <div id="tableBox" hidden>
+      <h2>What happens in each shot</h2>
+      <div class="scroll"><table><thead><tr><th></th><th>Time</th><th>Description</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js?v=6"></script>
+</body>
+</html>

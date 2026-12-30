@@ -20,3 +20,8 @@ text_exp_logs/**/*.pkl
 !text_exp_logs/ctvsum_supervised/*.pkl
 !text_exp_logs/nested_*_addons.pkl
 *.npz
+# demo app
+app/runs/
+app/.env
+app/weights/live/
+app/weights/check_*.pkl

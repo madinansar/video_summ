@@ -1,0 +1,8 @@
+TVSum score >= 2             n 50 share 0.54  typicality +0.122  rarity +0.086  frame LD +0.090  frame LDxGC +0.129  frame GC -0.052  short shot +0.077  | typ-rar +0.035 better 0.66 p 0.039
+TVSum score >= 3             n 50 share 0.28  typicality +0.075  rarity +0.084  frame LD +0.085  frame LDxGC +0.094  frame GC -0.067  short shot +0.070  | typ-rar -0.009 better 0.54 p 0.74
+TVSum score >= 4             n 50 share 0.12  typicality +0.043  rarity +0.073  frame LD +0.073  frame LDxGC +0.066  frame GC -0.063  short shot +0.054  | typ-rar -0.030 better 0.36 p 0.017
+TVSum score >= 5             n 50 share 0.04  typicality +0.020  rarity +0.053  frame LD +0.052  frame LDxGC +0.040  frame GC -0.047  short shot +0.039  | typ-rar -0.034 better 0.26 p 5.1e-05
+TVSum 15% knapsack           n 50 share 0.15  typicality +0.064  rarity +0.221  frame LD +0.213  frame LDxGC +0.149  frame GC -0.191  short shot +0.403  | typ-rar -0.157 better 0.12 p 3.6e-12
+SumMe annotator selections   n 25 share 0.13  typicality +0.017  rarity +0.094  frame LD +0.077  frame LDxGC +0.060  frame GC -0.086  short shot +0.067  | typ-rar -0.077 better 0.28 p 0.0042
+partial Spearman given shot length, TVSum 15% knapsack: typicality -0.023 rarity +0.016 p 0.032
+partial Spearman given shot length, SumMe: typicality +0.005 rarity +0.078 p 0.039

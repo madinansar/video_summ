@@ -1,0 +1,8 @@
+mosu 1000 {'change_points': (75, 2), 'features': (374, 768), 'gtscore': (374,), 'gtsummary': (374,), 'n_frame_per_seg': (75,), 'n_frames': (), 'n_steps': (), 'picks': (374,), 'user_summary': (1, 374), 'video_name': ()}
+mosu      graded (gtscore)   n 600 typicality +0.108 rarity +0.037 typ-rar +0.071 better 0.68 p 1.6e-21
+mosu      top 50%            n 600 typicality +0.102 rarity +0.049 typ-rar +0.053 better 0.63 p 5.1e-13
+mosu      top 30%            n 600 typicality +0.083 rarity +0.064 typ-rar +0.018 better 0.57 p 0.00024
+mosu      top 15%            n 600 typicality +0.064 rarity +0.067 typ-rar -0.003 better 0.55 p 0.31
+mosu      top 5%             n 600 typicality +0.036 rarity +0.054 typ-rar -0.018 better 0.54 p 0.56
+mosu      annotators 0/1     n 600 typicality +0.157 rarity +0.231 typ-rar -0.074 better 0.34 p 3.8e-27
+{'0.5': 0.496, '0.3': 0.298, '0.15': 0.149, '0.05': 0.05, 'ann': 0.148}

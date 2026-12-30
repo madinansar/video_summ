@@ -1,0 +1,5 @@
+mosu      cut 1 share 0.50 n 600 typ 0.102 rar 0.049 diff +0.053 p 5.1e-13
+mosu      cut 2 share 0.30 n 600 typ 0.083 rar 0.064 diff +0.018 p 0.00024
+mosu      cut 3 share 0.15 n 600 typ 0.064 rar 0.067 diff -0.003 p 0.31
+mosu      cut 4 share 0.05 n 600 typ 0.036 rar 0.054 diff -0.018 p 0.56
+mosu      TREND loosest - strictest +0.071, shifts to rarity on 0.69 of 600 videos, p 2.9e-25

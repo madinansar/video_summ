@@ -1,0 +1,5 @@
+tvsum     cut 1 share 0.54 n  50 typ 0.122 rar 0.086 diff +0.035 p 0.039
+tvsum     cut 2 share 0.28 n  50 typ 0.075 rar 0.084 diff -0.009 p 0.74
+tvsum     cut 3 share 0.12 n  50 typ 0.043 rar 0.073 diff -0.030 p 0.017
+tvsum     cut 4 share 0.04 n  50 typ 0.020 rar 0.053 diff -0.034 p 5.1e-05
+tvsum     TREND loosest - strictest +0.069, shifts to rarity on 0.78 of 50 videos, p 5.1e-06

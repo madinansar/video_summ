@@ -1,0 +1,5 @@
+summe     cut 1 share 0.40 n  25 typ 0.037 rar 0.151 diff -0.114 p 0.024
+summe     cut 2 share 0.25 n  25 typ 0.037 rar 0.156 diff -0.119 p 0.015
+summe     cut 3 share 0.12 n  25 typ 0.008 rar 0.137 diff -0.129 p 0.0081
+summe     cut 4 share 0.04 n  25 typ 0.022 rar 0.093 diff -0.072 p 0.0088
+summe     TREND loosest - strictest -0.042, shifts to rarity on 0.36 of 25 videos, p 0.41

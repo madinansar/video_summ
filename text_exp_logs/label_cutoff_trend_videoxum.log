@@ -1,0 +1,5 @@
+videoxum  cut 1 share 0.40 n 600 typ 0.046 rar -0.028 diff +0.074 p 6e-18
+videoxum  cut 2 share 0.24 n 600 typ 0.027 rar -0.005 diff +0.032 p 6.5e-07
+videoxum  cut 3 share 0.11 n 600 typ 0.012 rar 0.015 diff -0.003 p 0.13
+videoxum  cut 4 share 0.04 n 567 typ 0.000 rar 0.025 diff -0.025 p 0.13
+videoxum  TREND loosest - strictest +0.103, shifts to rarity on 0.73 of 567 videos, p 1.4e-33
